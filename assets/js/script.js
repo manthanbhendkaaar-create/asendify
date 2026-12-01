@@ -568,16 +568,18 @@ document.addEventListener('click', function (e) {
 (function () {
   try {
     if (window.__asdBooksBar) return; window.__asdBooksBar = 1;
-    if (/^\/books(\/|$)/.test(location.pathname)) return;
+    if (/^\/(books|youtube-starter)(\/|$)/.test(location.pathname)) return;
     var s = null;
     var src = (s && s.getAttribute('data-src')) || 'asendify';
     var BOOKS_COUNT = 25;
-    var text = (s && s.getAttribute('data-text')) || 'New: Asendify Books · ' + BOOKS_COUNT + ' practical playbooks. Pick your problem →';
-    var href = '/books/';
+    // 2026-12-01 (Manthan: "put the 100 pound book everywhere where people land so they can reach it"): the bar sells the GBP 100
+    // YouTube Starter Playbook; the Books library stays in the site nav.
+    var text = (s && s.getAttribute('data-text')) || 'New: Your first 1,000 YouTube subscribers, step by step · the £100 YouTube Starter Playbook →';
+    var href = '/youtube-starter/?utm_source=asendify&utm_medium=topbar&utm_campaign=starter';
     function build() {
       if (document.getElementById('asd-booksbar')) return;
       var bar = document.createElement('a');
-      bar.id = 'asd-booksbar'; bar.href = href; bar.textContent = innerWidth < 520 ? 'Asendify Books: ' + BOOKS_COUNT + ' practical playbooks \u2192' : text;
+      bar.id = 'asd-booksbar'; bar.href = href; bar.textContent = innerWidth < 520 ? 'New: first 1,000 YouTube subs · £100 \u2192' : text;
       bar.setAttribute('style', 'position:fixed;top:0;left:0;right:0;z-index:2147483000;display:block;text-align:center;padding:8px 12px;' +
         'font:700 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1px;' +
         'text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis');
