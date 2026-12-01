@@ -568,7 +568,7 @@ document.addEventListener('click', function (e) {
 (function () {
   try {
     if (window.__asdBooksBar) return; window.__asdBooksBar = 1;
-    if (/^\/(books|youtube-starter)(\/|$)/.test(location.pathname)) return;
+    if (/^\/youtube-starter(\/|$)/.test(location.pathname)) return;
     var s = null;
     var src = (s && s.getAttribute('data-src')) || 'asendify';
     var BOOKS_COUNT = 25;
