@@ -235,6 +235,59 @@ def pb_boxes(r):
     return top, mid, end, sticky
 
 
+# 2026-12-02 (Manthan "yes" + "direct people"): search/AI readers of beginner YouTube articles (profile picture size, handles,
+# Hype, Shorts numbers...) are the GBP 100 YouTube Starter Playbook's audience, not the GBP 1,720 retention book's. On those pages the
+# mid and end boxes sell the starter book; editing/retention/ads pages keep the retention boxes.
+STARTER_URL = 'https://www.asendify.co/youtube-starter/'
+STARTER_SKIP = re.compile(r'retention|\bedit|editor|\bhooks?\b|\bcuts?\b|cutting|pacing|b roll|drop|watch ?time|\bintros?\b|re hook|open loop'
+                          r'|\bads?\b|advert|in stream|pre roll|masthead|bumper|campaign|ugc|agenc'
+                          r'|anime|keep(ing)? viewers|hold(ing)? attention|view duration|skipping|swipe|viewers leave', re.I)
+
+
+def is_starter_page(r):
+    text = ' '.join(str(r.get(k) or '') for k in ('slug', 'keyword', 'title')).replace('-', ' ')
+    return bool(re.search(r'\byoutube\b', text, re.I)) and not STARTER_SKIP.search(text)
+
+
+def starter_link(where):
+    return f'{STARTER_URL}?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=starter&amp;utm_content={where}'
+
+
+STARTER_GET = [('Channel set-up and picking a niche', 'so the right people find you from day one'),
+               ('Finding proven video ideas, titles and thumbnails', 'what makes people click'),
+               ('Hooks and the first 30 seconds', 'what makes people stay'),
+               ('Shorts vs long videos, and reading YouTube Studio', 'what to post and what the numbers mean'),
+               ('The rules and the Partner Program requirements', 'now and from 1 February 2027'),
+               ('A 30-day plan and worksheets', 'every step with a tick box')]
+
+
+def starter_boxes():
+    get_li = ''.join(f'<li><b>{esc(a)}</b>: {esc(b)}</li>' for a, b in STARTER_GET)
+    mid = ('<aside class="rbx rbx-mid" data-p="starter"><div class="rbx-k">New to YouTube?</div>'
+           '<h3>Get your first 1,000 subscribers, step by step</h3>'
+           '<p>The YouTube Starter Playbook takes you from zero: how YouTube decides what to recommend, what to make, and how to get it watched.</p>'
+           f'<a class="rbx-btn" href="{starter_link("mid")}">See the Starter Playbook &rarr;</a>'
+           '<p class="rbx-alt">£100 one-time, instant PDF download.</p></aside>')
+    end = ('<section class="rbx rbx-end" data-p="starter"><div class="rbx-k">Secrets to Your First 1,000 YouTube Subscribers: The YouTube Starter Playbook</div>'
+           '<h2>Grow your channel from zero to 1,000 subscribers</h2>'
+           '<p>A step-by-step playbook for new YouTube creators, written in plain English.</p>'
+           f'<h3>Inside</h3><ul>{get_li}</ul>'
+           '<p class="rbx-price">£100 one-time &middot; instant PDF download</p>'
+           f'<a class="rbx-btn rbx-btn-lg" href="{starter_link("end")}">Get the Starter Playbook &rarr;</a></section>')
+    return mid, end
+
+
+def insert_mid(body, box):
+    """mid box before the middle h2 (or after the 3rd paragraph)"""
+    hs = [x.start() for x in re.finditer(r'<h2>', body)]
+    if len(hs) >= 2:
+        at = hs[len(hs) // 2]
+        return body[:at] + box + '\n' + body[at:]
+    ps = [x.end() for x in re.finditer(r'</p>', body)]
+    at = ps[min(3, len(ps) - 1)] if ps else len(body)
+    return body[:at] + '\n' + box + body[at:]
+
+
 PB_CSS = ('.post-wrap .rbx,.rbx{border:1px solid rgba(212,175,55,.38)!important;background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(212,175,55,.03))!important;border-radius:16px!important;padding:18px 20px!important;margin:26px 0!important;color:#efe9dc;display:block}'
           '.rbx p{margin:0 0 12px}.rbx ul{margin:8px 0 14px;padding-left:20px}.rbx li{margin:4px 0}'
           '.rbx-k{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#e6c86a;margin-bottom:6px}'
@@ -298,6 +351,7 @@ def page(r, T):
     url = f'{SITE}/blog/{slug}/'
     body_md = r.get('body_md') or ''
     retention = is_retention_page(r)
+    starter = is_starter_page(r)
     if retention:
         body_md = strip_md_buybox(body_md)
     body = md_to_html(body_md)
@@ -318,15 +372,12 @@ def page(r, T):
             body = body[:m.end()] + '\n' + pb_top + body[m.end():]
         else:
             body = pb_top + body
-        # mid box before the middle h2 (or after the 3rd paragraph)
-        hs = [x.start() for x in re.finditer(r'<h2>', body)]
-        if len(hs) >= 2:
-            at = hs[len(hs) // 2]
-            body = body[:at] + pb_mid + '\n' + body[at:]
-        else:
-            ps = [x.end() for x in re.finditer(r'</p>', body)]
-            at = ps[min(3, len(ps) - 1)] if ps else len(body)
-            body = body[:at] + '\n' + pb_mid + body[at:]
+        if starter:
+            pb_mid, pb_end = starter_boxes()
+        body = insert_mid(body, pb_mid)
+    elif starter:
+        pb_mid, pb_end = starter_boxes()
+        body = insert_mid(body, pb_mid)
     mins = max(3, round(words / 230))
     pub_d, pub = fmt_date(r['published_at'])
     upd_d, upd = fmt_date(r.get('updated_at') or r['published_at'])
@@ -363,7 +414,7 @@ def page(r, T):
             f'    <meta name="twitter:image" content="{og}" />\n'
             f'    <link rel="stylesheet" href="{T["css"]}" />\n    ' + '\n    '.join(T['head_tail']) + '\n'
             f'    {T["clarity"]}\n'
-            f'    <style>.post-body table{{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}}.post-body th,.post-body td{{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}}' + AUTHOR_CSS + '</style>\n' + (f'    <style>{PB_CSS}</style>\n' if retention else '') + f''
+            f'    <style>.post-body table{{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}}.post-body th,.post-body td{{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}}' + AUTHOR_CSS + '</style>\n' + (f'    <style>{PB_CSS}</style>\n' if (retention or starter) else '') + f''
             f'    <script type="application/ld+json">{ld}</script>\n</head>\n\n')
     main = (f'<main>\n        {HUB_MARK}\n        <article class="post-wrap">\n            <div class="container post-container">\n'
             f'                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>\n'
@@ -371,7 +422,7 @@ def page(r, T):
             f'                <h1 class="post-title">{t}</h1>\n'
             f'                <p class="post-meta">By the Asendify editorial team, led by <a href="../../founder/">Manthan Bhendkar</a> · {mins} min read · Published {pub} · Last updated {upd}</p>\n'
             f'                <div class="svc-copy post-body">\n{body}\n                </div>\n'
-            + (pb_end if retention else (
+            + (pb_end if (retention or starter) else (
             f'            <div class="post-cta">\n'
             f'                <h2>Everything Asendify makes, in one place</h2>\n'
             f'                <p>Practical playbooks, free tools and apps, each with its own page that lists exactly what is inside.</p>\n'

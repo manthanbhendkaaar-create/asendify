@@ -618,3 +618,54 @@ document.addEventListener('click', function (e) {
     if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
   } catch (e) {}
 })();
+
+/* 2026-12-02 (Manthan: "a button visible on every page we publish which leads the person to the product"):
+   a floating button at the bottom of every www page, linking to the playbook that matches the page's topic
+   (beginner YouTube -> GBP 100 Starter; editing/retention/video ads -> Retention Playbook; trading, caffeine, glow-up,
+   stress/sleep, Claude Cowork, building with AI, automation, real estate -> that book; anything else -> the Books library).
+   Replaces the old mobile-only "free hook check" bar so there is only one bottom bar. Closable for the visit. */
+(function () {
+  try {
+    if (window.__asdFloatBtn) return; window.__asdFloatBtn = 1;
+    var path = location.pathname.toLowerCase();
+    if (/^\/(youtube-starter|pay|checkout|thank)/.test(path)) return;
+    var t = path.replace(/[-_\/]+/g, ' ') + ' ' + ((document.querySelector('h1') || {}).textContent || '').toLowerCase();
+    var P = [
+      [/\b(caffeine|coffee|energy drinks?)\b/, 'https://caffeine.asendify.co/', 'Use caffeine on purpose: the Caffeine Playbook', 'Caffeine Playbook'],
+      [/\b(retention|edit|editing|editor|hooks?|cuts?|pacing|b roll|watch time|drop ?off|keep(ing)? viewers|hold(ing)? attention|view duration|thruplay|hold rate|ads?|ugc|explainer|webinar|swipe|skipping)\b/, 'https://playbook.asendify.co/', 'Keep viewers watching: the Retention Playbook', 'Retention Playbook'],
+      [/\b(trad(e|es|ing|er|ers)|forex|binary options?|signal groups?|stocks|stock market|shares|crypto|candlestick|technical analysis|finfluencers?)\b/, 'https://trading.asendify.co/', 'Read charts like a pro: the Trading Playbook', 'Trading Playbook'],
+      [/\b(anime|manga)\b/, 'https://glowup.asendify.co/', 'Look your best: the Glow Up Playbook for men', 'Glow Up Playbook'],
+      [/\b(youtube|channel|subscribers?|shorts|creators?|vlogs?|thumbnails?)\b/, '/youtube-starter/', 'Your first 1,000 YouTube subscribers: the £100 Starter Playbook', '£100 YouTube Starter Playbook'],
+      [/\b(glow ?up|skincare|posture|grooming|anime|manga|self confidence|confidence|self improvement|workout|discipline)\b/, 'https://glowup.asendify.co/', 'Look your best: the Glow Up Playbook for men', 'Glow Up Playbook'],
+      [/\b(stress|sleep|anxiety|burnout|resilience|focus)\b/, 'https://steadymind.asendify.co/', 'Stress, sleep and focus: the Steady Mind Playbook', 'Steady Mind Playbook'],
+      [/\b(claude|cowork)\b/, 'https://cowork.asendify.co/', 'Run a business with Claude Cowork: the course', 'Cowork course'],
+      [/\b(ai agents?|vibe cod\w*|no code|build\w* (an )?(app|software))\b/, 'https://buildai.asendify.co/', 'Build software with AI: the step-by-step method', 'Build With AI Playbook'],
+      [/\b(automat\w*)\b/, 'https://automate.asendify.co/', 'Turn any process into an automation plan', 'Automation Blueprint'],
+      [/\b(real estate|property|properties|mortgage|landlords?|renting|rent out|house buying|buy a house)\b/, 'https://realestate.asendify.co/', 'Buy, sell, rent out and invest on numbers: Real Estate Secrets', 'Real Estate Playbook'],
+      [/\b(videos?|reels?|tiktok|instagram|linkedin|facebook|podcasts?|x twitter)\b/, 'https://playbook.asendify.co/', 'Keep viewers watching: the Retention Playbook', 'Retention Playbook']
+    ];
+    var hit = null;
+    for (var i = 0; i < P.length; i++) { if (P[i][0].test(t)) { hit = P[i]; break; } }
+    if (!hit) hit = [null, '/books/', 'See every Asendify playbook, each with what is inside', 'All playbooks'];
+    var href = hit[1] + (hit[1].indexOf('?') < 0 ? '?' : '&') + 'utm_source=asendify&utm_medium=float&utm_campaign=' + encodeURIComponent((path.replace(/^\/|\/$/g, '').split('/').pop() || 'home').slice(0, 60));
+    try { if (sessionStorage.getItem('asd-fb-x')) return; } catch (e) {}
+    function build() {
+      if (document.getElementById('asd-float')) return;
+      var old = document.getElementById('rbx-sticky'); if (old) { old.hidden = true; old.style.display = 'none'; document.body.classList.remove('rbx-pad'); }
+      var css = document.createElement('style'); css.id = 'asd-float-css';
+      css.textContent = '#asd-float{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147482000;display:flex;align-items:center;gap:4px;max-width:calc(100% - 24px);' +
+        'background:linear-gradient(90deg,#b30000,#e01b1b 50%,#b30000);border-radius:999px;box-shadow:0 10px 30px -6px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12);font:700 15px/1.3 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}' +
+        '#asd-float a{color:#fff!important;text-decoration:none;padding:13px 6px 13px 22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px rgba(0,0,0,.3)}' +
+        '#asd-float a:hover{text-decoration:underline}#asd-float button{background:none;border:0;color:rgba(255,255,255,.85);font-size:20px;line-height:1;padding:8px 14px 8px 6px;cursor:pointer}' +
+        'body.asd-float-pad{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}' +
+        '@media (max-width:600px){#asd-float{left:12px;right:12px;transform:none;max-width:none;font-size:14px}#asd-float a{flex:1;padding-left:16px}}';
+      (document.head || document.documentElement).appendChild(css);
+      var box = document.createElement('div'); box.id = 'asd-float'; box.setAttribute('role', 'complementary'); box.setAttribute('aria-label', hit[3]);
+      var a = document.createElement('a'); a.href = href; a.textContent = (innerWidth < 600 ? hit[3] : hit[2]) + ' →';
+      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
+      x.onclick = function () { box.remove(); document.body.classList.remove('asd-float-pad'); try { sessionStorage.setItem('asd-fb-x', '1'); } catch (e) {} };
+      box.appendChild(a); box.appendChild(x); document.body.appendChild(box); document.body.classList.add('asd-float-pad');
+    }
+    if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+  } catch (e) {}
+})();
