@@ -20,9 +20,28 @@ OUT_FILE=${OUT_FILE:-/tmp/hub_out.json}
     echo "indexnow svc:$sv $(curl -s -m 40 -A "$UA" "https://playbook.asendify.co/api/blog?svc=$sv&indexnow=1" | head -c 120)"; done
 ) || true
 
-curl -fsS --retry 3 --max-time 60 -X POST "$SUPA/rest/v1/rpc/hub_articles" \
-  -H "apikey: $ANON" -H "Authorization: Bearer $ANON" -H 'Content-Type: application/json' -d '{}' -o /tmp/hub_rows.json
-python3 -c "import json; d=json.load(open('/tmp/hub_rows.json')); assert isinstance(d, list); print(len(d), 'published hub rows')"
+# 2026-12-02 fix: the Supabase API returns at most 1,000 rows per call, and the feed is oldest-first, so once the 10-day
+# window passed 1,000 rows (2,357 on 2 Dec) every NEW page was cut off and never built (night of 1 Dec: 450 pages 404).
+# Read the feed in pages of 1,000 until a short page comes back.
+python3 - "$SUPA" "$ANON" <<'PY'
+import json, sys, time, urllib.request
+supa, anon = sys.argv[1], sys.argv[2]
+rows, off = [], 0
+while True:
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(f'{supa}/rest/v1/rpc/hub_articles?limit=1000&offset={off}', data=b'{}', method='POST',
+                headers={'apikey': anon, 'Authorization': f'Bearer {anon}', 'Content-Type': 'application/json'})
+            page = json.load(urllib.request.urlopen(req, timeout=60)); break
+        except Exception as e:
+            if attempt == 2: raise
+            time.sleep(5)
+    assert isinstance(page, list)
+    rows += page; off += len(page)
+    if len(page) < 1000: break
+json.dump(rows, open('/tmp/hub_rows.json', 'w'))
+print(len(rows), 'published hub rows')
+PY
 
 python3 scripts/build_hub_articles.py /tmp/hub_rows.json > "$OUT_FILE"
 cat "$OUT_FILE"
