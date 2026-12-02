@@ -249,8 +249,27 @@ def is_starter_page(r):
     return bool(re.search(r'\byoutube\b', text, re.I)) and not STARTER_SKIP.search(text)
 
 
-def starter_link(where):
-    return f'{STARTER_URL}?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=starter&amp;utm_content={where}'
+def starter_link(where, medium='article'):
+    return f'{STARTER_URL}?utm_source=asendify&amp;utm_medium={medium}&amp;utm_campaign=starter&amp;utm_content={where}'
+
+
+ROAST_URL = 'https://www.asendify.co/roast/'
+
+
+# 2026-12-02 (Manthan "yes 2"): one natural in-text link to the starter book (in-text links get more clicks than boxes and
+# help the product page rank); placed after the first section (before the 2nd h2) or after the 2nd paragraph.
+def starter_inline():
+    return (f'<p class="sbx-inline">Just starting out? <a href="{starter_link("inline", "inline")}">The YouTube Starter Playbook</a> '
+            'walks through this and every other step to your first 1,000 subscribers.</p>')
+
+
+def insert_inline(body, para):
+    hs = [x.start() for x in re.finditer(r'<h2>', body)]
+    if len(hs) >= 4:
+        return body[:hs[1]] + para + '\n' + body[hs[1]:]
+    ps = [x.end() for x in re.finditer(r'</p>', body)]
+    at = ps[min(1, len(ps) - 1)] if ps else len(body)
+    return body[:at] + '\n' + para + body[at:]
 
 
 STARTER_GET = [('Channel set-up and picking a niche', 'so the right people find you from day one'),
@@ -267,7 +286,8 @@ def starter_boxes():
            '<h3>Get your first 1,000 subscribers, step by step</h3>'
            '<p>The YouTube Starter Playbook takes you from zero: how YouTube decides what to recommend, what to make, and how to get it watched.</p>'
            f'<a class="rbx-btn" href="{starter_link("mid")}">See the Starter Playbook &rarr;</a>'
-           '<p class="rbx-alt">£100 one-time, instant PDF download.</p></aside>')
+           '<p class="rbx-alt">£100 one-time, instant PDF download. '
+           f'Not sure what is holding your channel back? <a href="{ROAST_URL}?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=roast&amp;utm_content=starter_mid">Get a free channel roast</a>.</p></aside>')
     end = ('<section class="rbx rbx-end" data-p="starter"><div class="rbx-k">Secrets to Your First 1,000 YouTube Subscribers: The YouTube Starter Playbook</div>'
            '<h2>Grow your channel from zero to 1,000 subscribers</h2>'
            '<p>A step-by-step playbook for new YouTube creators, written in plain English.</p>'
@@ -374,9 +394,11 @@ def page(r, T):
             body = pb_top + body
         if starter:
             pb_mid, pb_end = starter_boxes()
+            body = insert_inline(body, starter_inline())
         body = insert_mid(body, pb_mid)
     elif starter:
         pb_mid, pb_end = starter_boxes()
+        body = insert_inline(body, starter_inline())
         body = insert_mid(body, pb_mid)
     mins = max(3, round(words / 230))
     pub_d, pub = fmt_date(r['published_at'])

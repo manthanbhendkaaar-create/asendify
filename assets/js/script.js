@@ -557,6 +557,21 @@ document.addEventListener('click', function (e) {
         addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
         addEventListener('pagehide', flush);
         document.addEventListener('click', function (e) { try { var a = e.target && e.target.closest ? e.target.closest('a[href*="playbook.asendify.co"]') : null; if (a) { flush(); up({ pay: /hook-checker/.test(a.href) ? 'tool' : 'playbook' }); } } catch (x) {} }, true);
+        // 2026-12-02 (Manthan "yes 6"): every click on a product/tool link we placed (top bar, floating button, slide-in,
+        // in-text link, article boxes, tool results) is logged with WHICH element sent it (cta = utm_medium-utm_content)
+        // and which product, so the dashboard can compare the box vs the button vs the slide-in.
+        document.addEventListener('click', function (e) { try {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+          var u = new URL(a.href, location.href); if (!/(^|\.)asendify\.co$/.test(u.hostname)) return;
+          var med = u.searchParams.get('utm_medium'); if (!med || !/^asendify/.test(u.searchParams.get('utm_source') || '')) return;
+          var sub = u.hostname.split('.')[0], pth = u.pathname;
+          var prod = sub !== 'www' ? (/hook-checker/.test(pth) ? 'hook-checker' : sub) : (/^\/youtube-starter/.test(pth) ? 'starter' : /^\/roast/.test(pth) ? 'roast' : /^\/books/.test(pth) ? 'books' : /^\/tools/.test(pth) ? 'tools' : '');
+          if (!prod) return;
+          var cta = (med + (u.searchParams.get('utm_content') ? '-' + u.searchParams.get('utm_content') : '')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+          var o = { cta: cta, prod: prod, page: path };
+          if (sub !== 'playbook' && !/^(roast|books|tools|hook-checker)$/.test(prod)) o.pay = 'product';
+          flush(); up(o);
+        } catch (x) {} }, true);
     } catch (e) {}
 })();
 
@@ -648,6 +663,52 @@ document.addEventListener('click', function (e) {
     for (var i = 0; i < P.length; i++) { if (P[i][0].test(t)) { hit = P[i]; break; } }
     if (!hit) hit = [null, '/books/', 'See every Asendify playbook, each with what is inside', 'All playbooks'];
     var href = hit[1] + (hit[1].indexOf('?') < 0 ? '?' : '&') + 'utm_source=asendify&utm_medium=float&utm_campaign=' + encodeURIComponent((path.replace(/^\/|\/$/g, '').split('/').pop() || 'home').slice(0, 60));
+    // 2026-12-02 (Manthan "yes 3"): a slide-in card with the matching product, shown once per visit when the reader has
+    // scrolled past ~60% of the page (or, on desktop, moves to leave the tab after 8 s). Honest copy, no timers or fake urgency.
+    var DESC = {
+      '£100 YouTube Starter Playbook': 'The step-by-step plan from zero to your first 1,000 subscribers: niche, ideas, titles and thumbnails, hooks, Shorts and a 30-day plan. £100, instant PDF.',
+      'Retention Playbook': 'The editing moves that keep viewers watching, written down step by step, with a workbook, cheat sheet and retention tracker.',
+      'Glow Up Playbook': 'A clear plan for looking your best as a man: routines, a 90-day plan and a tracker.',
+      'Trading Playbook': 'Chart reading, technical analysis and trading strategies, explained step by step.',
+      'Caffeine Playbook': 'How to use caffeine on purpose for focus and energy, step by step.',
+      'Steady Mind Playbook': 'A practical playbook for stress, sleep, focus and resilience.',
+      'Cowork course': 'How to run a business with Claude Cowork, step by step.',
+      'Build With AI Playbook': 'A step-by-step method for non-engineers to build software with AI.',
+      'Automation Blueprint': 'Turn any business process into a buildable automation plan.',
+      'Real Estate Playbook': 'Buy, sell, rent out and invest in property on the numbers.',
+      'All playbooks': 'Practical playbooks on YouTube growth, trading, real estate, health and more, each with a page that lists exactly what is inside.'
+    };
+    function slideIn() {
+      try { if (sessionStorage.getItem('asd-si')) return; sessionStorage.setItem('asd-si', '1'); } catch (e) {}
+      if (document.getElementById('asd-si')) return;
+      var css = document.createElement('style');
+      css.textContent = '#asd-si{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147482001;width:340px;max-width:calc(100% - 24px);box-sizing:border-box;' +
+        'background:#141210;color:#efe9dc;border:1px solid rgba(212,175,55,.5);border-radius:16px;padding:18px 18px 16px;box-shadow:0 18px 50px -10px rgba(0,0,0,.7);' +
+        'font:400 14.5px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;animation:asdsi .35s ease-out}' +
+        '@keyframes asdsi{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){#asd-si{animation:none}}' +
+        '#asd-si .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#e6c86a;margin:0 0 6px}#asd-si h3{margin:0 0 8px;font-size:17px;color:#fff;line-height:1.3}' +
+        '#asd-si p{margin:0 0 14px}#asd-si a{display:inline-block;background:#f3eee4;color:#0b0b0d!important;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 18px}' +
+        '#asd-si button{position:absolute;top:6px;right:8px;background:none;border:0;color:#bdb6a6;font-size:22px;line-height:1;padding:6px;cursor:pointer}' +
+        '@media (max-width:600px){#asd-si{left:12px;right:12px;width:auto;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}}';
+      (document.head || document.documentElement).appendChild(css);
+      var c = document.createElement('div'); c.id = 'asd-si'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', hit[3]);
+      var k = document.createElement('div'); k.className = 'k'; k.textContent = 'Want the full step-by-step?';
+      var h = document.createElement('h3'); h.textContent = hit[3];
+      var d = document.createElement('p'); d.textContent = DESC[hit[3]] || '';
+      var a = document.createElement('a'); a.href = href.replace('utm_medium=float', 'utm_medium=slidein'); a.textContent = 'See what is inside \u2192';
+      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
+      var close = function () { c.remove(); removeEventListener('keydown', onKey); };
+      var onKey = function (ev) { if (ev.key === 'Escape') close(); };
+      x.onclick = close; addEventListener('keydown', onKey);
+      c.appendChild(x); c.appendChild(k); c.appendChild(h); c.appendChild(d); c.appendChild(a); document.body.appendChild(c);
+    }
+    (function () {
+      var t0 = Date.now(), fired = false;
+      var fire = function () { if (fired) return; fired = true; removeEventListener('scroll', onSc); document.removeEventListener('mouseout', onOut); slideIn(); };
+      var onSc = function () { var de = document.documentElement; var p = ((window.scrollY || de.scrollTop) + innerHeight) / Math.max(1, de.scrollHeight); if (p >= 0.6 && de.scrollHeight > innerHeight * 1.5) fire(); };
+      var onOut = function (ev) { if (!ev.relatedTarget && ev.clientY <= 0 && Date.now() - t0 > 8000 && innerWidth > 900) fire(); };
+      addEventListener('scroll', onSc, { passive: true }); document.addEventListener('mouseout', onOut);
+    })();
     try { if (sessionStorage.getItem('asd-fb-x')) return; } catch (e) {}
     function build() {
       if (document.getElementById('asd-float')) return;

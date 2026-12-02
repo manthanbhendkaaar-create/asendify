@@ -168,12 +168,18 @@ footer a{color:var(--muted)}
     <div><small>Worst</small><span id="tw"></span></div>
     <div><small>Worst title, rewritten</small><span id="tr"></span></div>
   </div></div>
+  <div class="card cta" id="stcta" hidden>
+    <h2>Under 1,000 subscribers? Start here</h2>
+    <p>The YouTube Starter Playbook is the step-by-step plan to your first 1,000 subscribers: niche, video ideas, titles and thumbnails, hooks, Shorts and YouTube Studio, with a 30-day plan and worksheets. £100 one-time, instant PDF.</p>
+    <div class="ctas"><a class="btn" href="https://www.asendify.co/youtube-starter/?utm_source=asendify&amp;utm_medium=tool&amp;utm_campaign=roast_result">Get the Starter Playbook</a></div>
+  </div>
   <div class="card cta">
     <h2>Want views, not just a better score?</h2>
     <p>Packaging gets the click. Retention keeps the viewer. The Retention Editing Playbook shows the editing moves that keep people watching, and Asendify can edit your videos for you.</p>
     <div class="ctas">
       <a class="btn" href="https://playbook.asendify.co/?utm_source=roast&amp;utm_medium=result&amp;utm_campaign=playbook">Get the playbook</a>
       <a class="btn ghost" href="https://playbook.asendify.co/accelerator/?utm_source=roast&amp;utm_medium=result&amp;utm_campaign=accelerator">Learn retention editing (Accelerator)</a>
+      <a class="btn ghost" href="https://www.asendify.co/youtube-starter/?utm_source=asendify&amp;utm_medium=tool&amp;utm_campaign=roast_result_alt">New channel? The £100 Starter Playbook</a>
     </div>
   </div>
   <p style="text-align:center"><button class="btn ghost" id="again" type="button">Roast another channel</button></p>
@@ -277,6 +283,7 @@ function show(d){
   $('av').alt=c.title?c.title+' avatar':'';
   txt('ct',c.title||'Your channel');
   txt('cs',[c.handle,c.subs?c.subs+' subscribers':''].filter(Boolean).join(' · '));
+  try{var sm=String(c.subs==null?'':c.subs).replace(/,/g,'').match(/([0-9.]+)\s*([kKmM])?/),sn=sm?parseFloat(sm[1])*(sm[2]?(/k/i.test(sm[2])?1e3:1e6):1):NaN;$('stcta').hidden=!(sn>=0&&sn<1000)}catch(e){}
   var s=Math.round(+d.score||0),n=0;
   var anim=setInterval(function(){n=Math.min(s,n+2);txt('sc',n);$('ring').style.setProperty('--p',n);if(n>=s)clearInterval(anim)},18);
   txt('vd',d.verdict);
