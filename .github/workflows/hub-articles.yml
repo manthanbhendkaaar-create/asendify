@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: '50 18 * * *'   # 00:20 IST
     - cron: '35 1 * * *'    # 07:05 IST catch-up
+    - cron: '17 */3 * * *'   # every 3 hours (GitHub sometimes drops scheduled runs)
   workflow_dispatch:
 permissions:
   contents: write
