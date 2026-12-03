@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-733LBFR71P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-733LBFR71P');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How do I use DaVinci Resolve Smart Reframe for vertical clips that hold attention?</title>
+    <meta name="description" content="How to use DaVinci Resolve Smart Reframe for vertical clips: steps, limits and manual fixes from Larry Jordan and Elements, compared with Premiere Auto Reframe, plus a worked example and alternatives." />
+    <link rel="canonical" href="https://www.asendify.co/blog/how-do-i-use-davinci-resolve-smart-reframe-for-vertical-clips-that-hold/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How do I use DaVinci Resolve Smart Reframe for vertical clips that hold attention?" />
+    <meta property="og:description" content="How to use DaVinci Resolve Smart Reframe for vertical clips: steps, limits and manual fixes from Larry Jordan and Elements, compared with Premiere Auto Reframe, plus a worked example and alternatives." />
+    <meta property="og:url" content="https://www.asendify.co/blog/how-do-i-use-davinci-resolve-smart-reframe-for-vertical-clips-that-hold/" />
+    <meta property="og:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How do I use DaVinci Resolve Smart Reframe for vertical clips that hold attention?" />
+    <meta name="twitter:description" content="How to use DaVinci Resolve Smart Reframe for vertical clips: steps, limits and manual fixes from Larry Jordan and Elements, compared with Premiere Auto Reframe, plus a worked example and alternatives." />
+    <meta name="twitter:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=85" />
+    <link rel="stylesheet" href="../../assets/css/ax-theme.css?v=1" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo1.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "xdj3054ut1");
+    </script>
+    <style>.post-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}.post-body th,.post-body td{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}.hub-author{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;margin:32px 0 8px;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03)}.hub-author img{width:48px;height:48px;border-radius:50%;flex:0 0 48px;object-fit:cover;background:#111}.hub-author h2{font-size:1.05em;margin:0 0 6px;color:#fff}.hub-author p{margin:0 0 8px;font-size:.95em;line-height:1.6}.hub-author p:last-child{margin:0}.hub-author a{color:#e6c86a}@media (max-width:759px){.hub-author{padding:16px;gap:12px}.hub-author img{width:40px;height:40px;flex-basis:40px}}</style>
+    <style>.post-wrap .rbx,.rbx{border:1px solid rgba(212,175,55,.38)!important;background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(212,175,55,.03))!important;border-radius:16px!important;padding:18px 20px!important;margin:26px 0!important;color:#efe9dc;display:block}.rbx p{margin:0 0 12px}.rbx ul{margin:8px 0 14px;padding-left:20px}.rbx li{margin:4px 0}.rbx-k{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#e6c86a;margin-bottom:6px}.rbx h2,.rbx h3{margin:4px 0 10px;color:#fff}.rbx-for{font-size:.95em;color:#d9d4cb}.rbx-btn{display:inline-block;background:#f3eee4;color:#0b0b0d !important;font-weight:700;text-decoration:none;border-radius:999px;padding:11px 20px;box-shadow:0 0 0 4px rgba(212,175,55,.18)}.rbx-btn:hover{background:#fff}.rbx-btn-lg{padding:14px 26px;font-size:1.05em}.post-wrap .rbx-end{padding:26px 24px!important;margin-top:36px!important}.rbx-price{font-weight:700;color:#fff}.rbx-alt{margin:10px 0 0;font-size:.92em;color:#cfc8ba}.rbx-alt a{color:#e6c86a}.rbx-sticky{display:none}@media (max-width:759px){.post-wrap .rbx,.rbx{padding:16px!important}.rbx-sticky:not([hidden]){display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;align-items:center;gap:8px;background:#141210;border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}.rbx-sticky a{flex:1;color:#f3e6c4;font-weight:700;text-decoration:none;font-size:15px}.rbx-sticky button{background:none;border:0;color:#bdb6a6;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer}body.rbx-pad{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How do I use DaVinci Resolve Smart Reframe for vertical clips that hold attention?", "description": "How to use DaVinci Resolve Smart Reframe for vertical clips: steps, limits and manual fixes from Larry Jordan and Elements, compared with Premiere Auto Reframe, plus a worked example and alternatives.", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "image": "https://www.asendify.co/assets/images/og-image.png", "mainEntityOfPage": "https://www.asendify.co/blog/how-do-i-use-davinci-resolve-smart-reframe-for-vertical-clips-that-hold/", "author": {"@type": "Person", "@id": "https://www.asendify.co/founder/#person", "name": "Manthan Bhendkar", "url": "https://www.asendify.co/founder/", "jobTitle": "Founder", "worksFor": {"@id": "https://www.asendify.co/#organization"}}, "publisher": {"@type": "Organization", "@id": "https://www.asendify.co/#organization", "name": "Asendify", "url": "https://www.asendify.co/", "logo": {"@type": "ImageObject", "url": "https://www.asendify.co/assets/images/logo.png"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use Smart Reframe in Resolve?", "acceptedAnswer": {"@type": "Answer", "text": "Duplicate the timeline, set the duplicate to a vertical format, select the clips and click Reframe in the Inspector under Transform."}}, {"@type": "Question", "name": "Does Smart Reframe work on an exported video?", "acceptedAnswer": {"@type": "Answer", "text": "Larry Jordan says it works on a timeline of clips, not an exported movie."}}, {"@type": "Question", "name": "Is Resolve or Premiere better at reframing?", "acceptedAnswer": {"@type": "Answer", "text": "Elements concluded Premiere Pro gave stronger results in its tests, while Resolve offered a custom reference point. Results vary by clip."}}, {"@type": "Question", "name": "Do I need to fix titles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Larry Jordan says titles and graphics must be redesigned for the new aspect ratio."}}, {"@type": "Question", "name": "Will reframing improve retention?", "acceptedAnswer": {"@type": "Answer", "text": "No source we opened says so. The opening and pacing matter more. Related reading: how do I edit vertical video for people who watch with sound off on mobile, how do I make a podcast clip for Shorts that gets watched to the end and how do I sync and edit multicam footage in DaVinci Resolve for a faster workflow. More playbooks on other topics: https://www.asendify.co/books/"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.asendify.co/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.asendify.co/blog/"}, {"@type": "ListItem", "position": 3, "name": "How do I use DaVinci Resolve Smart Reframe for vertical clips that hold attention?", "item": "https://www.asendify.co/blog/how-do-i-use-davinci-resolve-smart-reframe-for-vertical-clips-that-hold/"}]}]}</script>
+</head>
+
+<body>
+
+    <div class="scroll-dark-overlay" aria-hidden="true"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="" class="logo">
+                <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Services
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu nav-dropdown-mega">
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Core Services</span>
+                            <a href="../../#work" class="nav-dropdown-link">YouTube Growth</a>
+                            <a href="https://ai.asendify.co/?utm_source=asendify&amp;utm_medium=nav&amp;utm_campaign=asendifyai" class="nav-dropdown-link btn-red-shine">Asendify AI</a>
+                            <a href="https://morningstarr.asendify.co/" class="nav-dropdown-link">AI Automations</a>
+                            <a href="https://web.asendify.co/" class="nav-dropdown-link">Web Design</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Content Types</span>
+                            <a href="../../short-form/" class="nav-dropdown-link">Short Form Content</a>
+                            <a href="../../animations/" class="nav-dropdown-link">2D Animations</a>
+                            <a href="../../3d/" class="nav-dropdown-link">3D Animations</a>
+                            <a href="../../youtube" class="nav-dropdown-link">YouTube Editing</a>
+                            <a href="../../podcast/" class="nav-dropdown-link">Podcast Editing</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Niche Content</span>
+                            <a href="../../gaming/" class="nav-dropdown-link">Gaming Content</a>
+                            <a href="../../vlogs/" class="nav-dropdown-link">Vlogs</a>
+                            <a href="../../ai/" class="nav-dropdown-link">AI Content</a>
+                            <a href="../../talkinghead/" class="nav-dropdown-link">Talking Head</a>
+                            <a href="../../explainer/" class="nav-dropdown-link">Comic Explainer</a>
+                            <a href="../../trading/" class="nav-dropdown-link">Trading</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="../../#work" class="nav-link">Work</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Resources
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../../#testimonials" class="nav-dropdown-link">Testimonials</a>
+                        <a href="../../case-studies" class="nav-dropdown-link">Case Studies</a>
+                        <a href="../../blog/" class="nav-dropdown-link">Blog</a>
+                        <a href="../../tools/retention-calculator/" class="nav-dropdown-link">Retention Calculator</a>
+                        <a href="../../tools/" class="nav-dropdown-link">Free Tools</a>
+                        <a href="../../#roi-calculator" class="nav-dropdown-link">ROI Calculator</a>
+                        <a href="https://playbook.asendify.co/" class="nav-dropdown-link">Secrets to become a celebrity on Youtube</a>
+                        <a href="../../programs/" class="nav-dropdown-link">Programs</a>
+                        <a href="../../books/" class="nav-dropdown-link">Books</a>
+                    </div>
+                </div>
+                <a href="../../books/" class="nav-link nav-books">Books</a> <a href="../../retention-doctor/" class="nav-link nav-books nav-doctor btn-red-shine">Retention Doctor</a>
+                <a href="../../#pricing" class="nav-link">Pricing</a>
+                <a href="../../policies" class="nav-link">Policies</a>
+                <a href="../../founder" class="nav-link">Founder</a>
+                <a href="../../contact" class="nav-link">Contact</a>
+                <a href="https://portal.asendify.co" class="nav-link nav-mobile-signin">Client Sign In</a>
+                <a rel="nofollow" href="../../book" class="btn-cta nav-mobile-cta">Work with us</a>
+            </nav>
+            <a href="https://portal.asendify.co" class="nav-signin" title="For existing Asendify clients">Client Sign In</a>
+            <a rel="nofollow" href="../../book" class="btn-cta">Work with us</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- hub-article: built by scripts/build_hub_articles.py from shop_articles (product=hub) -->
+        <article class="post-wrap">
+            <div class="container post-container">
+                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>
+                <div class="section-tag">Guide</div>
+                <h1 class="post-title">How do I use DaVinci Resolve Smart Reframe for vertical clips that hold attention?</h1>
+                <p class="post-meta">By the Asendify editorial team, led by <a href="../../founder/">Manthan Bhendkar</a> · 7 min read · Published 30 November 2026 · Last updated 3 December 2026</p>
+                <div class="svc-copy post-body">
+<p class="hub-disclosure"><em>Disclosure: Asendify publishes this page and makes some of the options mentioned here; ours are named as ours. Every option is described from its own official page, and prices and features can change, so check before you buy.</em></p>
+<p>Duplicate your timeline, set the copy to a vertical resolution, select the clips and click Reframe in the Inspector under Transform, then check each clip by eye and fix the crop by hand where it follows the wrong thing. That is the workflow Larry Jordan describes for Resolve 19. Smart Reframe only sets the crop, so holding attention still depends on the opening and pacing, where Asendify&#x27;s Retention Editing Playbook is a paid option at £1,720.</p>
+<aside class="rbx rbx-top" data-topic="generic"><p><strong>Putting money behind video?</strong> Every second a viewer stays is worth money. The Retention Playbook is the step-by-step system for holding attention.</p><a class="rbx-btn" href="https://playbook.asendify.co/hook-checker/?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=retention_free&amp;utm_content=top_tool">Check your hook free &rarr;</a><p class="rbx-alt"><a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=retention_free&amp;utm_content=top_example#worked-example">or see a worked example from the playbook</a></p></aside>
+<h2>Key takeaways</h2>
+<ul><li><a href="https://larryjordan.com/articles/convert-horizontal-video-to-vertical-video-in-davinci-resolve-19/" rel="noopener">Larry Jordan</a> describes five steps: duplicate the timeline, set the duplicate to a vertical format in Timeline Settings, choose a Mismatched Resolution option, select the clips and click Reframe under Transform in the Inspector, then adjust Position X on individual clips if needed. He says it works on a timeline of clips, not an exported movie.</li><li>Titles and graphics must be redesigned for the new aspect ratio, per the same article. For talking-head clips, he says manual repositioning is usually unnecessary.</li><li><a href="https://elements.tv/blog/comparing-the-auto-reframe-in-davinci-resolve-and-premiere-pro/" rel="noopener">Elements</a> tested both tools and concluded that Premiere Pro produced stronger results at the time, with smoother movement. Resolve&#x27;s strength was a custom reference point, and its weakness was more, and sometimes hectic, movement, even on static shots.</li><li>Neither article states which Resolve versions or editions are required, so check your version.</li><li><a href="https://www.opus.pro/blog/ideal-instagram-reels-length" rel="noopener">Opus</a> suggests a cut or change every 1.5 to 3 seconds for Reels and says static shots over four seconds are where viewers most often leave, though the figures are unsourced.</li><li>Reframing a video does not fix a weak opening.</li></ul>
+<h2>What Smart Reframe does and does not do</h2>
+<p>Smart Reframe analyses a clip and sets position keyframes so that the subject stays in a narrower, taller frame. Elements describes both Resolve and Premiere tools as creating position keyframes. It does not edit your story, remove filler, write a hook or add captions. Its job is framing.</p>
+<p>That matters for retention. A good crop keeps a face in the frame, so viewers are not looking at an empty edge, but the sources we opened say nothing about reframing improving retention. <a href="https://uppbeat.io/blog/youtube-growth/youtube-analytics/youtube-audience-retention" rel="noopener">Uppbeat</a> says most viewers decide within the first few seconds whether to stay, and <a href="https://www.descript.com/blog/article/audience-retention-on-youtube" rel="noopener">Descript</a> says to restate the promise right away. Those are edit choices, separate from the crop.</p>
+<h2>Steps in Resolve 19, from Larry Jordan</h2>
+<ol><li><strong>Duplicate the timeline.</strong> Right-click the timeline in the Media Pool and choose Duplicate Timeline.</li><li><strong>Set a vertical format on the duplicate only.</strong> Right-click the duplicate, open Timelines, then Timeline Settings, uncheck Use Project Settings and choose the vertical resolution. Do not change it in Project Settings, because that changes every timeline in the project.</li><li><strong>Choose a Mismatched Resolution option.</strong> The default, Scale full frame with crop, is his recommendation for most vertical videos.</li><li><strong>Apply Smart Reframe.</strong> Select the video clips, open Inspector, then Video, and click Reframe under Transform.</li><li><strong>Fine-tune.</strong> Adjust Transform, Position, X on individual clips.</li></ol>
+<h2>Comparing the approaches</h2>
+<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Approach</th><th>Strength</th><th>Weakness</th><th>Source</th></tr></thead><tbody><tr><td>Resolve Smart Reframe</td><td>Custom reference point; no need to rely on the algorithm finding the subject</td><td>More movement, even on static shots, in the authors&#x27; tests; slower in their test</td><td>Elements</td></tr><tr><td>Premiere Pro Auto Reframe</td><td>Smoother, handled static shots well, faster in the test</td><td>Tracked the wrong object for five seconds in one test; no custom reference point</td><td>Elements</td></tr><tr><td>Centre crop, no resize</td><td>Image most in focus</td><td>Subject may be cut off</td><td>Larry Jordan</td></tr><tr><td>Full frame with crop</td><td>Fills the frame</td><td>Blurrier</td><td>Larry Jordan</td></tr><tr><td>About 150% scale with a background</td><td>A compromise with room for logos and titles</td><td>Looks different from a full-bleed crop</td><td>Larry Jordan</td></tr></tbody></table></div>
+<p>The Elements test used specific clips and an older computer, so treat the speed and keyframe counts as one example, not a general result. Software versions have changed since.</p>
+<h2>Check, then fix</h2>
+<p>Because automatic movement can be erratic, review every reframed clip:</p>
+<ul><li><strong>Watch each clip once at full speed</strong>, then once on the phone. Look for jerky pans.</li><li><strong>Fix movement on static shots.</strong> Elements saw Resolve add movement to static shots, so remove or smooth keyframes where nothing is moving.</li><li><strong>Check titles and graphics.</strong> Larry Jordan says they must be redesigned for the new aspect ratio.</li><li><strong>Keep faces in the upper two-thirds.</strong> Opus suggests keeping key subjects in the upper two-thirds of the vertical frame, so interface buttons do not cover them.</li></ul>
+<h2>What a paid playbook adds, honestly</h2>
+<p>Asendify&#x27;s playbook is described as a retention system with hooks, open loops, pacing and pattern interrupts, a workbook, cheat sheet, 30-day plan, templates, tracker and spreadsheet, and a one-video teardown with the Bonus Pack. We have not seen inside it, so check the product page for the teardown details.</p>
+<p>It does not teach DaVinci Resolve, reframing or software, as far as we can tell. It would help with what you do after the crop: the opening, pacing and endings of the vertical clip. It does not promise results.</p>
+<aside class="rbx rbx-mid"><div class="rbx-k">Free look inside the Retention Playbook</div><h3>See how a real edit gets fixed, step by step</h3><p>A worked example from the book: the drop-off, what caused it, and the exact change that fixed it.</p><a class="rbx-btn" href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=retention_free&amp;utm_content=mid_example#worked-example">See the worked example &rarr;</a><p class="rbx-alt">Full playbook £1,720 one-time, if and when you want it.</p></aside>
+<h2>Who this is for, and who it is not for</h2>
+<p><strong>For:</strong> editors who already cut in Resolve, repurpose horizontal video into vertical clips regularly and want a repeatable routine for the openings and pacing of those clips, beyond the crop.</p>
+<p><strong>Not for:</strong></p>
+<ul><li>Someone who only needs help with Resolve&#x27;s buttons. The tutorial and the software manual cover that.</li><li>Anyone who exports vertical clips rarely. Free guides are enough.</li><li>Anyone who edits in a different tool. The steps above are for Resolve.</li><li>Anyone expecting a paid guide to improve reframing.</li><li>Anyone expecting guaranteed views.</li></ul>
+<h2>Worked example: a 12-minute interview into three clips</h2>
+<p>This is an invented example to show the method, not real data.</p>
+<p>An editor has a 12-minute horizontal interview and wants three vertical clips of about 30 seconds.</p>
+<ol><li><strong>Pick the moments first.</strong> She chooses three 30-second moments before reframing, because reframing a whole 12 minutes wastes time. That is 90 seconds in total, 12.5% of the interview, since 90 divided by 720 is 0.125.</li><li><strong>Build three short timelines.</strong> She duplicates the timeline three times and trims each to one moment.</li><li><strong>Set vertical and reframe.</strong> She follows the five steps. The default Scale full frame with crop suits the talking heads, as Larry Jordan says manual repositioning is usually unnecessary for them.</li><li><strong>Check by eye.</strong> In clip two the guest gestures and Resolve moves the crop sharply. She smooths it by removing two keyframes, since Elements found extra movement was a weakness.</li><li><strong>Rework the openings.</strong> She starts each clip on the guest&#x27;s strongest line, not the interviewer&#x27;s question, as Descript&#x27;s advice to restate the promise suggests, and adds a text line on the first frame.</li><li><strong>Pace.</strong> She cuts pauses, as Uppbeat advises, and changes the crop or adds a text callout every few seconds, in line with Opus&#x27;s guidance.</li><li><strong>Check.</strong> She compares the three clips&#x27; retention measures with her last ten similar clips.</li></ol>
+<p>The reframing took a fraction of the time. Most of the retention work was choosing moments and fixing openings. The plan is invented, and the sources do not test whether it improves retention.</p>
+<h2>Is there a retention guide that covers what to do after reframing?</h2>
+<p>Yes, in part. Asendify&#x27;s Retention Editing Playbook covers hooks, open loops, pacing and pattern interrupts with templates, a tracker and a 30-day plan, and the Bonus Pack includes a one-video teardown, for £1,720 one-time. It does not teach Resolve or reframing, and it does not promise results.</p>
+<h2>Honest alternatives</h2>
+<ul><li><strong>The free tutorials above.</strong> Larry Jordan&#x27;s article covers the steps; check your Resolve version&#x27;s own documentation too.</li><li><strong>Premiere Pro Auto Reframe.</strong> Elements found it smoother in their test, if you use Premiere. See our page on <a href="https://www.asendify.co/blog/how-do-i-auto-reframe-in-premiere-pro-without-cutting-off-faces/">auto reframe in Premiere Pro without cutting off faces</a>.</li><li><strong>Manual keyframes.</strong> Full control, more time.</li><li><strong>Clip tools.</strong> Automatic clip tools can reframe and caption, but results vary; check a sample before relying on one.</li><li><strong>A freelance editor.</strong> Ask for a sample vertical cut.</li><li><strong>Do nothing yet.</strong> If your current crops look fine, spend effort on openings.</li></ul>
+<h2>What the sources do not say</h2>
+<p>Neither article states which Resolve version or edition is required, and Larry Jordan&#x27;s does not say whether Smart Reframe needs the paid Studio edition. The Elements test used particular clips and hardware and may be out of date. No source links reframing to retention. Opus&#x27;s figures are unsourced. The worked example is invented. Software menus change, so check the current layout.</p>
+<h2>FAQ</h2>
+<h3>How do I use Smart Reframe in Resolve?</h3>
+<p>Duplicate the timeline, set the duplicate to a vertical format, select the clips and click Reframe in the Inspector under Transform.</p>
+<h3>Does Smart Reframe work on an exported video?</h3>
+<p>Larry Jordan says it works on a timeline of clips, not an exported movie.</p>
+<h3>Is Resolve or Premiere better at reframing?</h3>
+<p>Elements concluded Premiere Pro gave stronger results in its tests, while Resolve offered a custom reference point. Results vary by clip.</p>
+<h3>Do I need to fix titles?</h3>
+<p>Yes. Larry Jordan says titles and graphics must be redesigned for the new aspect ratio.</p>
+<h3>Will reframing improve retention?</h3>
+<p>No source we opened says so. The opening and pacing matter more.</p>
+<p>Related reading: <a href="https://www.asendify.co/blog/how-do-i-edit-vertical-video-for-people-who-watch-with-sound-off-on-mobile/">how do I edit vertical video for people who watch with sound off on mobile</a>, <a href="https://www.asendify.co/blog/how-do-i-make-a-podcast-clip-for-shorts-that-gets-watched-to-the-end/">how do I make a podcast clip for Shorts that gets watched to the end</a> and <a href="https://www.asendify.co/blog/how-do-i-sync-and-edit-multicam-footage-in-davinci-resolve-for-a-faster-workflow/">how do I sync and edit multicam footage in DaVinci Resolve for a faster workflow</a>.</p>
+<p>More playbooks on other topics: https://www.asendify.co/books/</p>
+                </div>
+<section class="rbx rbx-end"><div class="rbx-k">Secrets to become a celebrity on Youtube: The Retention Editing Playbook</div><h2>Keep viewers watching, so every video you pay for works harder</h2><p>Every second a viewer stays is worth money. The Retention Playbook is the step-by-step system for holding attention. It is the same retention system we use on client channels, written down step by step.</p><h3>After you pay, you get</h3><ul><li><b>The book</b>: Secrets to become a celebrity on Youtube: The Retention Editing Playbook (PDF, licensed to you)</li><li><b>Chapter Workbook</b>: one worksheet for each chapter</li><li><b>One-Page Cheat Sheet</b>: the core steps on a single page</li><li><b>Edit Review Scorecard + Hook Script Templates</b>: to use on every video you put money behind</li><li><b>The 30-Day Growth Plan</b>: every step from the book with a tick box</li><li><b>Retention Tracker</b>: per video, plus a spreadsheet version with the calculations set up</li></ul><p class="rbx-price">£1,720 one-time &middot; instant download, book and Bonus Pack together</p><a class="rbx-btn rbx-btn-lg" href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=retention_buybox&amp;utm_content=end">Get the Retention Playbook &rarr;</a><p class="rbx-alt"><a href="https://playbook.asendify.co/hook-checker/?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=retention_free&amp;utm_content=end_tool">Not ready? Check your hook free first</a></p></section>            <aside class="hub-author" aria-labelledby="hub-author-h"><img src="../../assets/images/logo.png" alt="" width="48" height="48" loading="lazy"><div><h2 id="hub-author-h">Who writes these guides</h2><p>This guide is written by the Asendify editorial team, led by founder <a href="../../founder/">Manthan Bhendkar</a>. Asendify is a YouTube growth agency based in Pune, India, doing retention-focused editing for YouTube channels, including finance creators.</p><p><a href="../../founder/">About Manthan Bhendkar &rarr;</a> &middot; <a href="../../contact/">Spotted something out of date? Tell us</a></p></div></aside>
+            </div>
+        </article>
+    </main><div class="rbx-sticky" id="rbx-sticky" role="complementary" aria-label="Retention Playbook"><a href="https://playbook.asendify.co/hook-checker/?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=retention_free&amp;utm_content=sticky_tool">Free hook check, 30 seconds &rarr;</a><button type="button" aria-label="Close" onclick="var b=document.getElementById('rbx-sticky');b.hidden=true;document.body.classList.remove('rbx-pad');try{sessionStorage.setItem('rbx-x','1')}catch(e){}">&times;</button></div><script>(function(){try{if(sessionStorage.getItem("rbx-x")){document.getElementById("rbx-sticky").hidden=true;return}}catch(e){}document.body.classList.add("rbx-pad")})();</script>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="" class="logo footer-logo">
+                        <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo"> Asendify
+                    </a>
+                    <p class="footer-tagline">Crafting cinematic visual experiences for brands and creators worldwide.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/asendify.digital/" class="social-link"
+                            aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@busterff1600" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z" />
+                                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"
+                                    stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/manthan-bhendkar-93b452395/" class="social-link"
+                            aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/manthanbhendkar" class="social-link" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div></div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../youtube">Video Editing</a></li>
+                        <li><a href="../../short-form/">Short Form Content</a></li>
+                        <li><a href="../../animations">Motion Graphics</a></li>
+                        <li><a href="../../youtube">YouTube Editing</a></li>
+                        <li><a href="../../youtube">Commercial Ads</a></li>
+                        <li><a href="../../books/">Books</a></li>
+                        <li><a href="https://playbook.asendify.co/affiliate">Affiliates: earn 30%</a></li>
+                        <li><a href="https://game.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Asendify Daily (free game)</a></li>
+                        <li><a href="https://anime.asendify.co/?utm_source=asendify&amp;utm_medium=footer">ASCEND (free anime)</a></li><li><a href="https://cowork.asendify.co/?utm_source=asendify&amp;utm_medium=footer">The Cowork Operator (course)</a></li>
+                        <li><a href="https://realestate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Real Estate playbook</a></li>
+                        <li><a href="https://www.asendify.co/roast/?utm_source=asendify&amp;utm_medium=footer">YouTube Channel Roast (free)</a></li>
+                        <li><a href="https://www.asendify.co/tools/">Free tools (32)</a></li>
+                        <li><a href="https://automate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Automation Blueprint</a></li>
+                        <li><a href="https://charts.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Chart Reader</a></li>
+                        <li><a href="https://web.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Instant Website</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>manthanbhendkaar@gmail.com</li>
+                        <li>Discord: manthanbhendkaar</li>
+                        <li>Remote — Worldwide</li>
+                        <li>24hr Response Time</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asendify. All rights reserved. <a href="../../privacy/">Privacy Policy</a></p>
+                <p>Crafted with precision &amp; passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/script.js?v=89"></script>
+    <script src="/assets/js/blossom.js?v=5" defer></script>
+</body>
+
+</html>
