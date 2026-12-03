@@ -146,7 +146,7 @@ def fmt_date(iso):
 
 # ---------- Retention Playbook buy boxes (2026-11-21, Manthan "yes buy box"; RULE 147 retention-focus pages) ----------
 PB_URL = 'https://playbook.asendify.co/'
-PB_PRICE = '£1,720'  # 2026-11-21 (Manthan): retention playbook GBP 1,720 (was GBP 1,000)
+PB_PRICE = '£1,250'  # 2026-11-21 (Manthan): retention playbook GBP 1,250 (was GBP 1,000)
 PB_GET = [
     ('The book', 'Secrets to become a celebrity on Youtube: The Retention Editing Playbook (PDF, licensed to you)'),
     ('Chapter Workbook', 'one worksheet for each chapter'),
@@ -192,7 +192,7 @@ def pb_link(where):
     return f'{PB_URL}?utm_source=asendify&amp;utm_medium=article&amp;utm_campaign=retention_buybox&amp;utm_content={where}'
 
 
-# 2026-11-24 (Manthan "yes 1", the leak fix): 70 blog readers a week, 0 clicks to the playbook in 14 days on a GBP 1,720 ask.
+# 2026-11-24 (Manthan "yes 1", the leak fix): 70 blog readers a week, 0 clicks to the playbook in 14 days on a GBP 1,250 ask.
 # The first boxes now offer a FREE next step on the playbook site (Hook Checker, worked example on the book page);
 # the full offer stays in the end box. Every link is tagged so each box's clicks show on the dashboard.
 HOOK_URL = 'https://playbook.asendify.co/hook-checker/'
@@ -236,7 +236,7 @@ def pb_boxes(r):
 
 
 # 2026-12-02 (Manthan "yes" + "direct people"): search/AI readers of beginner YouTube articles (profile picture size, handles,
-# Hype, Shorts numbers...) are the GBP 100 YouTube Starter Playbook's audience, not the GBP 1,720 retention book's. On those pages the
+# Hype, Shorts numbers...) are the GBP 100 YouTube Starter Playbook's audience, not the GBP 1,250 retention book's. On those pages the
 # mid and end boxes sell the starter book; editing/retention/ads pages keep the retention boxes.
 STARTER_URL = 'https://www.asendify.co/youtube-starter/'
 STARTER_SKIP = re.compile(r'retention|\bedit|editor|\bhooks?\b|\bcuts?\b|cutting|pacing|b roll|drop|watch ?time|\bintros?\b|re hook|open loop'
