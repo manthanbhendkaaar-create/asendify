@@ -50,7 +50,9 @@ if [ -z "$(git status --porcelain)" ]; then echo "up to date"; echo "changed=0" 
 BAD=$(git status --porcelain | awk '{print $2}' | grep -v -E '^(blog/|sitemap\.xml$|llms\.txt$)' || true)
 if [ -n "$BAD" ]; then echo "unexpected files changed, not pushing: $BAD"; exit 1; fi
 
-CHANGED=$(python3 -c "import json; print(', '.join(json.load(open('$OUT_FILE'))['changed']))")
+# 2026-12-04 fix: with 2,773 changed pages (book price change) the full slug list made "git commit -m" fail with
+# "Argument list too long", so nothing was pushed for a day. Keep the message short: count + first 5 slugs.
+CHANGED=$(python3 -c "import json; c=json.load(open('$OUT_FILE'))['changed']; print(f'{len(c)} pages: ' + ', '.join(c[:5]) + (' ...' if len(c) > 5 else ''))")
 git config user.name "Manthan Bhendkar"
 git config user.email "manthanbhendkaaar@gmail.com"
 git add -A blog sitemap.xml llms.txt
