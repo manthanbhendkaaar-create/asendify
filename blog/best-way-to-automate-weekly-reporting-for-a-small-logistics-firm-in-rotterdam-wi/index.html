@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-733LBFR71P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-733LBFR71P');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Best way to automate weekly reporting for a small logistics firm in Rotterdam without hiring a developer</title>
+    <meta name="description" content="Automating weekly reports at a small Rotterdam logistics firm without a developer: spreadsheet vs no-code tools, usage counting, a worked 12-report example, error handling and where a Blueprint helps." />
+    <link rel="canonical" href="https://www.asendify.co/blog/best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Best way to automate weekly reporting for a small logistics firm in Rotterdam without hiring a developer" />
+    <meta property="og:description" content="Automating weekly reports at a small Rotterdam logistics firm without a developer: spreadsheet vs no-code tools, usage counting, a worked 12-report example, error handling and where a Blueprint helps." />
+    <meta property="og:url" content="https://www.asendify.co/blog/best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi/" />
+    <meta property="og:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Best way to automate weekly reporting for a small logistics firm in Rotterdam without hiring a developer" />
+    <meta name="twitter:description" content="Automating weekly reports at a small Rotterdam logistics firm without a developer: spreadsheet vs no-code tools, usage counting, a worked 12-report example, error handling and where a Blueprint helps." />
+    <meta name="twitter:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=85" />
+    <link rel="stylesheet" href="../../assets/css/ax-theme.css?v=1" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo1.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "xdj3054ut1");
+    </script>
+    <style>.post-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}.post-body th,.post-body td{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}.hub-author{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;margin:32px 0 8px;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03)}.hub-author img{width:48px;height:48px;border-radius:50%;flex:0 0 48px;object-fit:cover;background:#111}.hub-author h2{font-size:1.05em;margin:0 0 6px;color:#fff}.hub-author p{margin:0 0 8px;font-size:.95em;line-height:1.6}.hub-author p:last-child{margin:0}.hub-author a{color:#e6c86a}@media (max-width:759px){.hub-author{padding:16px;gap:12px}.hub-author img{width:40px;height:40px;flex-basis:40px}}</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Best way to automate weekly reporting for a small logistics firm in Rotterdam without hiring a developer", "description": "Automating weekly reports at a small Rotterdam logistics firm without a developer: spreadsheet vs no-code tools, usage counting, a worked 12-report example, error handling and where a Blueprint helps.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "image": "https://www.asendify.co/assets/images/og-image.png", "mainEntityOfPage": "https://www.asendify.co/blog/best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi/", "author": {"@type": "Person", "@id": "https://www.asendify.co/founder/#person", "name": "Manthan Bhendkar", "url": "https://www.asendify.co/founder/", "jobTitle": "Founder", "worksFor": {"@id": "https://www.asendify.co/#organization"}}, "publisher": {"@type": "Organization", "@id": "https://www.asendify.co/#organization", "name": "Asendify", "url": "https://www.asendify.co/", "logo": {"@type": "ImageObject", "url": "https://www.asendify.co/assets/images/logo.png"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I automate reports without coding?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for many cases, using spreadsheets and no-code tools."}}, {"@type": "Question", "name": "Which platform is cheapest for a weekly job?", "acceptedAnswer": {"@type": "Answer", "text": "n8n counts a run once however many steps it has; at this volume all three are cheap."}}, {"@type": "Question", "name": "Does the Blueprint build it?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a plan."}}, {"@type": "Question", "name": "Is it safe to email customer data automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Check what the report contains and where it is processed."}}, {"@type": "Question", "name": "What if the export fails?", "acceptedAnswer": {"@type": "Answer", "text": "Add an alert and stop, as in the example. Related: business automation for an owner drowning in admin at a marketing agency, n8n for a non-technical founder and hiring a virtual assistant or automating admin.  Automation Blueprint (by Asendify) · £261 one-time · A private plan page for one automation: diagram, platform recommendation, numbered build steps, error handling, testing checklist and monthly cost range. See the Automation Blueprint"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.asendify.co/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.asendify.co/blog/"}, {"@type": "ListItem", "position": 3, "name": "Best way to automate weekly reporting for a small logistics firm in Rotterdam without hiring a developer", "item": "https://www.asendify.co/blog/best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi/"}]}]}</script>
+</head>
+
+<body>
+
+    <div class="scroll-dark-overlay" aria-hidden="true"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="" class="logo">
+                <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Services
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu nav-dropdown-mega">
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Core Services</span>
+                            <a href="../../#work" class="nav-dropdown-link">YouTube Growth</a>
+                            <a href="https://ai.asendify.co/?utm_source=asendify&amp;utm_medium=nav&amp;utm_campaign=asendifyai" class="nav-dropdown-link btn-red-shine">Asendify AI</a>
+                            <a href="https://morningstarr.asendify.co/" class="nav-dropdown-link">AI Automations</a>
+                            <a href="https://web.asendify.co/" class="nav-dropdown-link">Web Design</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Content Types</span>
+                            <a href="../../short-form/" class="nav-dropdown-link">Short Form Content</a>
+                            <a href="../../animations/" class="nav-dropdown-link">2D Animations</a>
+                            <a href="../../3d/" class="nav-dropdown-link">3D Animations</a>
+                            <a href="../../youtube" class="nav-dropdown-link">YouTube Editing</a>
+                            <a href="../../podcast/" class="nav-dropdown-link">Podcast Editing</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Niche Content</span>
+                            <a href="../../gaming/" class="nav-dropdown-link">Gaming Content</a>
+                            <a href="../../vlogs/" class="nav-dropdown-link">Vlogs</a>
+                            <a href="../../ai/" class="nav-dropdown-link">AI Content</a>
+                            <a href="../../talkinghead/" class="nav-dropdown-link">Talking Head</a>
+                            <a href="../../explainer/" class="nav-dropdown-link">Comic Explainer</a>
+                            <a href="../../trading/" class="nav-dropdown-link">Trading</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="../../#work" class="nav-link">Work</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Resources
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../../#testimonials" class="nav-dropdown-link">Testimonials</a>
+                        <a href="../../case-studies" class="nav-dropdown-link">Case Studies</a>
+                        <a href="../../blog/" class="nav-dropdown-link">Blog</a>
+                        <a href="../../tools/retention-calculator/" class="nav-dropdown-link">Retention Calculator</a>
+                        <a href="../../tools/" class="nav-dropdown-link">Free Tools</a>
+                        <a href="../../#roi-calculator" class="nav-dropdown-link">ROI Calculator</a>
+                        <a href="https://playbook.asendify.co/" class="nav-dropdown-link">Secrets to become a celebrity on Youtube</a>
+                        <a href="../../programs/" class="nav-dropdown-link">Programs</a>
+                        <a href="../../books/" class="nav-dropdown-link">Books</a>
+                    </div>
+                </div>
+                <a href="../../books/" class="nav-link nav-books">Books</a> <a href="../../retention-doctor/" class="nav-link nav-books nav-doctor btn-red-shine">Retention Doctor</a>
+                <a href="../../#pricing" class="nav-link">Pricing</a>
+                <a href="../../policies" class="nav-link">Policies</a>
+                <a href="../../founder" class="nav-link">Founder</a>
+                <a href="../../contact" class="nav-link">Contact</a>
+                <a href="https://portal.asendify.co" class="nav-link nav-mobile-signin">Client Sign In</a>
+                <a rel="nofollow" href="../../book" class="btn-cta nav-mobile-cta">Work with us</a>
+            </nav>
+            <a href="https://portal.asendify.co" class="nav-signin" title="For existing Asendify clients">Client Sign In</a>
+            <a rel="nofollow" href="../../book" class="btn-cta">Work with us</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- hub-article: built by scripts/build_hub_articles.py from shop_articles (product=hub) -->
+        <article class="post-wrap">
+            <div class="container post-container">
+                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>
+                <div class="section-tag">Guide</div>
+                <h1 class="post-title">Best way to automate weekly reporting for a small logistics firm in Rotterdam without hiring a developer</h1>
+                <p class="post-meta">By the Asendify editorial team, led by <a href="../../founder/">Manthan Bhendkar</a> · 6 min read · Published 6 December 2026 · Last updated 6 December 2026</p>
+                <div class="svc-copy post-body">
+<p class="hub-disclosure"><em>Disclosure: Asendify publishes this page and makes some of the options mentioned here; ours are named as ours. Every option is described from its own official page, and prices and features can change, so check before you buy.</em></p>
+<p>The best way for a small Rotterdam logistics firm to automate weekly reporting without a developer is to start with the tools you already use, such as spreadsheet formulas and scheduled exports, and add a no-code platform only for the steps that cross apps. A report is a good first automation because it repeats, is checked by a person and fails safely. The Automation Blueprint (£261 one-time) plans one such workflow with a diagram, steps and error handling, but does not build it.</p>
+<blockquote><p><strong>Automation Blueprint (by Asendify)</strong> · £261 one-time · Describe one automation in plain words and get a private plan page: diagram, platform recommendation, numbered build steps, error handling, testing checklist and monthly cost range. It is the blueprint, not the build. <a href="https://automate.asendify.co/?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi">See the Automation Blueprint</a></p></blockquote>
+<h2>Key takeaways</h2>
+<ul><li>Weekly reports are low-risk to automate: the output is reviewed before it goes to anyone, and a failure means a late report, not a wrong shipment.</li><li><a href="https://n8n.io/pricing/" rel="noopener">n8n</a> counts one execution per workflow run, so a weekly report is one execution a week; Starter is EUR 20 a month (2,500 executions, annual billing) and there is a self-hosted Community Edition.</li><li><a href="https://zapier.com/pricing" rel="noopener">Zapier</a> counts each successful action as a task; Professional is from $19.99 for 750 tasks. A weekly report with ten actions is about 40 to 45 tasks a month.</li><li><a href="https://www.make.com/en/pricing" rel="noopener">Make</a> has a free plan with 1,000 credits and counts reading and writing data as credits.</li><li>I did not open any Dutch or EU source on data handling for shipment or customer records. Check what data a report contains before sending it through a third-party tool.</li></ul>
+<h2>The decision you are making</h2>
+<p>You run a small logistics firm in Rotterdam. Each Monday someone pulls numbers from a transport management system or spreadsheets: shipments, delays, costs, customer volumes. They paste them into a template and email the result to managers or customers. It takes hours, and mistakes creep in. You have no developer and want to know how to automate it safely.</p>
+<p>Reporting has three parts: getting the data, shaping it and delivering it. Often the shaping can be done in a spreadsheet and the delivery by a scheduled email, with no platform needed. Automation platforms help most with getting data out of systems that do not export on a schedule.</p>
+<h2>What the sources say</h2>
+<p>I read these pages on 6 December 2026.</p>
+<p>The <a href="https://n8n.io/pricing/" rel="noopener">n8n pricing page</a> says an execution is a single run of an entire workflow, step count and data volume not changing the count, and lists Starter EUR 20 (2.5K executions), Pro EUR 50 (10K) and Business EUR 667 (40K, self-hosted only), all with unlimited users and workflows. The Community Edition is self-hosted.</p>
+<p>The <a href="https://zapier.com/pricing" rel="noopener">Zapier pricing page</a> says a task is a successful action, with triggers, polling, failed actions and built-in Filter, Formatter and Path steps excluded, and lists Professional from $19.99 for 750 tasks.</p>
+<p>The <a href="https://www.make.com/en/pricing" rel="noopener">Make pricing page</a> lists 1,000 free credits a month, says reading, searching, creating, updating and iterating data cost credits and that the Router and error handlers cost none.</p>
+<p>The <a href="https://automate.asendify.co/">Automation Blueprint page</a> lists the plan&#x27;s contents: diagram, platform recommendation, tools per step with rough costs, numbered build steps with settings, data passed between steps, error handling, prerequisites, a testing checklist, difficulty, build time and monthly cost range. It says it is not for anyone who wants it built or needs exact prices.</p>
+<h2>What to compare</h2>
+<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Approach</th><th>Cost</th><th>Skill needed</th><th>Best for</th></tr></thead><tbody><tr><td>Spreadsheet formulas and scheduled email</td><td>Often free</td><td>Low</td><td>Data already in one place</td></tr><tr><td>Zapier</td><td>From $19.99/month</td><td>Low</td><td>Simple, few steps</td></tr><tr><td>Make</td><td>Free tier; paid not readable</td><td>Medium</td><td>Visual flows with loops</td></tr><tr><td>n8n</td><td>From EUR 20/month</td><td>Medium</td><td>Many steps, low run count</td></tr><tr><td>Blueprint plus a freelancer</td><td>£261 plus build quote</td><td>Low for you</td><td>Clear scope before paying</td></tr></tbody></table></div>
+<blockquote><p><strong>Automation Blueprint (by Asendify)</strong> · £261 one-time · Describe one automation in plain words and get a private plan page: diagram, platform recommendation, numbered build steps, error handling, testing checklist and monthly cost range. It is the blueprint, not the build. <a href="https://automate.asendify.co/?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi">See the Automation Blueprint</a></p></blockquote>
+<h2>Worked example: 12 customer reports a week (numbers made up)</h2>
+<p>Suppose the firm sends a weekly performance report to 12 customers. Each report needs: pull shipments for that customer from a sheet export, calculate on-time rate, build a PDF from a template, and email it. By hand it takes 20 minutes per report, so 12 x 20 = 240 minutes, four hours a week, about 17 hours a month.</p>
+<p>A workflow runs each Monday at 7:00. For each customer it does four actions. On Zapier that is 12 x 4 = 48 tasks a week, about 208 a month, inside Professional&#x27;s 750. On Make, with reads included, perhaps 12 x 5 = 60 credits a week, about 260 a month, inside the free plan. On n8n, one execution per Monday if the workflow loops over customers, so about 4 to 5 executions a month.</p>
+<p>Now error handling, which matters more than the platform. What if a customer has no shipments this week? What if the export file is missing or late? What if an email bounces? A good plan says: if the file is not there by 7:30, send an alert to the operations manager and stop; if a customer has no rows, produce a short &quot;no shipments&quot; report; if an email bounces, log it. Then add a human check: send the batch to your own inbox first for two weeks.</p>
+<p>Time saved: 17 hours a month at an invented EUR 35 an hour is about EUR 595 a month. Even a freelancer build at an invented EUR 1,200 is paid back in roughly two months. A Blueprint at £261 could write the plan, including the error branches, so the freelancer&#x27;s quote covers the right things. The figures are invented; measure your own.</p>
+<h2>Who this is for, and who it is not for</h2>
+<p><strong>For:</strong> a manager with a repeating report, data in exports or spreadsheets, and a person who can check the output each week.</p>
+<p><strong>Not for:</strong> a firm whose data sits in a system with no export, where a developer is the only route, or one that needs real-time dashboards rather than weekly reports.</p>
+<h2>Questions to answer before paying</h2>
+<ol><li><strong>Where does the data come from?</strong> If it is not exportable, automation is hard.</li><li><strong>What should happen when data is missing?</strong> Decide before building.</li><li><strong>What data is in the report?</strong> Customer names and volumes may be confidential.</li><li><strong>Who reads the first reports?</strong> Always a person.</li><li><strong>Can a spreadsheet do it alone?</strong> Try that first.</li></ol>
+<h2>Honest alternatives</h2>
+<ol><li><strong>Spreadsheet scheduling and templates.</strong></li><li><strong>A BI or dashboard tool</strong> such as one included with your transport software.</li><li><strong>A freelancer</strong> who builds one report flow.</li><li><strong>Your TMS vendor&#x27;s reporting module.</strong></li><li><strong>A virtual assistant</strong> for a handful of reports.</li></ol>
+<h2>FAQ</h2>
+<h3>Can I automate reports without coding?</h3>
+<p>Yes, for many cases, using spreadsheets and no-code tools.</p>
+<h3>Which platform is cheapest for a weekly job?</h3>
+<p>n8n counts a run once however many steps it has; at this volume all three are cheap.</p>
+<h3>Does the Blueprint build it?</h3>
+<p>No. It is a plan.</p>
+<h3>Is it safe to email customer data automatically?</h3>
+<p>Check what the report contains and where it is processed.</p>
+<h3>What if the export fails?</h3>
+<p>Add an alert and stop, as in the example.</p>
+<p>Related: <a href="https://www.asendify.co/blog/business-automation-fix-that-actually-works-for-an-owner-drowning-in-admin-at-a/">business automation for an owner drowning in admin at a marketing agency</a>, <a href="https://www.asendify.co/blog/n8n-review-for-a-non-technical-founder-in-kenya-worth-learning-or-hire-someone/">n8n for a non-technical founder</a> and <a href="https://www.asendify.co/blog/is-it-worth-hiring-a-virtual-assistant-or-automating-admin-for-a-coach-with-30-c/">hiring a virtual assistant or automating admin</a>.</p>
+<blockquote><p><strong>Automation Blueprint (by Asendify)</strong> · £261 one-time · A private plan page for one automation: diagram, platform recommendation, numbered build steps, error handling, testing checklist and monthly cost range. <a href="https://automate.asendify.co/?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi">See the Automation Blueprint</a></p></blockquote>
+                </div>
+            <div class="post-cta">
+                <h2>Everything Asendify makes, in one place</h2>
+                <p>Practical playbooks, free tools and apps, each with its own page that lists exactly what is inside.</p>
+                <a href="../../books/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi" class="btn-primary">See all books</a>
+                <p style="margin:18px 0 8px">Or try something free first:</p>
+                <a href="../../tools/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=best-way-to-automate-weekly-reporting-for-a-small-logistics-firm-in-rotterdam-wi" class="btn-outline">Free tools &rarr;</a>
+            </div>
+            <aside class="hub-author" aria-labelledby="hub-author-h"><img src="../../assets/images/logo.png" alt="" width="48" height="48" loading="lazy"><div><h2 id="hub-author-h">Who writes these guides</h2><p>This guide is written by the Asendify editorial team, led by founder <a href="../../founder/">Manthan Bhendkar</a>. Asendify is a YouTube growth agency based in Pune, India, doing retention-focused editing for YouTube channels, including finance creators.</p><p><a href="../../founder/">About Manthan Bhendkar &rarr;</a> &middot; <a href="../../contact/">Spotted something out of date? Tell us</a></p></div></aside>
+            </div>
+        </article>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="" class="logo footer-logo">
+                        <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo"> Asendify
+                    </a>
+                    <p class="footer-tagline">Crafting cinematic visual experiences for brands and creators worldwide.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/asendify.digital/" class="social-link"
+                            aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@busterff1600" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z" />
+                                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"
+                                    stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/manthan-bhendkar-93b452395/" class="social-link"
+                            aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/manthanbhendkar" class="social-link" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div></div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../youtube">Video Editing</a></li>
+                        <li><a href="../../short-form/">Short Form Content</a></li>
+                        <li><a href="../../animations">Motion Graphics</a></li>
+                        <li><a href="../../youtube">YouTube Editing</a></li>
+                        <li><a href="../../youtube">Commercial Ads</a></li>
+                        <li><a href="../../books/">Books</a></li>
+                        <li><a href="https://playbook.asendify.co/affiliate">Affiliates: earn 30%</a></li>
+                        <li><a href="https://game.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Asendify Daily (free game)</a></li>
+                        <li><a href="https://anime.asendify.co/?utm_source=asendify&amp;utm_medium=footer">ASCEND (free anime)</a></li><li><a href="https://cowork.asendify.co/?utm_source=asendify&amp;utm_medium=footer">The Cowork Operator (course)</a></li>
+                        <li><a href="https://realestate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Real Estate playbook</a></li>
+                        <li><a href="https://www.asendify.co/roast/?utm_source=asendify&amp;utm_medium=footer">YouTube Channel Roast (free)</a></li>
+                        <li><a href="https://www.asendify.co/tools/">Free tools (32)</a></li>
+                        <li><a href="https://automate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Automation Blueprint</a></li>
+                        <li><a href="https://charts.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Chart Reader</a></li>
+                        <li><a href="https://web.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Instant Website</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>manthanbhendkaar@gmail.com</li>
+                        <li>Discord: manthanbhendkaar</li>
+                        <li>Remote — Worldwide</li>
+                        <li>24hr Response Time</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asendify. All rights reserved. <a href="../../privacy/">Privacy Policy</a></p>
+                <p>Crafted with precision &amp; passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/script.js?v=89"></script>
+    <script src="/assets/js/blossom.js?v=5" defer></script>
+</body>
+
+</html>
