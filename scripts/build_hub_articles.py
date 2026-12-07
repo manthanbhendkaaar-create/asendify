@@ -61,6 +61,10 @@ def inline(t):
         if not href:
             return m.group(1)
         ext = href.startswith('http') and not re.match(r'^https?://([a-z0-9-]+\.)*asendify\.co(/|$)', html.unescape(href), re.I)
+        # 7 Dec 2026 (Search Console "Page with redirect"): www pages live at /path/ - add the trailing slash so links don't 301
+        m2 = re.match(r'^((?:https://www\.asendify\.co)?/[a-z0-9/_-]*[a-z0-9_-])([?#].*)?$', href, re.I)
+        if m2 and not href.startswith('//'):
+            href = m2.group(1) + '/' + (m2.group(2) or '')
         return f'<a href="{href}"' + (' rel="noopener"' if ext else '') + f'>{m.group(1)}</a>'
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
