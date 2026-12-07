@@ -502,6 +502,29 @@ def llms(url, title, desc):
     open(p, 'w', encoding='utf-8').write(t)
 
 
+def all_pages_index():
+    """8 Dec 2026: plain HTML index of every blog page, 500 links per page, at /blog/all/<n>/ (crawler discovery: Brave has no sitemap submission)."""
+    import math
+    if not os.path.exists('sitemap.xml'):
+        return
+    locs = re.findall(r'<loc>(https://www\.asendify\.co/blog/[a-z0-9-]+/)</loc>', open('sitemap.xml', encoding='utf-8').read())
+    locs = sorted(set(locs))
+    per = 500; n = max(1, math.ceil(len(locs) / per))
+    for i in range(n):
+        chunk = locs[i * per:(i + 1) * per]
+        nav = ' '.join(f'<a href="{SITE}/blog/all/{j + 1}/">{j + 1}</a>' for j in range(n))
+        items = '\n'.join(f'<li><a href="{u}">{u.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")}</a></li>' for u in chunk)
+        html_out = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                    f'<title>All Asendify guides - page {i + 1} of {n}</title><meta name="robots" content="noindex,follow">'
+                    f'<link rel="canonical" href="{SITE}/blog/all/{i + 1}/"></head><body><h1>All Asendify guides (page {i + 1} of {n})</h1>'
+                    f'<p><a href="{SITE}/blog/">Blog home</a> | pages: {nav}</p><ul>\n{items}\n</ul><p>pages: {nav}</p></body></html>\n')
+        out = f'blog/all/{i + 1}/index.html'
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        old = open(out, encoding='utf-8').read() if os.path.exists(out) else None
+        if old != html_out:
+            open(out, 'w', encoding='utf-8').write(html_out)
+
+
 def main():
     rows = json.load(open(sys.argv[1], encoding='utf-8'))
     T = split_template(open(TEMPLATE, encoding='utf-8').read())
@@ -528,6 +551,7 @@ def main():
         add_card(slug, r['title'].strip(), (r.get('description') or '').strip(), kind_tag(r.get('keyword')), mins)
         sitemap(url, fmt_date(r.get('updated_at') or r['published_at'])[0].date().isoformat())
         llms(url, r['title'].strip(), (r.get('description') or '').strip())
+    all_pages_index()
     urls = [f'{SITE}/blog/{s}/' for s in changed]
     print(json.dumps({'total': len(rows), 'changed': changed, 'skipped': skipped,
                       'indexnow_urls': urls + ([f'{SITE}/blog/', f'{SITE}/sitemap.xml'] if urls else [])}))
