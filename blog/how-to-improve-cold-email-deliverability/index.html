@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-733LBFR71P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-733LBFR71P');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Improve Cold Email Deliverability</title>
+    <meta name="description" content="Cold email deliverability in 2026: SPF, DKIM, DMARC, spam rate under 0.3%, sending limits, warm-up and list checks, with a worked example." />
+    <link rel="canonical" href="https://www.asendify.co/blog/how-to-improve-cold-email-deliverability/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to Improve Cold Email Deliverability" />
+    <meta property="og:description" content="Cold email deliverability in 2026: SPF, DKIM, DMARC, spam rate under 0.3%, sending limits, warm-up and list checks, with a worked example." />
+    <meta property="og:url" content="https://www.asendify.co/blog/how-to-improve-cold-email-deliverability/" />
+    <meta property="og:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Improve Cold Email Deliverability" />
+    <meta name="twitter:description" content="Cold email deliverability in 2026: SPF, DKIM, DMARC, spam rate under 0.3%, sending limits, warm-up and list checks, with a worked example." />
+    <meta name="twitter:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=85" />
+    <link rel="stylesheet" href="../../assets/css/ax-theme.css?v=1" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo1.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "xdj3054ut1");
+    </script>
+    <style>.post-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}.post-body th,.post-body td{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}.hub-author{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;margin:32px 0 8px;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03)}.hub-author img{width:48px;height:48px;border-radius:50%;flex:0 0 48px;object-fit:cover;background:#111}.hub-author h2{font-size:1.05em;margin:0 0 6px;color:#fff}.hub-author p{margin:0 0 8px;font-size:.95em;line-height:1.6}.hub-author p:last-child{margin:0}.hub-author a{color:#e6c86a}@media (max-width:759px){.hub-author{padding:16px;gap:12px}.hub-author img{width:40px;height:40px;flex-basis:40px}}</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How to Improve Cold Email Deliverability", "description": "Cold email deliverability in 2026: SPF, DKIM, DMARC, spam rate under 0.3%, sending limits, warm-up and list checks, with a worked example.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://www.asendify.co/assets/images/og-image.png", "mainEntityOfPage": "https://www.asendify.co/blog/how-to-improve-cold-email-deliverability/", "author": {"@type": "Person", "@id": "https://www.asendify.co/founder/#person", "name": "Manthan Bhendkar", "url": "https://www.asendify.co/founder/", "jobTitle": "Founder", "worksFor": {"@id": "https://www.asendify.co/#organization"}}, "publisher": {"@type": "Organization", "@id": "https://www.asendify.co/#organization", "name": "Asendify", "url": "https://www.asendify.co/", "logo": {"@type": "ImageObject", "url": "https://www.asendify.co/assets/images/logo.png"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good spam rate for cold email?", "acceptedAnswer": {"@type": "Answer", "text": "Google says to keep it below 0.3% and recommends staying below 0.10% in Postmaster Tools."}}, {"@type": "Question", "name": "Do I need DMARC for cold email?", "acceptedAnswer": {"@type": "Answer", "text": "Google requires DMARC for senders of more than 5,000 messages a day to Gmail, and its policy can be set to \"none\". Setting it up is sensible at any volume."}}, {"@type": "Question", "name": "Does warm-up really help?", "acceptedAnswer": {"@type": "Answer", "text": "It helps a new inbox build a sending history, but it cannot fix a poor list or irrelevant emails."}}, {"@type": "Question", "name": "How many cold emails can I send per day?", "acceptedAnswer": {"@type": "Answer", "text": "Google Workspace caps a user at 2,000 messages a day, but a new inbox should send far fewer. Start in the tens a day and raise slowly."}}, {"@type": "Question", "name": "Is cold email legal?", "acceptedAnswer": {"@type": "Answer", "text": "In the US, CAN-SPAM applies to business email too. Rules differ by country, so check your own. This is general information, not legal advice. Related: how many cold emails per day from one inbox, what is a cold email warm-up pool and is cold emailing legal."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.asendify.co/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.asendify.co/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Improve Cold Email Deliverability", "item": "https://www.asendify.co/blog/how-to-improve-cold-email-deliverability/"}]}]}</script>
+</head>
+
+<body>
+
+    <div class="scroll-dark-overlay" aria-hidden="true"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="" class="logo">
+                <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Services
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu nav-dropdown-mega">
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Core Services</span>
+                            <a href="../../#work" class="nav-dropdown-link">YouTube Growth</a>
+                            <a href="https://ai.asendify.co/?utm_source=asendify&amp;utm_medium=nav&amp;utm_campaign=asendifyai" class="nav-dropdown-link btn-red-shine">Asendify AI</a>
+                            <a href="https://morningstarr.asendify.co/" class="nav-dropdown-link">AI Automations</a>
+                            <a href="https://web.asendify.co/" class="nav-dropdown-link">Web Design</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Content Types</span>
+                            <a href="../../short-form/" class="nav-dropdown-link">Short Form Content</a>
+                            <a href="../../animations/" class="nav-dropdown-link">2D Animations</a>
+                            <a href="../../3d/" class="nav-dropdown-link">3D Animations</a>
+                            <a href="../../youtube" class="nav-dropdown-link">YouTube Editing</a>
+                            <a href="../../podcast/" class="nav-dropdown-link">Podcast Editing</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Niche Content</span>
+                            <a href="../../gaming/" class="nav-dropdown-link">Gaming Content</a>
+                            <a href="../../vlogs/" class="nav-dropdown-link">Vlogs</a>
+                            <a href="../../ai/" class="nav-dropdown-link">AI Content</a>
+                            <a href="../../talkinghead/" class="nav-dropdown-link">Talking Head</a>
+                            <a href="../../explainer/" class="nav-dropdown-link">Comic Explainer</a>
+                            <a href="../../trading/" class="nav-dropdown-link">Trading</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="../../#work" class="nav-link">Work</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Resources
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../../#testimonials" class="nav-dropdown-link">Testimonials</a>
+                        <a href="../../case-studies" class="nav-dropdown-link">Case Studies</a>
+                        <a href="../../blog/" class="nav-dropdown-link">Blog</a>
+                        <a href="../../tools/retention-calculator/" class="nav-dropdown-link">Retention Calculator</a>
+                        <a href="../../tools/" class="nav-dropdown-link">Free Tools</a>
+                        <a href="../../#roi-calculator" class="nav-dropdown-link">ROI Calculator</a>
+                        <a href="https://playbook.asendify.co/" class="nav-dropdown-link">Secrets to become a celebrity on Youtube</a>
+                        <a href="../../programs/" class="nav-dropdown-link">Programs</a>
+                        <a href="../../books/" class="nav-dropdown-link">Books</a>
+                    </div>
+                </div>
+                <a href="../../books/" class="nav-link nav-books">Books</a> <a href="../../retention-doctor/" class="nav-link nav-books nav-doctor btn-red-shine">Retention Doctor</a>
+                <a href="../../#pricing" class="nav-link">Pricing</a>
+                <a href="../../policies" class="nav-link">Policies</a>
+                <a href="../../founder" class="nav-link">Founder</a>
+                <a href="../../contact" class="nav-link">Contact</a>
+                <a href="https://portal.asendify.co" class="nav-link nav-mobile-signin">Client Sign In</a>
+                <a rel="nofollow" href="../../book" class="btn-cta nav-mobile-cta">Work with us</a>
+            </nav>
+            <a href="https://portal.asendify.co" class="nav-signin" title="For existing Asendify clients">Client Sign In</a>
+            <a rel="nofollow" href="../../book" class="btn-cta">Work with us</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- hub-article: built by scripts/build_hub_articles.py from shop_articles (product=hub) -->
+        <article class="post-wrap">
+            <div class="container post-container">
+                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>
+                <div class="section-tag">Guide</div>
+                <h1 class="post-title">How to Improve Cold Email Deliverability</h1>
+                <p class="post-meta">By the Asendify editorial team, led by <a href="../../founder/">Manthan Bhendkar</a> · 4 min read · Published 8 December 2026 · Last updated 8 December 2026</p>
+                <div class="svc-copy post-body">
+<p class="hub-disclosure"><em>Disclosure: Asendify publishes this page and makes some of the options mentioned here; ours are named as ours. Every option is described from its own official page, and prices and features can change, so check before you buy.</em></p>
+<p>To improve cold email deliverability, authenticate your sending domain (SPF, DKIM and, at volume, DMARC), keep your spam rate far below Google&#x27;s 0.3% ceiling, send small daily volumes from warmed-up inboxes and mail only checked, relevant addresses. Asendify Outbound builds warm-up, spam rescue and bounce handling into one plan.</p>
+<blockquote><p><strong>Asendify Outbound</strong> · from £58.87/month (Base plan, £40.60 listed plus the 45% service fee), 14-day free trial, nothing charged until day 15 · Cold email software with unlimited inboxes, warm-up, an AI reply agent that sorts replies and shares your booking link, and a unified inbox on every plan. <a href="https://outbound.asendify.co/?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-improve-cold-email-deliverability">See Asendify Outbound</a></p></blockquote>
+<h2>Key takeaways</h2>
+<ul><li>Authentication comes first. <a href="https://support.google.com/a/answer/81126" rel="noopener">Google&#x27;s sender guidelines</a> say all senders must set up SPF or DKIM, and anyone sending more than 5,000 messages a day to Gmail must use SPF, DKIM and DMARC.</li><li>Spam complaints are the number to watch. Google says to keep the spam rate in Postmaster Tools below 0.3% and recommends staying below 0.10%.</li><li>Volume matters. <a href="https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace" rel="noopener">Google Workspace limits</a> cap a user at 2,000 messages a day, but sending anywhere near that from a new inbox is a bad idea.</li><li>Bad addresses hurt you. Bounces and complaints tell mailbox providers that you do not know your list.</li><li>No tool guarantees inbox placement. Deliverability is a habit, not a setting.</li></ul>
+<h2>What affects deliverability</h2>
+<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Factor</th><th>What to do</th><th>Why it matters</th></tr></thead><tbody><tr><td>SPF and DKIM</td><td>Publish both for the sending domain; use a DKIM key of 1,024 bits or more (Google recommends 2,048)</td><td>Proves the mail is really from you</td></tr><tr><td>DMARC</td><td>Add a policy; Google says it can be set to &quot;none&quot; to start</td><td>Required for bulk senders</td></tr><tr><td>Spam rate</td><td>Stay under 0.3%, ideally under 0.10%</td><td>Higher rates damage placement</td></tr><tr><td>Unsubscribe</td><td>Include a clear opt-out line and honour it</td><td>Required by law and by Google for bulk mail</td></tr><tr><td>Daily volume</td><td>Start low and rise slowly</td><td>Sudden spikes look like spam</td></tr><tr><td>List quality</td><td>Check addresses before sending</td><td>Hard bounces damage reputation</td></tr><tr><td>Content</td><td>Plain text, one link at most, no tricks</td><td>Heavy formatting trips filters</td></tr></tbody></table></div>
+<h2>Step by step</h2>
+<ol><li><strong>Use a separate sending domain.</strong> Do not risk your main domain. Register a close variant and set it up properly.</li><li><strong>Set up SPF, DKIM and DMARC.</strong> Test the records before you send anything.</li><li><strong>Warm up each inbox.</strong> Warm-up means sending and receiving real-looking mail gradually so the inbox builds a history. Asendify Outbound&#x27;s warm-up network does this and rescues warm-up emails that land in spam.</li><li><strong>Keep daily volume low per inbox.</strong> Spread the load across several inboxes rather than pushing one. In Asendify Outbound each inbox has a daily sending limit between 1 and 200 emails, and plans allow unlimited inboxes.</li><li><strong>Check your list.</strong> Remove invalid and role addresses. Outbound runs email checks that remove bad addresses before sending.</li><li><strong>Send relevant, plain emails.</strong> Short text, a real reason for contacting that person, one clear question.</li><li><strong>Honour opt-outs fast.</strong> Under the US <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener">CAN-SPAM guidance from the FTC</a> you must honour opt-outs within 10 business days and the opt-out mechanism must work for 30 days after sending. The rules apply to business-to-business email, and penalties run up to $53,088 per email. Other countries have their own rules, so check yours.</li><li><strong>Watch the numbers.</strong> If bounces or complaints rise, stop and fix the list before sending more.</li></ol>
+<blockquote><p><strong>Asendify Outbound</strong> · from £58.87/month (Base plan, £40.60 listed plus the 45% service fee), 14-day free trial, nothing charged until day 15 · Warm-up, spam rescue, email checks, and automatic bounce and unsubscribe handling on every plan. <a href="https://outbound.asendify.co/?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-improve-cold-email-deliverability">See Asendify Outbound</a></p></blockquote>
+<h2>Worked example (numbers made up)</h2>
+<p>You want to email 1,000 prospects over two weeks. You set up a new domain with three inboxes.</p>
+<ul><li>Without checks, you mail the full list. Suppose 8% bounce: 80 bounces. Suppose 4 people mark the mail as spam. Across roughly 1,000 sends, 4 complaints is 0.4% - above Google&#x27;s 0.3% line.</li><li>With checks, you remove 8% bad addresses first, leaving 920. You send 30 a day per inbox, 90 a day in total, finishing in about 10 working days. Suppose 2 complaints: 2 of 920 is about 0.22%. Still above the recommended 0.10%, so you tighten targeting before the next batch.</li></ul>
+<p>The lesson: complaint rates are tiny numbers, and a handful of people can push you over the line. Better targeting beats clever wording.</p>
+<h2>Who this suits, and who it does not</h2>
+<p>Asendify Outbound suits small teams who want warm-up, sending and reply sorting in one place. It does not yet support Outlook or Microsoft 365 inboxes, a built-in lead database, native CRM sync, Zapier, webhooks, a public API or LinkedIn steps, so check these against your setup.</p>
+<h2>Honest alternatives</h2>
+<ul><li>Set up SPF, DKIM and DMARC yourself and send low volume from Gmail or Google Workspace.</li><li>Use another cold email platform with warm-up, such as Instantly or Smartlead (check their current pricing).</li><li>Send fewer, more personal emails by hand to a short, well-researched list.</li></ul>
+<h2>FAQ</h2>
+<h3>What is a good spam rate for cold email?</h3>
+<p>Google says to keep it below 0.3% and recommends staying below 0.10% in Postmaster Tools.</p>
+<h3>Do I need DMARC for cold email?</h3>
+<p>Google requires DMARC for senders of more than 5,000 messages a day to Gmail, and its policy can be set to &quot;none&quot;. Setting it up is sensible at any volume.</p>
+<h3>Does warm-up really help?</h3>
+<p>It helps a new inbox build a sending history, but it cannot fix a poor list or irrelevant emails.</p>
+<h3>How many cold emails can I send per day?</h3>
+<p>Google Workspace caps a user at 2,000 messages a day, but a new inbox should send far fewer. Start in the tens a day and raise slowly.</p>
+<h3>Is cold email legal?</h3>
+<p>In the US, CAN-SPAM applies to business email too. Rules differ by country, so check your own. This is general information, not legal advice.</p>
+<p>Related: <a href="https://outbound.asendify.co/blog/how-many-cold-emails-per-day-gmail-or-microsoft-365-inbox">how many cold emails per day from one inbox</a>, <a href="https://outbound.asendify.co/blog/what-is-a-cold-email-warm-up-pool-and-does-it-work">what is a cold email warm-up pool</a> and <a href="https://outbound.asendify.co/blog/is-cold-emailing-legal">is cold emailing legal</a>.</p>
+                </div>
+            <div class="post-cta">
+                <h2>Everything Asendify makes, in one place</h2>
+                <p>Practical playbooks, free tools and apps, each with its own page that lists exactly what is inside.</p>
+                <a href="../../books/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-improve-cold-email-deliverability" class="btn-primary">See all books</a>
+                <p style="margin:18px 0 8px">Or try something free first:</p>
+                <a href="../../tools/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-improve-cold-email-deliverability" class="btn-outline">Free tools &rarr;</a>
+            </div>
+            <aside class="hub-author" aria-labelledby="hub-author-h"><img src="../../assets/images/logo.png" alt="" width="48" height="48" loading="lazy"><div><h2 id="hub-author-h">Who writes these guides</h2><p>This guide is written by the Asendify editorial team, led by founder <a href="../../founder/">Manthan Bhendkar</a>. Asendify is a YouTube growth agency based in Pune, India, doing retention-focused editing for YouTube channels, including finance creators.</p><p><a href="../../founder/">About Manthan Bhendkar &rarr;</a> &middot; <a href="../../contact/">Spotted something out of date? Tell us</a></p></div></aside>
+            </div>
+        </article>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="" class="logo footer-logo">
+                        <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo"> Asendify
+                    </a>
+                    <p class="footer-tagline">Crafting cinematic visual experiences for brands and creators worldwide.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/asendify.digital/" class="social-link"
+                            aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@busterff1600" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z" />
+                                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"
+                                    stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/manthan-bhendkar-93b452395/" class="social-link"
+                            aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/manthanbhendkar" class="social-link" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div></div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../youtube">Video Editing</a></li>
+                        <li><a href="../../short-form/">Short Form Content</a></li>
+                        <li><a href="../../animations">Motion Graphics</a></li>
+                        <li><a href="../../youtube">YouTube Editing</a></li>
+                        <li><a href="../../youtube">Commercial Ads</a></li>
+                        <li><a href="../../books/">Books</a></li>
+                        <li><a href="https://playbook.asendify.co/affiliate">Affiliates: earn 30%</a></li>
+                        <li><a href="https://game.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Asendify Daily (free game)</a></li>
+                        <li><a href="https://anime.asendify.co/?utm_source=asendify&amp;utm_medium=footer">ASCEND (free anime)</a></li><li><a href="https://cowork.asendify.co/?utm_source=asendify&amp;utm_medium=footer">The Cowork Operator (course)</a></li>
+                        <li><a href="https://realestate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Real Estate playbook</a></li>
+                        <li><a href="https://www.asendify.co/roast/?utm_source=asendify&amp;utm_medium=footer">YouTube Channel Roast (free)</a></li>
+                        <li><a href="https://www.asendify.co/tools/">Free tools (32)</a></li>
+                        <li><a href="https://automate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Automation Blueprint</a></li>
+                        <li><a href="https://charts.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Chart Reader</a></li>
+                        <li><a href="https://web.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Instant Website</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>manthanbhendkaar@gmail.com</li>
+                        <li>Discord: manthanbhendkaar</li>
+                        <li>Remote — Worldwide</li>
+                        <li>24hr Response Time</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asendify. All rights reserved. <a href="../../privacy/">Privacy Policy</a></p>
+                <p>Crafted with precision &amp; passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/script.js?v=89"></script>
+    <script src="/assets/js/blossom.js?v=5" defer></script>
+</body>
+
+</html>
