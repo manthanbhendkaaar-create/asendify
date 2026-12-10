@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-733LBFR71P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-733LBFR71P');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Use a Null Object in After Effects</title>
+    <meta name="description" content="A null object is an invisible layer you use as a parent or controller in After Effects. How to parent layers to it, how null controllers differ, plus a worked example." />
+    <link rel="canonical" href="https://www.asendify.co/blog/how-to-use-a-null-object-in-after-effects/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to Use a Null Object in After Effects" />
+    <meta property="og:description" content="A null object is an invisible layer you use as a parent or controller in After Effects. How to parent layers to it, how null controllers differ, plus a worked example." />
+    <meta property="og:url" content="https://www.asendify.co/blog/how-to-use-a-null-object-in-after-effects/" />
+    <meta property="og:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Use a Null Object in After Effects" />
+    <meta name="twitter:description" content="A null object is an invisible layer you use as a parent or controller in After Effects. How to parent layers to it, how null controllers differ, plus a worked example." />
+    <meta name="twitter:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=85" />
+    <link rel="stylesheet" href="../../assets/css/ax-theme.css?v=1" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo1.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "xdj3054ut1");
+    </script>
+    <style>.post-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}.post-body th,.post-body td{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}.hub-author{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;margin:32px 0 8px;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03)}.hub-author img{width:48px;height:48px;border-radius:50%;flex:0 0 48px;object-fit:cover;background:#111}.hub-author h2{font-size:1.05em;margin:0 0 6px;color:#fff}.hub-author p{margin:0 0 8px;font-size:.95em;line-height:1.6}.hub-author p:last-child{margin:0}.hub-author a{color:#e6c86a}@media (max-width:759px){.hub-author{padding:16px;gap:12px}.hub-author img{width:40px;height:40px;flex-basis:40px}}</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How to Use a Null Object in After Effects", "description": "A null object is an invisible layer you use as a parent or controller in After Effects. How to parent layers to it, how null controllers differ, plus a worked example.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.asendify.co/assets/images/og-image.png", "mainEntityOfPage": "https://www.asendify.co/blog/how-to-use-a-null-object-in-after-effects/", "author": {"@type": "Person", "@id": "https://www.asendify.co/founder/#person", "name": "Manthan Bhendkar", "url": "https://www.asendify.co/founder/", "jobTitle": "Founder", "worksFor": {"@id": "https://www.asendify.co/#organization"}}, "publisher": {"@type": "Organization", "@id": "https://www.asendify.co/#organization", "name": "Asendify", "url": "https://www.asendify.co/", "logo": {"@type": "ImageObject", "url": "https://www.asendify.co/assets/images/logo.png"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a null object in After Effects?", "acceptedAnswer": {"@type": "Answer", "text": "It is an invisible layer with the properties of a visible layer, used mainly as a parent or controller, according to Adobe's layer help."}}, {"@type": "Question", "name": "Does a null object render?", "acceptedAnswer": {"@type": "Answer", "text": "It is invisible in the final picture. I did not find Adobe stating this in a quote I could cite, so confirm in your own preview."}}, {"@type": "Question", "name": "Can a layer have two parents?", "acceptedAnswer": {"@type": "Answer", "text": "No. A layer can have only one parent, but a parent can have many children."}}, {"@type": "Question", "name": "What is the difference between parenting and a null controller?", "acceptedAnswer": {"@type": "Answer", "text": "Parenting links Position, Scale and Rotation. A null controller for positional points links only position, so the layer can scale and rotate on its own."}}, {"@type": "Question", "name": "Do I need a null to animate a camera?", "acceptedAnswer": {"@type": "Answer", "text": "No, but Adobe suggests a null can drive a camera's Point of Interest so it follows a layer. Sources I opened on 10 December 2026: Adobe, layer properties and parenting, Adobe, create nulls for positional properties and paths, Adobe, creating layers. Search demand: Google autocomplete suggests \"how to use a null object in after effects\". Related: how to green screen in After Effects, how to make animated text in After Effects and best course to learn YouTube video editing.  The Retention Editing Accelerator (Asendify) · £2,428.69 one-time (₹3,39,999 in India) · A self-paced online course with 24 lessons on hooks, structure and pacing. No software tutorials and no promises of results. See the course"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.asendify.co/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.asendify.co/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Use a Null Object in After Effects", "item": "https://www.asendify.co/blog/how-to-use-a-null-object-in-after-effects/"}]}]}</script>
+</head>
+
+<body>
+
+    <div class="scroll-dark-overlay" aria-hidden="true"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="" class="logo">
+                <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Services
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu nav-dropdown-mega">
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Core Services</span>
+                            <a href="../../#work" class="nav-dropdown-link">YouTube Growth</a>
+                            <a href="https://ai.asendify.co/?utm_source=asendify&amp;utm_medium=nav&amp;utm_campaign=asendifyai" class="nav-dropdown-link btn-red-shine">Asendify AI</a>
+                            <a href="https://morningstarr.asendify.co/" class="nav-dropdown-link">AI Automations</a>
+                            <a href="https://web.asendify.co/" class="nav-dropdown-link">Web Design</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Content Types</span>
+                            <a href="../../short-form/" class="nav-dropdown-link">Short Form Content</a>
+                            <a href="../../animations/" class="nav-dropdown-link">2D Animations</a>
+                            <a href="../../3d/" class="nav-dropdown-link">3D Animations</a>
+                            <a href="../../youtube" class="nav-dropdown-link">YouTube Editing</a>
+                            <a href="../../podcast/" class="nav-dropdown-link">Podcast Editing</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Niche Content</span>
+                            <a href="../../gaming/" class="nav-dropdown-link">Gaming Content</a>
+                            <a href="../../vlogs/" class="nav-dropdown-link">Vlogs</a>
+                            <a href="../../ai/" class="nav-dropdown-link">AI Content</a>
+                            <a href="../../talkinghead/" class="nav-dropdown-link">Talking Head</a>
+                            <a href="../../explainer/" class="nav-dropdown-link">Comic Explainer</a>
+                            <a href="../../trading/" class="nav-dropdown-link">Trading</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="../../#work" class="nav-link">Work</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Resources
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../../#testimonials" class="nav-dropdown-link">Testimonials</a>
+                        <a href="../../case-studies" class="nav-dropdown-link">Case Studies</a>
+                        <a href="../../blog/" class="nav-dropdown-link">Blog</a>
+                        <a href="../../tools/retention-calculator/" class="nav-dropdown-link">Retention Calculator</a>
+                        <a href="../../tools/" class="nav-dropdown-link">Free Tools</a>
+                        <a href="../../#roi-calculator" class="nav-dropdown-link">ROI Calculator</a>
+                        <a href="https://playbook.asendify.co/" class="nav-dropdown-link">Secrets to become a celebrity on Youtube</a>
+                        <a href="../../programs/" class="nav-dropdown-link">Programs</a>
+                        <a href="../../books/" class="nav-dropdown-link">Books</a>
+                    </div>
+                </div>
+                <a href="../../books/" class="nav-link nav-books">Books</a> <a href="../../retention-doctor/" class="nav-link nav-books nav-doctor btn-red-shine">Retention Doctor</a>
+                <a href="../../#pricing" class="nav-link">Pricing</a>
+                <a href="../../policies" class="nav-link">Policies</a>
+                <a href="../../founder" class="nav-link">Founder</a>
+                <a href="../../contact" class="nav-link">Contact</a>
+                <a href="https://portal.asendify.co" class="nav-link nav-mobile-signin">Client Sign In</a>
+                <a rel="nofollow" href="../../book" class="btn-cta nav-mobile-cta">Work with us</a>
+            </nav>
+            <a href="https://portal.asendify.co" class="nav-signin" title="For existing Asendify clients">Client Sign In</a>
+            <a rel="nofollow" href="../../book" class="btn-cta">Work with us</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- hub-article: built by scripts/build_hub_articles.py from shop_articles (product=hub) -->
+        <article class="post-wrap">
+            <div class="container post-container">
+                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>
+                <div class="section-tag">Guide</div>
+                <h1 class="post-title">How to Use a Null Object in After Effects</h1>
+                <p class="post-meta">By the Asendify editorial team, led by <a href="../../founder/">Manthan Bhendkar</a> · 4 min read · Published 10 December 2026 · Last updated 10 December 2026</p>
+                <div class="svc-copy post-body">
+<p class="hub-disclosure"><em>Disclosure: Asendify publishes this page and makes some of the options mentioned here; ours are named as ours. Every option is described from its own official page, and prices and features can change, so check before you buy.</em></p>
+<p>A null object in After Effects is an invisible layer that has the properties of a visible layer, so you can use it as a parent to move, scale or rotate many layers together. You link other layers to it with the pick whip or the Parent menu. Asendify&#x27;s Retention Editing Accelerator (£2,428.69 one-time) is a self-paced editing course with no software tutorials, so it does not teach After Effects, and it promises no results.</p>
+<blockquote><p><strong>The Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · A self-paced course: 6 modules, 24 lessons with checklists, templates and an assignment in each, plus a PDF and a private course site. It has no software tutorials. Sales are final. <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-use-a-null-object-in-after-effects">See the course</a></p></blockquote>
+<h2>Key takeaways</h2>
+<ul><li>Adobe&#x27;s layer help describes a null object as an invisible layer with all the properties of a visible layer, which makes it a good parent (<a href="https://helpx.adobe.com/after-effects/using/layer-properties.html" rel="noopener">Adobe, layer properties</a>).</li><li>When you parent a layer, its Position, Scale, Rotation and Orientation (for 3D layers) become relative to the parent. Opacity is not affected, per the same page.</li><li>A layer has only one parent, but a parent can have many children, and you can still animate a child on its own.</li><li>Adobe&#x27;s separate Null controllers feature links only a position, so the linked layer can still scale and rotate independently (<a href="https://helpx.adobe.com/after-effects/using/create-nulls-for-positional-properties-and-paths.html" rel="noopener">Adobe, null controllers</a>).</li></ul>
+<h2>Step by step: parent layers to a null</h2>
+<ol><li><strong>Create a null object layer</strong> from the Layer menu. Adobe&#x27;s creating layers page lists null objects with cameras, lights and adjustment layers as layers made for special functions (<a href="https://helpx.adobe.com/after-effects/using/creating-layers.html" rel="noopener">Adobe, creating layers</a>). I could not confirm the exact menu path from the pages I opened, so look under Layer, New in your version.</li><li><strong>Show the Parent column</strong> in the Timeline panel (Columns, then Parent).</li><li><strong>Link each child layer.</strong> Drag the pick whip from the child to the null, or choose the null&#x27;s name from the child&#x27;s Parent menu.</li><li><strong>Animate the null.</strong> Keyframe its Position, Scale or Rotation and every child follows.</li><li><strong>To unlink,</strong> choose None in the Parent menu. Adobe says holding Alt (Windows) or Option (macOS) while assigning or removing a parent makes the child jump to the parent&#x27;s position.</li></ol>
+<h2>Parent or null controller?</h2>
+<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Feature</th><th>What it links</th><th>Best for</th></tr></thead><tbody><tr><td>Parenting to a null</td><td>Position, Scale, Rotation together</td><td>Moving a group of layers as one</td></tr><tr><td>Null controller for positional points</td><td>Position only</td><td>Controlling one point, such as an anchor point or path point</td></tr><tr><td>Camera linked to a null</td><td>The camera&#x27;s Point of Interest</td><td>Camera follows a layer, per Adobe&#x27;s examples</td></tr></tbody></table></div>
+<h2>Worked example</h2>
+<p>A creator builds a YouTube title card with five layers: a logo, a heading, a subheading, a line and a background shape. Rather than keyframing each one, they add a null, parent the logo, heading, subheading and line to it, and leave the background alone. They animate the null&#x27;s Position so the whole group slides in from the left over about 12 frames, then add a small Scale keyframe for a gentle push. If the client wants the timing changed, they edit one set of keyframes instead of four. These numbers are illustrative.</p>
+<blockquote><p><strong>The Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · Learn how to build edits that hold attention, with checklists to follow. It has no software tutorials, no results promised; sales are final. <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-use-a-null-object-in-after-effects">See the course</a></p></blockquote>
+<h2>Common mistakes</h2>
+<ul><li>Forgetting that the null is invisible, then wondering why nothing shows. Check its handles in the viewer.</li><li>Parenting a layer after animating it, which can make it jump. Use the Alt or Option behaviour from Adobe&#x27;s page on purpose.</li><li>Expecting opacity to follow the parent. Adobe says it does not.</li><li>Making long chains of parents, which gets hard to follow.</li></ul>
+<h2>Honest alternatives</h2>
+<ol><li><strong>Pre-compose the layers</strong> and animate the group as one layer.</li><li><strong>Use a null controller</strong> when you only want to control a position point.</li><li><strong>Use a simpler editor</strong> for plain titles. See <a href="https://www.asendify.co/blog/how-to-make-animated-text-in-after-effects/">how to make animated text in After Effects</a> or <a href="https://www.asendify.co/blog/how-to-make-a-youtube-intro-in-adobe-after-effects/">how to make a YouTube intro in Adobe After Effects</a>.</li></ol>
+<h2>FAQ</h2>
+<h3>What is a null object in After Effects?</h3>
+<p>It is an invisible layer with the properties of a visible layer, used mainly as a parent or controller, according to Adobe&#x27;s layer help.</p>
+<h3>Does a null object render?</h3>
+<p>It is invisible in the final picture. I did not find Adobe stating this in a quote I could cite, so confirm in your own preview.</p>
+<h3>Can a layer have two parents?</h3>
+<p>No. A layer can have only one parent, but a parent can have many children.</p>
+<h3>What is the difference between parenting and a null controller?</h3>
+<p>Parenting links Position, Scale and Rotation. A null controller for positional points links only position, so the layer can scale and rotate on its own.</p>
+<h3>Do I need a null to animate a camera?</h3>
+<p>No, but Adobe suggests a null can drive a camera&#x27;s Point of Interest so it follows a layer.</p>
+<p>Sources I opened on 10 December 2026: <a href="https://helpx.adobe.com/after-effects/using/layer-properties.html" rel="noopener">Adobe, layer properties and parenting</a>, <a href="https://helpx.adobe.com/after-effects/using/create-nulls-for-positional-properties-and-paths.html" rel="noopener">Adobe, create nulls for positional properties and paths</a>, <a href="https://helpx.adobe.com/after-effects/using/creating-layers.html" rel="noopener">Adobe, creating layers</a>. Search demand: Google autocomplete suggests &quot;how to use a null object in after effects&quot;.</p>
+<p>Related: <a href="https://www.asendify.co/blog/how-to-green-screen-in-after-effects/">how to green screen in After Effects</a>, <a href="https://www.asendify.co/blog/how-to-make-animated-text-in-after-effects/">how to make animated text in After Effects</a> and <a href="https://www.asendify.co/blog/best-course-to-learn-youtube-video-editing/">best course to learn YouTube video editing</a>.</p>
+<blockquote><p><strong>The Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · A self-paced online course with 24 lessons on hooks, structure and pacing. No software tutorials and no promises of results. <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-use-a-null-object-in-after-effects">See the course</a></p></blockquote>
+                </div>
+            <div class="post-cta">
+                <h2>Everything Asendify makes, in one place</h2>
+                <p>Practical playbooks, free tools and apps, each with its own page that lists exactly what is inside.</p>
+                <a href="../../books/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-use-a-null-object-in-after-effects" class="btn-primary">See all books</a>
+                <p style="margin:18px 0 8px">Or try something free first:</p>
+                <a href="../../tools/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-use-a-null-object-in-after-effects" class="btn-outline">Free tools &rarr;</a>
+            </div>
+            <aside class="hub-author" aria-labelledby="hub-author-h"><img src="../../assets/images/logo.png" alt="" width="48" height="48" loading="lazy"><div><h2 id="hub-author-h">Who writes these guides</h2><p>This guide is written by the Asendify editorial team, led by founder <a href="../../founder/">Manthan Bhendkar</a>. Asendify is a YouTube growth agency based in Pune, India, doing retention-focused editing for YouTube channels, including finance creators.</p><p><a href="../../founder/">About Manthan Bhendkar &rarr;</a> &middot; <a href="../../contact/">Spotted something out of date? Tell us</a></p></div></aside>
+            </div>
+        </article>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="" class="logo footer-logo">
+                        <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo"> Asendify
+                    </a>
+                    <p class="footer-tagline">Crafting cinematic visual experiences for brands and creators worldwide.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/asendify.digital/" class="social-link"
+                            aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@busterff1600" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z" />
+                                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"
+                                    stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/manthan-bhendkar-93b452395/" class="social-link"
+                            aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/manthanbhendkar" class="social-link" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div></div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../youtube">Video Editing</a></li>
+                        <li><a href="../../short-form/">Short Form Content</a></li>
+                        <li><a href="../../animations">Motion Graphics</a></li>
+                        <li><a href="../../youtube">YouTube Editing</a></li>
+                        <li><a href="../../youtube">Commercial Ads</a></li>
+                        <li><a href="../../books/">Books</a></li>
+                        <li><a href="https://playbook.asendify.co/affiliate">Affiliates: earn 30%</a></li>
+                        <li><a href="https://game.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Asendify Daily (free game)</a></li>
+                        <li><a href="https://anime.asendify.co/?utm_source=asendify&amp;utm_medium=footer">ASCEND (free anime)</a></li><li><a href="https://cowork.asendify.co/?utm_source=asendify&amp;utm_medium=footer">The Cowork Operator (course)</a></li>
+                        <li><a href="https://realestate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Real Estate playbook</a></li>
+                        <li><a href="https://www.asendify.co/roast/?utm_source=asendify&amp;utm_medium=footer">YouTube Channel Roast (free)</a></li>
+                        <li><a href="https://www.asendify.co/tools/">Free tools (32)</a></li>
+                        <li><a href="https://automate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Automation Blueprint</a></li>
+                        <li><a href="https://charts.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Chart Reader</a></li>
+                        <li><a href="https://web.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Instant Website</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>manthanbhendkaar@gmail.com</li>
+                        <li>Discord: manthanbhendkaar</li>
+                        <li>Remote — Worldwide</li>
+                        <li>24hr Response Time</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asendify. All rights reserved. <a href="../../privacy/">Privacy Policy</a></p>
+                <p>Crafted with precision &amp; passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/script.js?v=89"></script>
+    <script src="/assets/js/blossom.js?v=5" defer></script>
+</body>
+
+</html>

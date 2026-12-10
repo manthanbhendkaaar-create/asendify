@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-733LBFR71P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-733LBFR71P');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Make a Photo Montage in Premiere Pro</title>
+    <meta name="description" content="Build a photo montage in Premiere Pro: import, set still duration, Automate to Sequence, Set to Frame Size, add a zoom. Steps, a table and a worked example." />
+    <link rel="canonical" href="https://www.asendify.co/blog/how-to-make-a-photo-montage-in-premiere-pro/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to Make a Photo Montage in Premiere Pro" />
+    <meta property="og:description" content="Build a photo montage in Premiere Pro: import, set still duration, Automate to Sequence, Set to Frame Size, add a zoom. Steps, a table and a worked example." />
+    <meta property="og:url" content="https://www.asendify.co/blog/how-to-make-a-photo-montage-in-premiere-pro/" />
+    <meta property="og:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Make a Photo Montage in Premiere Pro" />
+    <meta name="twitter:description" content="Build a photo montage in Premiere Pro: import, set still duration, Automate to Sequence, Set to Frame Size, add a zoom. Steps, a table and a worked example." />
+    <meta name="twitter:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=85" />
+    <link rel="stylesheet" href="../../assets/css/ax-theme.css?v=1" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo1.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "xdj3054ut1");
+    </script>
+    <style>.post-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}.post-body th,.post-body td{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}.hub-author{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;margin:32px 0 8px;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03)}.hub-author img{width:48px;height:48px;border-radius:50%;flex:0 0 48px;object-fit:cover;background:#111}.hub-author h2{font-size:1.05em;margin:0 0 6px;color:#fff}.hub-author p{margin:0 0 8px;font-size:.95em;line-height:1.6}.hub-author p:last-child{margin:0}.hub-author a{color:#e6c86a}@media (max-width:759px){.hub-author{padding:16px;gap:12px}.hub-author img{width:40px;height:40px;flex-basis:40px}}</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How to Make a Photo Montage in Premiere Pro", "description": "Build a photo montage in Premiere Pro: import, set still duration, Automate to Sequence, Set to Frame Size, add a zoom. Steps, a table and a worked example.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.asendify.co/assets/images/og-image.png", "mainEntityOfPage": "https://www.asendify.co/blog/how-to-make-a-photo-montage-in-premiere-pro/", "author": {"@type": "Person", "@id": "https://www.asendify.co/founder/#person", "name": "Manthan Bhendkar", "url": "https://www.asendify.co/founder/", "jobTitle": "Founder", "worksFor": {"@id": "https://www.asendify.co/#organization"}}, "publisher": {"@type": "Organization", "@id": "https://www.asendify.co/#organization", "name": "Asendify", "url": "https://www.asendify.co/", "logo": {"@type": "ImageObject", "url": "https://www.asendify.co/assets/images/logo.png"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should each photo stay on screen?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single rule. Adobe's default is five seconds, which many people find slow for a montage, so shorten it to suit the music."}}, {"@type": "Question", "name": "How do I add transitions between photos?", "acceptedAnswer": {"@type": "Answer", "text": "Automate to Sequence adds cross-dissolves between clips by default. You can also see how to add transitions between clips in Premiere Pro."}}, {"@type": "Question", "name": "How do I stop photos being cropped?", "acceptedAnswer": {"@type": "Answer", "text": "Right-click the clip and choose Set to Frame Size so the whole image fits inside the frame."}}, {"@type": "Question", "name": "Can I add a zoom to every photo at once?", "acceptedAnswer": {"@type": "Answer", "text": "Save a motion preset from Effect Controls and drag it onto the other clips. Remember it overwrites existing keyframes."}}, {"@type": "Question", "name": "Does image size matter?", "acceptedAnswer": {"@type": "Answer", "text": "Adobe's performance advice suggests matching still image frame sizes to your sequence settings. Sources I opened on 10 December 2026: Adobe, Apply a Ken Burns effect, Adobe, Work with graphics and titles, Adobe, Performance optimization techniques for Premiere Pro. Search demand: Google autocomplete (opened 10 December 2026) suggests \"how to make a photo montage in premiere pro\". Related: how to use Ultra Key in Premiere Pro, Is Premiere Pro hard to learn? and Premiere Pro vs DaVinci Resolve.  The Retention Editing Accelerator (Asendify) · £2,428.69 one-time (₹3,39,999 in India) · A self-paced course with 6 modules and 24 lessons, a PDF and a private course site. No software tutorials. No promises of views or income. See the course"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.asendify.co/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.asendify.co/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Make a Photo Montage in Premiere Pro", "item": "https://www.asendify.co/blog/how-to-make-a-photo-montage-in-premiere-pro/"}]}]}</script>
+</head>
+
+<body>
+
+    <div class="scroll-dark-overlay" aria-hidden="true"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="" class="logo">
+                <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Services
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu nav-dropdown-mega">
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Core Services</span>
+                            <a href="../../#work" class="nav-dropdown-link">YouTube Growth</a>
+                            <a href="https://ai.asendify.co/?utm_source=asendify&amp;utm_medium=nav&amp;utm_campaign=asendifyai" class="nav-dropdown-link btn-red-shine">Asendify AI</a>
+                            <a href="https://morningstarr.asendify.co/" class="nav-dropdown-link">AI Automations</a>
+                            <a href="https://web.asendify.co/" class="nav-dropdown-link">Web Design</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Content Types</span>
+                            <a href="../../short-form/" class="nav-dropdown-link">Short Form Content</a>
+                            <a href="../../animations/" class="nav-dropdown-link">2D Animations</a>
+                            <a href="../../3d/" class="nav-dropdown-link">3D Animations</a>
+                            <a href="../../youtube" class="nav-dropdown-link">YouTube Editing</a>
+                            <a href="../../podcast/" class="nav-dropdown-link">Podcast Editing</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Niche Content</span>
+                            <a href="../../gaming/" class="nav-dropdown-link">Gaming Content</a>
+                            <a href="../../vlogs/" class="nav-dropdown-link">Vlogs</a>
+                            <a href="../../ai/" class="nav-dropdown-link">AI Content</a>
+                            <a href="../../talkinghead/" class="nav-dropdown-link">Talking Head</a>
+                            <a href="../../explainer/" class="nav-dropdown-link">Comic Explainer</a>
+                            <a href="../../trading/" class="nav-dropdown-link">Trading</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="../../#work" class="nav-link">Work</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Resources
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../../#testimonials" class="nav-dropdown-link">Testimonials</a>
+                        <a href="../../case-studies" class="nav-dropdown-link">Case Studies</a>
+                        <a href="../../blog/" class="nav-dropdown-link">Blog</a>
+                        <a href="../../tools/retention-calculator/" class="nav-dropdown-link">Retention Calculator</a>
+                        <a href="../../tools/" class="nav-dropdown-link">Free Tools</a>
+                        <a href="../../#roi-calculator" class="nav-dropdown-link">ROI Calculator</a>
+                        <a href="https://playbook.asendify.co/" class="nav-dropdown-link">Secrets to become a celebrity on Youtube</a>
+                        <a href="../../programs/" class="nav-dropdown-link">Programs</a>
+                        <a href="../../books/" class="nav-dropdown-link">Books</a>
+                    </div>
+                </div>
+                <a href="../../books/" class="nav-link nav-books">Books</a> <a href="../../retention-doctor/" class="nav-link nav-books nav-doctor btn-red-shine">Retention Doctor</a>
+                <a href="../../#pricing" class="nav-link">Pricing</a>
+                <a href="../../policies" class="nav-link">Policies</a>
+                <a href="../../founder" class="nav-link">Founder</a>
+                <a href="../../contact" class="nav-link">Contact</a>
+                <a href="https://portal.asendify.co" class="nav-link nav-mobile-signin">Client Sign In</a>
+                <a rel="nofollow" href="../../book" class="btn-cta nav-mobile-cta">Work with us</a>
+            </nav>
+            <a href="https://portal.asendify.co" class="nav-signin" title="For existing Asendify clients">Client Sign In</a>
+            <a rel="nofollow" href="../../book" class="btn-cta">Work with us</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- hub-article: built by scripts/build_hub_articles.py from shop_articles (product=hub) -->
+        <article class="post-wrap">
+            <div class="container post-container">
+                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>
+                <div class="section-tag">Guide</div>
+                <h1 class="post-title">How to Make a Photo Montage in Premiere Pro</h1>
+                <p class="post-meta">By the Asendify editorial team, led by <a href="../../founder/">Manthan Bhendkar</a> · 5 min read · Published 10 December 2026 · Last updated 10 December 2026</p>
+                <div class="svc-copy post-body">
+<p class="hub-disclosure"><em>Disclosure: Asendify publishes this page and makes some of the options mentioned here; ours are named as ours. Every option is described from its own official page, and prices and features can change, so check before you buy.</em></p>
+<p>To make a photo montage in Premiere Pro, import your photos, set how long each still lasts, select them in order in the Project panel&#x27;s Icon View, choose Automate to Sequence, then set the clips to the frame size and add a slow zoom with Scale keyframes. Asendify&#x27;s Retention Editing Accelerator (£2,428.69 one-time) is a self-paced editing course and promises no results. It has no software tutorials, so it will not teach these clicks.</p>
+<blockquote><p><strong>The Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · A self-paced course (not live coaching): 6 modules, 24 lessons with checklists, templates and an assignment in each, plus a PDF and a private course site. It has no software tutorials. Sales are final. <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-make-a-photo-montage-in-premiere-pro">See the course</a></p></blockquote>
+<h2>Key takeaways</h2>
+<ul><li>Still images appear as five-second clips by default, and you can change that for selected photos with the Speed/Duration command (<a href="https://helpx.adobe.com/si/premiere-pro/how-to/ken-burns-effect.html" rel="noopener">Adobe, Apply a Ken Burns effect</a>).</li><li>You can set the default for future imports under Edit &gt; Preferences &gt; Timeline &gt; Still Image Default Duration on Windows, or Premiere Pro &gt; Preferences &gt; Timeline on a Mac (<a href="https://helpx.adobe.com/si/premiere-pro/how-to/add-image-text-adjust-size.html" rel="noopener">Adobe, Work with graphics and titles</a>).</li><li>Automate to Sequence places the selected clips at the playhead and adds cross-dissolve transitions between them (Adobe, Ken Burns page).</li><li>Right-click and choose Set to Frame Size so large photos fit the frame and can still be scaled later without losing quality.</li><li>Adobe&#x27;s performance advice includes making still image frame sizes match your sequence settings (<a href="https://helpx.adobe.com/ph_fil/premiere-pro/kb/performance-optimization-techniques-for-premiere-pro.html" rel="noopener">Adobe, Performance optimization techniques</a>).</li></ul>
+<h2>Step by step</h2>
+<ol><li><strong>Set up.</strong> Work in the Assembly workspace, import your photos and create a sequence from a Digital SLR preset, as Adobe&#x27;s tutorial does.</li><li><strong>Set the still length.</strong> For future imports, change Still Image Default Duration in the Timeline preferences. For photos already imported, select them in the Project panel, right-click and choose Speed/Duration.</li><li><strong>Order the photos.</strong> Switch the Project panel to Icon View and select the photos in the order you want them.</li><li><strong>Automate to Sequence.</strong> Click Automate to Sequence and accept the defaults. The clips land at the playhead with cross-dissolves between them.</li><li><strong>Fit the frame.</strong> Select the clips on the timeline, right-click and choose Set to Frame Size. For a single clip, you can fine-tune Scale, Position and Rotation under Motion in Effect Controls.</li><li><strong>Add movement.</strong> Open Effect Controls (Shift+5), keyframe Scale across the clip, set the first keyframe to Ease Out and the second to Ease In, then play it back.</li><li><strong>Save a preset.</strong> Right-click Motion in Effect Controls, choose Save Preset, then drag it onto other clips from the Presets folder in the Effects panel. Adobe warns that dragging a preset overwrites existing keyframes.</li><li><strong>Add music</strong> and cut photo lengths to the beat.</li></ol>
+<h2>Settings at a glance</h2>
+<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Setting</th><th>Where</th><th>Notes</th></tr></thead><tbody><tr><td>Default still length</td><td>Preferences &gt; Timeline</td><td>Default is 5 seconds; applies to new imports</td></tr><tr><td>Change selected photos</td><td>Project panel, right-click &gt; Speed/Duration</td><td>Enter a new length</td></tr><tr><td>Order and transitions</td><td>Icon View, Automate to Sequence</td><td>Adds cross-dissolves</td></tr><tr><td>Fit photos</td><td>Timeline, right-click &gt; Set to Frame Size</td><td>Scale later in Effect Controls</td></tr><tr><td>Pan or zoom</td><td>Effect Controls, Scale keyframes</td><td>Ease Out then Ease In</td></tr></tbody></table></div>
+<h2>Worked example</h2>
+<p>A creator has 24 holiday photos and a 60-second song. They want each photo to last 2.5 seconds, so 24 photos fill 60 seconds. They select all 24 in the Project panel, choose Speed/Duration and enter 2 seconds 12 frames at 25 frames per second, which is close to 2.5 seconds. They arrange the photos in Icon View, run Automate to Sequence, set all clips to frame size, and save a slow zoom preset that they drag onto each photo. Total editing time is roughly 20 minutes. The figures are an illustration, so adjust them to your own music and frame rate.</p>
+<blockquote><p><strong>The Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · For people learning to edit who want structure and pacing methods, not software click-paths. Self-paced, no software tutorials, sales final, no results promised. <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-make-a-photo-montage-in-premiere-pro">See the course</a></p></blockquote>
+<h2>Common mistakes</h2>
+<ul><li>Leaving every photo at the default five seconds, which feels slow.</li><li>Skipping Set to Frame Size, so photos are cropped or oversized.</li><li>Dragging a motion preset onto a clip and overwriting keyframes you wanted to keep.</li><li>Using the same movement on every photo, which becomes repetitive.</li></ul>
+<h2>Honest alternatives</h2>
+<ol><li><strong>Free editors.</strong> Other editors can build slideshows too. See <a href="https://www.asendify.co/blog/davinci-resolve-vs-premiere-pro/">DaVinci Resolve vs Premiere Pro</a>.</li><li><strong>Templates.</strong> A ready-made slideshow template saves time if you do not need custom pacing.</li><li><strong>Fewer, better photos.</strong> A short montage often feels better than a long one.</li><li><strong>Work faster.</strong> See <a href="https://www.asendify.co/blog/how-to-edit-faster-in-premiere-pro/">how to edit faster in Premiere Pro</a>.</li></ol>
+<h2>FAQ</h2>
+<h3>How long should each photo stay on screen?</h3>
+<p>There is no single rule. Adobe&#x27;s default is five seconds, which many people find slow for a montage, so shorten it to suit the music.</p>
+<h3>How do I add transitions between photos?</h3>
+<p>Automate to Sequence adds cross-dissolves between clips by default. You can also see <a href="https://www.asendify.co/blog/how-to-add-transitions-between-clips-in-premiere-pro/">how to add transitions between clips in Premiere Pro</a>.</p>
+<h3>How do I stop photos being cropped?</h3>
+<p>Right-click the clip and choose Set to Frame Size so the whole image fits inside the frame.</p>
+<h3>Can I add a zoom to every photo at once?</h3>
+<p>Save a motion preset from Effect Controls and drag it onto the other clips. Remember it overwrites existing keyframes.</p>
+<h3>Does image size matter?</h3>
+<p>Adobe&#x27;s performance advice suggests matching still image frame sizes to your sequence settings.</p>
+<p>Sources I opened on 10 December 2026: <a href="https://helpx.adobe.com/si/premiere-pro/how-to/ken-burns-effect.html" rel="noopener">Adobe, Apply a Ken Burns effect</a>, <a href="https://helpx.adobe.com/si/premiere-pro/how-to/add-image-text-adjust-size.html" rel="noopener">Adobe, Work with graphics and titles</a>, <a href="https://helpx.adobe.com/ph_fil/premiere-pro/kb/performance-optimization-techniques-for-premiere-pro.html" rel="noopener">Adobe, Performance optimization techniques for Premiere Pro</a>. Search demand: Google autocomplete (opened 10 December 2026) suggests &quot;how to make a photo montage in premiere pro&quot;.</p>
+<p>Related: <a href="https://www.asendify.co/blog/how-to-use-ultra-key-in-premiere-pro/">how to use Ultra Key in Premiere Pro</a>, <a href="https://www.asendify.co/blog/is-premiere-pro-hard-to-learn/">Is Premiere Pro hard to learn?</a> and <a href="https://www.asendify.co/blog/premiere-pro-vs-davinci-resolve/">Premiere Pro vs DaVinci Resolve</a>.</p>
+<blockquote><p><strong>The Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · A self-paced course with 6 modules and 24 lessons, a PDF and a private course site. No software tutorials. No promises of views or income. <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-make-a-photo-montage-in-premiere-pro">See the course</a></p></blockquote>
+                </div>
+            <div class="post-cta">
+                <h2>Everything Asendify makes, in one place</h2>
+                <p>Practical playbooks, free tools and apps, each with its own page that lists exactly what is inside.</p>
+                <a href="../../books/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-make-a-photo-montage-in-premiere-pro" class="btn-primary">See all books</a>
+                <p style="margin:18px 0 8px">Or try something free first:</p>
+                <a href="../../tools/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-make-a-photo-montage-in-premiere-pro" class="btn-outline">Free tools &rarr;</a>
+            </div>
+            <aside class="hub-author" aria-labelledby="hub-author-h"><img src="../../assets/images/logo.png" alt="" width="48" height="48" loading="lazy"><div><h2 id="hub-author-h">Who writes these guides</h2><p>This guide is written by the Asendify editorial team, led by founder <a href="../../founder/">Manthan Bhendkar</a>. Asendify is a YouTube growth agency based in Pune, India, doing retention-focused editing for YouTube channels, including finance creators.</p><p><a href="../../founder/">About Manthan Bhendkar &rarr;</a> &middot; <a href="../../contact/">Spotted something out of date? Tell us</a></p></div></aside>
+            </div>
+        </article>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="" class="logo footer-logo">
+                        <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo"> Asendify
+                    </a>
+                    <p class="footer-tagline">Crafting cinematic visual experiences for brands and creators worldwide.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/asendify.digital/" class="social-link"
+                            aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@busterff1600" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z" />
+                                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"
+                                    stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/manthan-bhendkar-93b452395/" class="social-link"
+                            aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/manthanbhendkar" class="social-link" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div></div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../youtube">Video Editing</a></li>
+                        <li><a href="../../short-form/">Short Form Content</a></li>
+                        <li><a href="../../animations">Motion Graphics</a></li>
+                        <li><a href="../../youtube">YouTube Editing</a></li>
+                        <li><a href="../../youtube">Commercial Ads</a></li>
+                        <li><a href="../../books/">Books</a></li>
+                        <li><a href="https://playbook.asendify.co/affiliate">Affiliates: earn 30%</a></li>
+                        <li><a href="https://game.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Asendify Daily (free game)</a></li>
+                        <li><a href="https://anime.asendify.co/?utm_source=asendify&amp;utm_medium=footer">ASCEND (free anime)</a></li><li><a href="https://cowork.asendify.co/?utm_source=asendify&amp;utm_medium=footer">The Cowork Operator (course)</a></li>
+                        <li><a href="https://realestate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Real Estate playbook</a></li>
+                        <li><a href="https://www.asendify.co/roast/?utm_source=asendify&amp;utm_medium=footer">YouTube Channel Roast (free)</a></li>
+                        <li><a href="https://www.asendify.co/tools/">Free tools (32)</a></li>
+                        <li><a href="https://automate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Automation Blueprint</a></li>
+                        <li><a href="https://charts.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Chart Reader</a></li>
+                        <li><a href="https://web.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Instant Website</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>manthanbhendkaar@gmail.com</li>
+                        <li>Discord: manthanbhendkaar</li>
+                        <li>Remote — Worldwide</li>
+                        <li>24hr Response Time</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asendify. All rights reserved. <a href="../../privacy/">Privacy Policy</a></p>
+                <p>Crafted with precision &amp; passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/script.js?v=89"></script>
+    <script src="/assets/js/blossom.js?v=5" defer></script>
+</body>
+
+</html>
