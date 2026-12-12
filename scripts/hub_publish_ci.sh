@@ -43,7 +43,12 @@ json.dump(rows, open('/tmp/hub_rows.json', 'w'))
 print(len(rows), 'published hub rows')
 PY
 
-python3 scripts/build_hub_articles.py /tmp/hub_rows.json > "$OUT_FILE"
+# 2026-12-12 RULE 189(4): dead-page list (Supabase public.seo_noindex via RPC hub_noindex). Never fails the build.
+curl -s -m 60 -X POST "$SUPA/rest/v1/rpc/hub_noindex" -H "apikey: $ANON" -H "Authorization: Bearer $ANON" \
+  -H 'Content-Type: application/json' -d '{}' -o /tmp/hub_noindex.json || echo '[]' > /tmp/hub_noindex.json
+python3 -c "import json; d=json.load(open('/tmp/hub_noindex.json')); assert isinstance(d, list); print(len(d), 'noindex slugs')" || echo '[]' > /tmp/hub_noindex.json
+
+HUB_NOINDEX=/tmp/hub_noindex.json python3 scripts/build_hub_articles.py /tmp/hub_rows.json > "$OUT_FILE"
 cat "$OUT_FILE"
 
 if [ -z "$(git status --porcelain)" ]; then echo "up to date"; echo "changed=0" >> "${GITHUB_OUTPUT:-/dev/null}"; exit 0; fi

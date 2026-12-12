@@ -32,6 +32,16 @@ HUB_MARK = '<!-- hub-article: built by scripts/build_hub_articles.py from shop_a
 MAX_NEW = 450   # 2026-11-24: 200 left 133 of 333 hub pages waiting a day (258 pages/night + top-ups); 2026-11-21 (Manthan "ok 172", RULE 147): 172 retention hub pages a night; the old 12/run brake left pages 404 for days
 SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 LLMS_HEAD = '## Broad guides, roundups and comparisons (www.asendify.co)'
+# 2026-12-12 RULE 189(4) dead pages: slugs from Supabase public.seo_noindex (RPC hub_noindex, fetched by hub_publish_ci.sh
+# into $HUB_NOINDEX). Those pages stay live but get <meta name="robots" content="noindex,follow"> and leave sitemap.xml/llms.txt.
+NOINDEX = set()
+try:
+    _p = os.environ.get('HUB_NOINDEX', '')
+    if _p and os.path.exists(_p):
+        NOINDEX = {str(x.get('slug') if isinstance(x, dict) else x) for x in json.load(open(_p, encoding='utf-8'))}
+except Exception:
+    NOINDEX = set()
+ROBOTS_NOINDEX = '<meta name="robots" content="noindex,follow" />'
 
 
 
@@ -428,6 +438,7 @@ def page(r, T):
     head = (T['pre_head'] + f'<title>{t}</title>\n'
             f'    <meta name="description" content="{d}" />\n'
             f'    <link rel="canonical" href="{url}" />\n'
+            + (f'    {ROBOTS_NOINDEX}\n' if slug in NOINDEX else '') +
             f'    <meta property="og:type" content="article" />\n'
             f'    <meta property="og:title" content="{t}" />\n'
             f'    <meta property="og:description" content="{d}" />\n'
@@ -502,6 +513,48 @@ def llms(url, title, desc):
     open(p, 'w', encoding='utf-8').write(t)
 
 
+def sitemap_remove(url):
+    p = 'sitemap.xml'
+    t = open(p, encoding='utf-8').read()
+    t2 = re.sub(r'\s*<url>\s*<loc>' + re.escape(url) + r'</loc>.*?</url>', '', t, count=1, flags=re.S)
+    if t2 != t:
+        open(p, 'w', encoding='utf-8').write(t2)
+
+
+def llms_remove(url):
+    p = 'llms.txt'
+    if not os.path.exists(p):
+        return
+    t = open(p, encoding='utf-8').read()
+    t2 = re.sub(r'^- \[[^\n]*\]\(' + re.escape(url) + r'\)[^\n]*\n', '', t, flags=re.M)
+    if t2 != t:
+        open(p, 'w', encoding='utf-8').write(t2)
+
+
+def apply_noindex(done):
+    """RULE 189(4): drop NOINDEX pages from sitemap/llms and patch the ones on disk that this run didn't rebuild."""
+    changed = []
+    for slug in sorted(NOINDEX):
+        if not SLUG_RE.match(slug):
+            continue
+        url = f'{SITE}/blog/{slug}/'
+        sitemap_remove(url)
+        llms_remove(url)
+        if slug in done:
+            continue
+        out = f'blog/{slug}/index.html'
+        if not os.path.exists(out):
+            continue
+        h = open(out, encoding='utf-8').read()
+        if HUB_MARK not in h or 'name="robots"' in h:
+            continue
+        h2 = re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + '\n    ' + ROBOTS_NOINDEX, h, count=1)
+        if h2 != h:
+            open(out, 'w', encoding='utf-8').write(h2)
+            changed.append(slug)
+    return changed
+
+
 def all_pages_index():
     """8 Dec 2026: plain HTML index of every blog page, 500 links per page, at /blog/all/<n>/ (crawler discovery: Brave has no sitemap submission)."""
     import math
@@ -549,9 +602,13 @@ def main():
                 new_count += 1
         url = f'{SITE}/blog/{slug}/'
         add_card(slug, r['title'].strip(), (r.get('description') or '').strip(), kind_tag(r.get('keyword')), mins)
+        if slug in NOINDEX:
+            continue   # RULE 189(4): stays live, but not in sitemap.xml / llms.txt (apply_noindex removes old entries)
         sitemap(url, fmt_date(r.get('updated_at') or r['published_at'])[0].date().isoformat())
         llms(url, r['title'].strip(), (r.get('description') or '').strip())
+    noindexed = apply_noindex({str(r.get('slug') or '') for r in rows})
     all_pages_index()
+    changed += [s for s in noindexed if s not in changed]
     urls = [f'{SITE}/blog/{s}/' for s in changed]
     print(json.dumps({'total': len(rows), 'changed': changed, 'skipped': skipped,
                       'indexnow_urls': urls + ([f'{SITE}/blog/', f'{SITE}/sitemap.xml'] if urls else [])}))
