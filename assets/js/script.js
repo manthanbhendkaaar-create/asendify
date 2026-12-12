@@ -567,7 +567,8 @@ document.addEventListener('click', function (e) {
           // so their clicks were never saved; any of our own utm sources (asendify*, ai, ai-page) now counts.
           var med = u.searchParams.get('utm_medium'); if (!med || !/^(asendify|ai)([._-]|$)/.test(u.searchParams.get('utm_source') || '')) return;
           var sub = u.hostname.split('.')[0], pth = u.pathname;
-          var prod = sub !== 'www' ? (/hook-checker/.test(pth) ? 'hook-checker' : sub) : (/^\/youtube-starter/.test(pth) ? 'starter' : /^\/roast/.test(pth) ? 'roast' : /^\/books/.test(pth) ? 'books' : /^\/tools/.test(pth) ? 'tools' : '');
+          var prod = sub !== 'www' ? (/hook-checker/.test(pth) ? 'hook-checker' : sub) : (/^\/pro(\/|$)/.test(pth) ? 'pro' : /^\/retention-doctor(\/|$)/.test(pth) ? 'doctor' : /^\/youtube-starter/.test(pth) ? 'starter' : /^\/roast/.test(pth) ? 'roast' : /^\/books/.test(pth) ? 'books' : /^\/tools/.test(pth) ? 'tools' : '');
+          // 2026-12-12 (RULE 189 SEO for sales): clicks to the Pro Plan (/pro/) and Retention Doctor (/retention-doctor/) from www pages count too.
           if (!prod) return;
           var cta = (med + (u.searchParams.get('utm_content') ? '-' + u.searchParams.get('utm_content') : '')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
           var o = { cta: cta, prod: prod, page: path };
