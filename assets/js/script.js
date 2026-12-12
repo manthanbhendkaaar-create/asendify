@@ -563,7 +563,9 @@ document.addEventListener('click', function (e) {
         document.addEventListener('click', function (e) { try {
           var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
           var u = new URL(a.href, location.href); if (!/(^|\.)asendify\.co$/.test(u.hostname)) return;
-          var med = u.searchParams.get('utm_medium'); if (!med || !/^asendify/.test(u.searchParams.get('utm_source') || '')) return;
+          // 2026-12-12 (Manthan "fix the box tracking"): the AI-page product boxes use utm_source=ai-page / ai (not asendify),
+          // so their clicks were never saved; any of our own utm sources (asendify*, ai, ai-page) now counts.
+          var med = u.searchParams.get('utm_medium'); if (!med || !/^(asendify|ai)([._-]|$)/.test(u.searchParams.get('utm_source') || '')) return;
           var sub = u.hostname.split('.')[0], pth = u.pathname;
           var prod = sub !== 'www' ? (/hook-checker/.test(pth) ? 'hook-checker' : sub) : (/^\/youtube-starter/.test(pth) ? 'starter' : /^\/roast/.test(pth) ? 'roast' : /^\/books/.test(pth) ? 'books' : /^\/tools/.test(pth) ? 'tools' : '');
           if (!prod) return;
