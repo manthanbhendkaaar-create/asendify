@@ -565,7 +565,9 @@ document.addEventListener('click', function (e) {
           var u = new URL(a.href, location.href); if (!/(^|\.)asendify\.co$/.test(u.hostname)) return;
           // 2026-12-12 (Manthan "fix the box tracking"): the AI-page product boxes use utm_source=ai-page / ai (not asendify),
           // so their clicks were never saved; any of our own utm sources (asendify*, ai, ai-page) now counts.
-          var med = u.searchParams.get('utm_medium'); if (!med || !/^(asendify|ai)([._-]|$)/.test(u.searchParams.get('utm_source') || '')) return;
+          // 2026-12-14 (Manthan "playbook box on the top articles"): the new article boxes use utm_source=article&utm_medium=box
+          // &utm_content=top|mid, saved as cta 'box-top' / 'box-mid' with page = the article path.
+          var med = u.searchParams.get('utm_medium'); if (!med || !/^(asendify|ai|article)([._-]|$)/.test(u.searchParams.get('utm_source') || '')) return;
           var sub = u.hostname.split('.')[0], pth = u.pathname;
           var prod = sub !== 'www' ? (/hook-checker/.test(pth) ? 'hook-checker' : sub) : (/^\/pro(\/|$)/.test(pth) ? 'pro' : /^\/retention-doctor(\/|$)/.test(pth) ? 'doctor' : /^\/youtube-starter/.test(pth) ? 'starter' : /^\/roast/.test(pth) ? 'roast' : /^\/books/.test(pth) ? 'books' : /^\/tools/.test(pth) ? 'tools' : '');
           // 2026-12-12 (RULE 189 SEO for sales): clicks to the Pro Plan (/pro/) and Retention Doctor (/retention-doctor/) from www pages count too.

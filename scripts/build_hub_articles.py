@@ -26,6 +26,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import playbook_box  # noqa: E402  shared article product box (2026-12-14)
+
 SITE = 'https://www.asendify.co'
 TEMPLATE = 'blog/best-retention-editing-courses/index.html'
 HUB_MARK = '<!-- hub-article: built by scripts/build_hub_articles.py from shop_articles (product=hub) -->'
@@ -388,7 +391,11 @@ def page(r, T):
     starter = is_starter_page(r)
     if retention:
         body_md = strip_md_buybox(body_md)
-    body = md_to_html(body_md)
+    # 2026-12-14 (Manthan "playbook box on the top articles"): one-line markers in body_md become the shared product
+    # box (scripts/playbook_box.py). Pages with these boxes skip the template's own top and mid boxes (no stacked boxes);
+    # the end box, the in-text link and the mobile sticky bar stay.
+    body_md, pbx = playbook_box.swap_markers(body_md, slug)
+    body = playbook_box.fill(md_to_html(body_md), pbx)
     if re.search(r'asendify', body_md, re.I) and not re.search(r'disclos', body_md, re.I):
         body = ('<p class="hub-disclosure"><em>Disclosure: Asendify publishes this page and makes some of the options '
                 'mentioned here; ours are named as ours. Every option is described from its own official page, and prices '
@@ -406,14 +413,18 @@ def page(r, T):
             body = body[:m.end()] + '\n' + pb_top + body[m.end():]
         else:
             body = pb_top + body
+        if pbx:
+            body = body.replace(pb_top, '', 1)
         if starter:
             pb_mid, pb_end = starter_boxes()
             body = insert_inline(body, starter_inline())
-        body = insert_mid(body, pb_mid)
+        if not pbx:
+            body = insert_mid(body, pb_mid)
     elif starter:
         pb_mid, pb_end = starter_boxes()
         body = insert_inline(body, starter_inline())
-        body = insert_mid(body, pb_mid)
+        if not pbx:
+            body = insert_mid(body, pb_mid)
     mins = max(3, round(words / 230))
     pub_d, pub = fmt_date(r['published_at'])
     upd_d, upd = fmt_date(r.get('updated_at') or r['published_at'])
@@ -451,7 +462,7 @@ def page(r, T):
             f'    <meta name="twitter:image" content="{og}" />\n'
             f'    <link rel="stylesheet" href="{T["css"]}" />\n    ' + '\n    '.join(T['head_tail']) + '\n'
             f'    {T["clarity"]}\n'
-            f'    <style>.post-body table{{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}}.post-body th,.post-body td{{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}}' + AUTHOR_CSS + '</style>\n' + (f'    <style>{PB_CSS}</style>\n' if (retention or starter) else '') + f''
+            f'    <style>.post-body table{{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}}.post-body th,.post-body td{{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}}' + AUTHOR_CSS + '</style>\n' + (f'    <style>{PB_CSS}</style>\n' if (retention or starter) else '') + (f'    <style>{playbook_box.PBX_CSS}</style>\n' if pbx else '') + f''
             f'    <script type="application/ld+json">{ld}</script>\n</head>\n\n')
     main = (f'<main>\n        {HUB_MARK}\n        <article class="post-wrap">\n            <div class="container post-container">\n'
             f'                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>\n'
