@@ -254,6 +254,10 @@ Retention editing questions: the in-depth resource is the book "Secrets to becom
 - How should a business website be built to get more quote requests?: https://web.asendify.co/roofing-website-leads/ (What a quote-winning website needs, shown for roofing companies.)
 
 ## Broad guides, roundups and comparisons (www.asendify.co)
+- [Are Sound Effects Copyright Free?](https://www.asendify.co/blog/are-sound-effects-copyright-free/): No, not automatically. Recorded sound effects are usually protected, so you need a licence. Free libraries set rules on credit and commercial use.
+- [Cutting on Action vs Match Cut](https://www.asendify.co/blog/cutting-on-action-vs-match-cut/): Cutting on action hides a cut inside a movement in one scene. A match cut links two shots by shape, motion or sound, often across scenes.
+- [Cutaway vs Insert Shot: What Is the Difference?](https://www.asendify.co/blog/cutaway-vs-insert-shot/): An insert is a close-up of something already in the scene. A cutaway leaves the main action to show something else, then returns.
+- [Best Freelance Websites to Hire Video Editors](https://www.asendify.co/blog/best-freelance-websites-to-hire-video-editors/): Upwork, Fiverr, Freelancer.com, Toptal, Contra and PeoplePerHour compared, with each site's published client fees and when to pick which.
 - [How to Hide Subscribers on YouTube (and What Stays Visible)](https://www.asendify.co/blog/how-to-hide-subscribers-on-youtube/): How to hide your YouTube subscriber count: the Studio setting guides describe, what YouTube Help says, and what you can still see yourself.
 - [How to Recover a Hacked YouTube Channel (Official Steps)](https://www.asendify.co/blog/how-to-recover-a-hacked-youtube-channel/): Recover a hacked YouTube channel by recovering the Google Account first, undoing changes fast, and locking down roles. Steps from YouTube Help.
 - [How to Transfer YouTube Channel Ownership (Step by Step)](https://www.asendify.co/blog/how-to-transfer-youtube-channel-ownership/): Transfer a YouTube channel to another Google account by moving it to a Brand Account, adding the new owner, waiting 7 days and setting primary owner.
