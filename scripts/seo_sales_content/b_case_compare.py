@@ -1,79 +1,11 @@
-# OverSimplified case study (approved facts only: "we've worked with channels like OverSimplified";
-# 10K -> 9M subscribers in 14 months; the four steps already published on /case-studies/) and the RULE 189
-# comparison pages. Competitor facts come from their own official pages, checked 12 Dec 2026.
+# Comparison pages (RULE 189).
 
 CHECK = '12 December 2026'
 DISC = ('<p class="sx-note"><em>Disclosure: Asendify makes {ours}. The other options are described from their own official pages or named third-party rate guides '
         '(checked ' + CHECK + '), and we are not affiliated with them. Prices and features change, so check before you buy.</em></p>')
 
-CASE = {
-    'slug': 'case-studies/oversimplified/', 'nav_name': 'OverSimplified case study', 'tag': 'Case study',
-    'title': 'OverSimplified Case Study: 10K to 9M Subscribers in 14 Months',
-    'description': 'OverSimplified grew from 10K to 9M subscribers in 14 months. The retention approach behind our work, and what finance channels can learn.',
-    'h1': 'OverSimplified: <em>10K to 9M subscribers in 14 months</em>', 'h1_text': 'OverSimplified: 10K to 9M subscribers in 14 months',
-    'crumbs': [('Case studies', 'case-studies/'), ('OverSimplified', 'case-studies/oversimplified/')],
-    'service': True, 'product': 'pro', 'product_alt': 'playbook', 'medium': 'case_study', 'verdict_label': 'At a glance',
-    'verdict': 'We\'ve worked with channels like OverSimplified, the animated history channel, which grew from about 10K to 9M subscribers in 14 months. '
-               'Our published case-study summary describes a retention-first approach: finding where long historical exposition lost viewers, restructuring episodes into story beats, opening mid-conflict and locking a predictable release rhythm. '
-               'The same retention system runs on every video in Asendify\'s <a href="/pro/">Pro Plan</a> (£5,800/month).',
-    'box_title': 'Want the same retention system on your videos?',
-    'box_points': ['A dedicated editor who learns your channel', 'Unlimited edited videos made one at a time (fair-use limit)',
-                   'Priority turnaround and a monthly retention report', 'No sales call: pay on the page'],
-    'box_fine': 'We don\'t promise views or subscribers; we edit for retention and report on it. To learn the system yourself, see the <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=case_study_alt&amp;utm_campaign=case-studies-oversimplified">Retention playbook</a>.',
-    'body': '''
-<table>
-<thead><tr><th>Channel</th><th>Type</th><th>Before</th><th>After</th><th>Time</th></tr></thead>
-<tbody><tr><td>OverSimplified</td><td>History / storytelling (animated)</td><td>10K subscribers</td><td>9M subscribers</td><td>14 months</td></tr></tbody>
-</table>
-<p class="sx-note">OverSimplified is an independent channel. This page describes the retention approach behind our work; it is not an endorsement by the channel, and channel growth always has many causes beyond editing.</p>
-
-<h2>The problem: dense information that loses people before the payoff</h2>
-<p>History, like finance, asks viewers to absorb a lot of context before the interesting part. Our published case-study summary puts the drop-offs in long stretches of historical exposition: background delivered before viewers had a reason to care about it.</p>
-
-<h2>What changed</h2>
-<p>The work followed the four-stage system on our <a href="/case-studies/">case studies page</a>:</p>
-<ol>
-<li><strong>Diagnosed the drop-off.</strong> Long historical exposition was losing viewers before the narrative payoff.</li>
-<li><strong>Rebuilt the cut.</strong> Episodes were restructured into serialised story beats, edited for narrative momentum.</li>
-<li><strong>Re-cut the hook.</strong> Every video opens mid-conflict and defers context until viewers are already invested.</li>
-<li><strong>Locked the cadence.</strong> A predictable release rhythm and consistent thumbnail language built a returning audience.</li>
-</ol>
-
-<h2>What finance and explainer channels can take from it</h2>
-<p>These are our lessons for finance creators, not claims about OverSimplified:</p>
-<ul>
-<li><strong>Open mid-conflict.</strong> In finance that means opening on the stakes ("this rate change costs the average borrower...") rather than a market recap.</li>
-<li><strong>Context on demand.</strong> Give background at the moment the viewer needs it to understand the next beat, not up front.</li>
-<li><strong>Story beats, not lists.</strong> A sequence of "and then this happened, which meant..." holds better than a list of facts, whether it is a war or an earnings season.</li>
-<li><strong>A rhythm viewers can rely on.</strong> Weekly market breakdowns and monthly portfolio reviews work because people know when the next one lands.</li>
-</ul>
-<p>Our finance-specific guides apply this to each niche: <a href="/finance-video-editing/">finance video editing</a>, <a href="/finance-video-editing/stock-market/">stock market</a>, <a href="/finance-video-editing/personal-finance/">personal finance</a> and <a href="/finance-video-editing/faceless-finance-channels/">faceless finance channels</a>.</p>
-
-{{PRODUCT_BOX}}
-''',
-    'faqs': [
-        ('Did Asendify work with OverSimplified?', 'We\'ve worked with channels like OverSimplified, which grew from about 10K to 9M subscribers in 14 months.'),
-        ('Does Asendify guarantee similar growth?', 'No. Growth has many causes, and we don\'t promise views, subscribers or income. We edit every video for retention and report on how retention moves each month.'),
-        ('Is OverSimplified a finance channel?', 'No, it is an animated history channel. It is on our finance pages because the editing problem is similar: dense information that only holds viewers when the structure pulls them through.'),
-        ('How can I get the same retention system on my channel?', 'Done for you: the <a href="/pro/">Pro Plan</a> (£5,800/month, no sales call). Yourself: the <a href="https://playbook.asendify.co/">Retention playbook</a> (£1,250 one-time).'),
-    ],
-    'related': ['finance-video-editing/', 'finance-video-editing/pricing/', 'finance-video-editing/stock-market/'],
-    'related_extra': [('All case studies', '/case-studies/')],
-}
-
-
-def cmp_page(slug, nav, title, desc, h1, h1_text, verdict, body, faqs, product, alt=None, ours='', related=None, box=None):
-    p = {'slug': 'compare/' + slug + '/', 'nav_name': nav, 'tag': 'Honest comparison', 'title': title, 'description': desc,
-         'h1': h1, 'h1_text': h1_text, 'crumbs': [('Comparisons', 'compare/'), (nav, 'compare/' + slug + '/')],
-         'product': product, 'product_alt': alt, 'medium': 'compare', 'verdict': verdict, 'verdict_label': 'Verdict',
-         'body': DISC.format(ours=ours) + body + '\n{{PRODUCT_BOX}}\n', 'faqs': faqs,
-         'related': related or [], 'related_title': 'More honest comparisons'}
-    if product == 'pro':
-        p['service'] = True
-    if box:
-        p.update(box)
-    return p
-
+# 2026-12-18 (Manthan): the OverSimplified case study was removed. Asendify never worked with OverSimplified, MegaloMedia
+# or Mors Mutual; their logos on the old site were reference only. Never claim them. Only true claim: one video for Older Brother.
 
 ALLCMP = ['compare/retention-playbook-vs-udemy-skillshare-editing-courses/', 'compare/jordan-orme-editing-formula-alternative/',
           'compare/tubebuddy-retention-analyzer-alternative/', 'compare/fiverr-finance-editor-vs-retention-agency/']
@@ -134,7 +66,7 @@ ORME = cmp_page('jordan-orme-editing-formula-alternative', 'The Editing Formula 
 <table>
 <thead><tr><th></th><th>The Editing Formula (Jordan Orme)</th><th>Retention playbook (Asendify)</th></tr></thead>
 <tbody>
-<tr><td>Made by</td><td>Jordan Orme, a video editor whose page lists work for clients including Justin Bieber, MrBeast, Google, Nike and Facebook</td><td>Asendify, a YouTube retention-editing agency (we\'ve worked with channels like OverSimplified)</td></tr>
+<tr><td>Made by</td><td>Jordan Orme, a video editor whose page lists work for clients including Justin Bieber, MrBeast, Google, Nike and Facebook</td><td>Asendify, a YouTube retention-editing agency</td></tr>
 <tr><td>Format (per official page)</td><td>Video course: 6 modules plus bonus and new lessons, lifetime access and updates, a Discord community, raw practice footage, music and sound effects</td><td>A one-time guide (PDF) to our retention system</td></tr>
 <tr><td>Topics</td><td>Story and editing mindset, project setup, pulling selects, the edit (storytelling, audio, effects), finishing (colour, audio mix, export), and the editing business (finding clients, pricing)</td><td>Hooks, pacing, pattern interrupts, open loops, re-hooks, endings, and reading the YouTube retention graph</td></tr>
 <tr><td>Price</td><td>$997 one-time, or a three-payment plan, as listed on its page</td><td>£1,250 one-time (£862.07 + £387.93 service fee)</td></tr>
@@ -272,4 +204,4 @@ INDEX = {
     'faqs': [('Are Asendify\'s comparisons biased?', 'We make some of the options, so we disclose that on every page, describe every option from its own official page, and say plainly when another option is the better choice.')],
 }
 
-PAGES = [CASE, UDEMY, ORME, TUBEBUDDY, FIVERR, INDEX]
+PAGES = [UDEMY, ORME, TUBEBUDDY, FIVERR, INDEX]  # 2026-12-18 (Manthan): CASE removed - Asendify never worked with OverSimplified; never publish it

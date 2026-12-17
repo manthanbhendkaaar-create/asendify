@@ -1,17 +1,15 @@
 # Finance video editing cluster (RULE 189, 12 Dec 2026). Facts used: Pro Plan £4,000/month + 45% fee = £5,800/month,
 # dedicated editor, unlimited edited videos made one at a time (fair use), priority turnaround, monthly retention report,
-# no sales call. Proof: "we've worked with channels like OverSimplified" (10K -> 9M subscribers in 14 months).
+# no sales call. 2026-12-18 (Manthan): no client claims: Asendify did NOT work with OverSimplified, MegaloMedia or Mors Mutual (logos were reference only); only true claim: edited one video for Older Brother.
 # No guarantees, no invented numbers or reviews. Competitor ranges are cited to their sources with the check date.
 
 H = 'finance-video-editing/'
 CR = [('Finance video editing', H)]
 NICHES = [H + 'stock-market/', H + 'crypto/', H + 'personal-finance/', H + 'real-estate-investing/', H + 'trading-forex/',
           H + 'faceless-finance-channels/']
-ALL = [H] + NICHES + [H + 'pricing/', 'case-studies/oversimplified/', 'compare/fiverr-finance-editor-vs-retention-agency/']
+ALL = [H] + NICHES + [H + 'pricing/', 'compare/fiverr-finance-editor-vs-retention-agency/']
 
-PROOF = ('<p><strong>Proof, stated plainly:</strong> we\'ve worked with channels like <a href="/case-studies/oversimplified/">OverSimplified</a>, '
-         'which went from 10K to 9M subscribers in 14 months. It is a history channel, not a finance one, but the editing problem is the same: '
-         'dense information that people only keep watching if the structure pulls them through. We don\'t promise views, subscribers or income.</p>')
+PROOF = ''  # 2026-12-18: false OverSimplified claim removed (Manthan)
 
 COMPLIANCE_NOTE = ('<p class="sx-note">This is editing guidance, not legal or financial advice. Your channel\'s compliance is your responsibility: '
                    'in the UK the FCA\'s finalised guidance on financial promotions on social media (FG24/1, March 2024) applies to finfluencers, and in the US '
@@ -128,7 +126,7 @@ PILLAR = {
         FAQ_GUARANTEE, FAQ_CALL,
         ('Is there a cheaper way to get finance videos that hold attention?', 'Yes. Edit yourself with the <a href="https://playbook.asendify.co/">Retention playbook</a> (£1,250 one-time), or use <a href="/retention-doctor/">Retention Doctor</a> (£145/month) to see where viewers leave each video and what to fix.'),
     ],
-    'related': NICHES + [H + 'pricing/', 'case-studies/oversimplified/', 'compare/fiverr-finance-editor-vs-retention-agency/'],
+    'related': NICHES + [H + 'pricing/', 'compare/fiverr-finance-editor-vs-retention-agency/'],
     'related_title': 'Finance editing guides',
     'related_extra': [('How to edit finance YouTube videos (7 techniques)', '/blog/how-to-edit-finance-youtube-videos/'),
                       ('Choosing an editing agency for a finance channel', '/blog/choosing-a-youtube-editing-agency-for-finance-channels/')],

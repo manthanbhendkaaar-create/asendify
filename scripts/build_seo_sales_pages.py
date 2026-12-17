@@ -4,7 +4,6 @@ then make a system to beat it and sell our packages").
 
 Builds hand-written pages from scripts/seo_sales_content/*.py into static HTML:
   /finance-video-editing/ (pillar) + 6 niche pages + /finance-video-editing/pricing/
-  /case-studies/oversimplified/
   /compare/<slug>/ comparison pages (+ /compare/ index)
 Each page: short verdict first, real content, FAQPage + Service/Article + BreadcrumbList JSON-LD, OG image
 (<dir>/og.png, rendered by scripts/render_og.py), Meta pixel (PageView, same consent rule as /pro/), the site's
@@ -201,8 +200,7 @@ def build_page(p, all_pages, L):
             f'<div class="sx-verdict" id="verdict"><span class="k">{esc(p.get("verdict_label", "Short answer"))}</span><p>{p["verdict"]}</p></div>\n'
             f'<div class="svc-copy post-body">\n{body}\n{faq_html(p["faqs"])}\n{rel_html}\n'
             f'<aside class="sx-author"><b>Who wrote this.</b> The Asendify team, led by founder <a href="/founder/">Manthan Bhendkar</a>. '
-            'Asendify is a YouTube retention-editing agency (we\'ve worked with channels like '
-            '<a href="/case-studies/oversimplified/">OverSimplified</a>) and makes the Retention playbook and Retention Doctor. '
+            'Asendify is a YouTube retention-editing agency and makes the Retention playbook and Retention Doctor. '
             'Prices on this page were checked on ' + upd_h + '; other companies\' prices change, so check their pages before you buy.</aside>\n'
             '</div></div></article>\n</main>\n')
     scripts = ('\n    <script src="/assets/js/script.js?v=92"></script>\n    <script src="/assets/js/blossom.js?v=5" defer></script>\n'

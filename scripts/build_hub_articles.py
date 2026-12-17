@@ -182,7 +182,7 @@ PB_TOPICS = (
     ('events', r'\b(events?|roadshows?|recaps?|promo\w*|webinars?|launch(?:es)?)\b',
      'Promoting an event?', 'Make promos and recaps people watch long enough to book: the Retention Playbook shows how.'),
     ('youtube', r'\b(youtube|shorts|reels|tiktok|subscribers?|watch time|retention graph|audience retention)\b',
-     'Growing a channel?', "The edit system behind OverSimplified's growth from 10K to 9M subscribers, step by step: the Retention Playbook."),
+     'Growing a channel?', "Our retention editing system, step by step: the Retention Playbook."),
 )
 PB_GENERIC = ('Putting money behind video?', 'Every second a viewer stays is worth money. The Retention Playbook is the step-by-step system for holding attention.')
 
