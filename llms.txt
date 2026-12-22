@@ -250,6 +250,9 @@ Retention editing questions: the in-depth resource is the book "Secrets to becom
 - How should a business website be built to get more quote requests?: https://web.asendify.co/roofing-website-leads/ (What a quote-winning website needs, shown for roofing companies.)
 
 ## Broad guides, roundups and comparisons (www.asendify.co)
+- [How to Become a Film Editor](https://www.asendify.co/blog/how-to-become-a-film-editor/): Learn editing software, build a showreel, start as a runner or trainee, then assist. Routes, pay figures from BLS and Prospects, and a sample plan.
+- [What Is a Documentary Editor?](https://www.asendify.co/blog/what-is-a-documentary-editor/): A documentary editor turns many hours of real footage into a story, shaping structure with the director. Duties, skills, process and a worked example.
+- [How to Write a Smash Cut in a Script](https://www.asendify.co/blog/how-to-write-a-smash-cut-in-a-script/): Type SMASH CUT TO: between the two scenes, set up the line or image just before it, and make the next scene clash. Format, example and mistakes.
 - [Can DaVinci Resolve Be Used for Photo Editing?](https://www.asendify.co/blog/can-davinci-resolve-be-used-for-photo-editing/): Yes. DaVinci Resolve 21 added a Photo page with RAW support, grading and albums. Free exports cap at UHD width, and some tools sit on the Color page.
 - [How Many Types of Video Editing Are There?](https://www.asendify.co/blog/how-many-types-of-video-editing-are-there/): There is no fixed number. Sources list linear, non-linear, offline, online, live and cloud workflows, plus five common cuts and several editing styles.
 - [Can You Edit Videos on Any Laptop?](https://www.asendify.co/blog/can-you-edit-videos-on-any-laptop/): You can edit basic video on many laptops, but 8 GB RAM and an SSD are a floor and 16 GB is better. 4K and effects need more. Specs from Intel and Lenovo.
