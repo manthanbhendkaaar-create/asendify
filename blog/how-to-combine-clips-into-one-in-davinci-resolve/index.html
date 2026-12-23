@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-733LBFR71P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-733LBFR71P');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Combine Clips Into One in DaVinci Resolve</title>
+    <meta name="description" content="Select the clips, right-click one and choose New Compound Clip. Or render the timeline to make one real video file." />
+    <link rel="canonical" href="https://www.asendify.co/blog/how-to-combine-clips-into-one-in-davinci-resolve/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to Combine Clips Into One in DaVinci Resolve" />
+    <meta property="og:description" content="Select the clips, right-click one and choose New Compound Clip. Or render the timeline to make one real video file." />
+    <meta property="og:url" content="https://www.asendify.co/blog/how-to-combine-clips-into-one-in-davinci-resolve/" />
+    <meta property="og:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Combine Clips Into One in DaVinci Resolve" />
+    <meta name="twitter:description" content="Select the clips, right-click one and choose New Compound Clip. Or render the timeline to make one real video file." />
+    <meta name="twitter:image" content="https://www.asendify.co/assets/images/og-image.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=85" />
+    <link rel="stylesheet" href="../../assets/css/ax-theme.css?v=1" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo1.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "xdj3054ut1");
+    </script>
+    <style>.post-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95em}.post-body th,.post-body td{border:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;vertical-align:top}.hub-author{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;margin:32px 0 8px;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03)}.hub-author img{width:48px;height:48px;border-radius:50%;flex:0 0 48px;object-fit:cover;background:#111}.hub-author h2{font-size:1.05em;margin:0 0 6px;color:#fff}.hub-author p{margin:0 0 8px;font-size:.95em;line-height:1.6}.hub-author p:last-child{margin:0}.hub-author a{color:#e6c86a}@media (max-width:759px){.hub-author{padding:16px;gap:12px}.hub-author img{width:40px;height:40px;flex-basis:40px}}</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How to Combine Clips Into One in DaVinci Resolve", "description": "Select the clips, right-click one and choose New Compound Clip. Or render the timeline to make one real video file.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.asendify.co/assets/images/og-image.png", "mainEntityOfPage": "https://www.asendify.co/blog/how-to-combine-clips-into-one-in-davinci-resolve/", "author": {"@type": "Person", "@id": "https://www.asendify.co/founder/#person", "name": "Manthan Bhendkar", "url": "https://www.asendify.co/founder/", "jobTitle": "Founder", "worksFor": {"@id": "https://www.asendify.co/#organization"}}, "publisher": {"@type": "Organization", "@id": "https://www.asendify.co/#organization", "name": "Asendify", "url": "https://www.asendify.co/", "logo": {"@type": "ImageObject", "url": "https://www.asendify.co/assets/images/logo.png"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a compound clip reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "No new file is made, so nothing is re-encoded at that stage. Quality is set when you render."}}, {"@type": "Question", "name": "Can I undo a compound clip?", "acceptedAnswer": {"@type": "Answer", "text": "Use undo straight away. Later, the manual says compound clips can be decomposed into their component clips."}}, {"@type": "Question", "name": "Can I reuse a compound clip?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It sits in the Media Pool, so you can drag it onto a timeline again."}}, {"@type": "Question", "name": "Will this merge my original files?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your source footage stays separate. Only a render creates a new combined file.  Retention Editing Accelerator (Asendify) · £2,428.69 one-time (₹3,39,999 in India) · For creators and editors who want to keep viewers watching: a self-paced course with 6 modules, 24 lessons, checklists, templates and an assignment in every lesson. No results promised; sales are final (a faulty file is fixed or refunded). See the course Last updated: 23 December 2026. Sources: DaVinci Resolve 18.6 manual, compound clips (mirror); Boris FX: merge clips in DaVinci Resolve; Blackmagic Design training books. Menu names can differ between versions."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.asendify.co/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.asendify.co/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Combine Clips Into One in DaVinci Resolve", "item": "https://www.asendify.co/blog/how-to-combine-clips-into-one-in-davinci-resolve/"}]}]}</script>
+</head>
+
+<body>
+
+    <div class="scroll-dark-overlay" aria-hidden="true"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="" class="logo">
+                <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo">
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="../../" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Services
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu nav-dropdown-mega">
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Core Services</span>
+                            <a href="../../#work" class="nav-dropdown-link">YouTube Growth</a>
+                            <a href="https://ai.asendify.co/?utm_source=asendify&amp;utm_medium=nav&amp;utm_campaign=asendifyai" class="nav-dropdown-link btn-red-shine">Asendify AI</a>
+                            <a href="https://morningstarr.asendify.co/" class="nav-dropdown-link">AI Automations</a>
+                            <a href="https://web.asendify.co/" class="nav-dropdown-link">Web Design</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Content Types</span>
+                            <a href="../../short-form/" class="nav-dropdown-link">Short Form Content</a>
+                            <a href="../../animations/" class="nav-dropdown-link">2D Animations</a>
+                            <a href="../../3d/" class="nav-dropdown-link">3D Animations</a>
+                            <a href="../../youtube" class="nav-dropdown-link">YouTube Editing</a>
+                            <a href="../../podcast/" class="nav-dropdown-link">Podcast Editing</a>
+                        </div>
+                        <div class="nav-dropdown-col">
+                            <span class="nav-dropdown-heading">Niche Content</span>
+                            <a href="../../gaming/" class="nav-dropdown-link">Gaming Content</a>
+                            <a href="../../vlogs/" class="nav-dropdown-link">Vlogs</a>
+                            <a href="../../ai/" class="nav-dropdown-link">AI Content</a>
+                            <a href="../../talkinghead/" class="nav-dropdown-link">Talking Head</a>
+                            <a href="../../explainer/" class="nav-dropdown-link">Comic Explainer</a>
+                            <a href="../../trading/" class="nav-dropdown-link">Trading</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="../../#work" class="nav-link">Work</a>
+                <div class="nav-item-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">
+                        Resources
+                        <svg class="nav-dropdown-arrow" viewBox="0 0 12 8" width="10" height="7" fill="none">
+                            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../../blog/" class="nav-dropdown-link">Blog</a>
+                        <a href="../../tools/retention-calculator/" class="nav-dropdown-link">Retention Calculator</a>
+                        <a href="../../tools/" class="nav-dropdown-link">Free Tools</a>
+                        <a href="../../#roi-calculator" class="nav-dropdown-link">ROI Calculator</a>
+                        <a href="https://playbook.asendify.co/" class="nav-dropdown-link">Secrets to become a celebrity on Youtube</a>
+                        <a href="../../programs/" class="nav-dropdown-link">Programs</a>
+                        <a href="../../books/" class="nav-dropdown-link">Books</a>
+                    </div>
+                </div>
+                <a href="../../books/" class="nav-link nav-books">Books</a> <a href="../../retention-doctor/" class="nav-link nav-books nav-doctor btn-red-shine">Retention Doctor</a>
+                <a href="../../#pricing" class="nav-link">Pricing</a>
+                <a href="../../policies" class="nav-link">Policies</a>
+                <a href="../../founder" class="nav-link">Founder</a>
+                <a href="../../contact" class="nav-link">Contact</a>
+                <a href="https://portal.asendify.co" class="nav-link nav-mobile-signin">Client Sign In</a>
+                <a rel="nofollow" href="../../book" class="btn-cta nav-mobile-cta">Work with us</a>
+            </nav>
+            <a href="https://portal.asendify.co" class="nav-signin" title="For existing Asendify clients">Client Sign In</a>
+            <a rel="nofollow" href="../../book" class="btn-cta">Work with us</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- hub-article: built by scripts/build_hub_articles.py from shop_articles (product=hub) -->
+        <article class="post-wrap">
+            <div class="container post-container">
+                <nav class="post-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a></nav>
+                <div class="section-tag">Guide</div>
+                <h1 class="post-title">How to Combine Clips Into One in DaVinci Resolve</h1>
+                <p class="post-meta">By the Asendify editorial team, led by <a href="../../founder/">Manthan Bhendkar</a> · 4 min read · Published 23 December 2026 · Last updated 23 December 2026</p>
+                <div class="svc-copy post-body">
+<p class="hub-disclosure"><em>Disclosure: Asendify publishes this page and makes some of the options mentioned here; ours are named as ours. Every option is described from its own official page, and prices and features can change, so check before you buy.</em></p>
+<p>To combine clips into one in DaVinci Resolve, select them on the timeline, right-click one and choose New Compound Clip, then name it and click Create. If you need one actual video file, render the timeline on the Deliver page as a single clip instead.</p>
+<blockquote><p><strong>Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · For creators and editors who want to keep viewers watching: a self-paced course with 6 modules, 24 lessons, checklists, templates and an assignment in every lesson. No results promised; sales are final (a faulty file is fixed or refunded). <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-combine-clips-into-one-in-davinci-resolve">See the course</a></p></blockquote>
+<h2>Key takeaways</h2>
+<ul><li>A compound clip behaves like one clip on the timeline, and you can still open it and edit inside.</li><li>A copy of the compound clip also appears in your Media Pool.</li><li>Rendering is the only one of these methods that creates a new file on disk.</li><li>Nothing about your original camera files changes.</li></ul>
+<h2>Which method to use</h2>
+<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>What you want</th><th>Method</th><th>Creates a new file?</th><th>Still editable?</th></tr></thead><tbody><tr><td>Move or effect several clips as one</td><td>New Compound Clip</td><td>No</td><td>Yes, open it</td></tr><tr><td>Combine part of a section only</td><td>Convert In and Out to Compound Clip</td><td>No</td><td>Yes</td></tr><tr><td>Select and move clips together</td><td>Link or group them</td><td>No</td><td>Yes, they stay separate</td></tr><tr><td>One file to send or re-import</td><td>Render on the Deliver page</td><td>Yes</td><td>No, the edit is baked in</td></tr></tbody></table></div>
+<h2>Steps: make a compound clip</h2>
+<ol><li>On the Edit page, drag a box around the clips, or click the first and Shift-click the last.</li><li>Right-click one of the selected clips.</li><li>Choose <strong>New Compound Clip</strong>.</li><li>Type a name, change the start timecode if you need to, and click <strong>Create</strong>.</li></ol>
+<p>The <a href="https://www.steakunderwater.com/VFXPedia/__man/Resolve18-6/DaVinciResolve18_Manual_files/part1048.htm" rel="noopener">DaVinci Resolve manual</a> says the compound clip replaces the selection on the timeline and a copy goes into the current Media Pool bin.</p>
+<h2>Combine only a range</h2>
+<p>Set In and Out points on the timeline, right-click the grey range bar and choose <strong>Convert In and Out to Compound Clip</strong>. This lets you include only part of the first and last clips. The manual warns that all tracks in the range are included, even disabled ones, so check what sits underneath first.</p>
+<h2>Edit inside a compound clip</h2>
+<p>Right-click it and choose <strong>Open in Timeline</strong>. Make your changes, then return to the main edit by double-clicking its timeline name in the path control at the bottom left of the timeline. You can rename the clip in the Media Pool, and you can trim or delete it like any other clip. The manual also says compound clips can be decomposed back into their parts; <a href="https://borisfx.com/blog/how-to-merge-clips-in-davinci-resolve-3-methods/" rel="noopener">Boris FX</a> gives the route as right-click, Decompose in Place.</p>
+<h2>Worked example</h2>
+<p>Example: your intro is 7 short shots, a title and a whoosh sound, 12 seconds in total. You want to reuse it and add one gentle zoom across all of it.</p>
+<ol><li>Select all 9 items.</li><li>Create a compound clip called <code>Intro_v1</code>.</li><li>Apply the zoom to the compound clip, not to 7 separate shots.</li><li>Drag <code>Intro_v1</code> from the Media Pool into your next video&#x27;s timeline.</li></ol>
+<p>You now adjust one item instead of seven. If the title has a typo, open the compound clip, fix it and go back.</p>
+<h2>If it does not look right</h2>
+<ul><li><strong>The option is greyed out or missing:</strong> right-click directly on a selected clip, not on empty timeline.</li><li><strong>Something extra got included:</strong> undo, lock or deselect the other tracks, and try again.</li><li><strong>You wanted a single file:</strong> go to the Deliver page, choose a single clip render, pick a format and add it to the render queue.</li></ul>
+<h2>Grouping instead</h2>
+<p>If you only want items to move together, such as a subtitle and its shot, linking them may be enough. See <a href="https://www.asendify.co/blog/how-to-group-clips-in-davinci-resolve/">how to group clips in DaVinci Resolve</a>. For repeated sections, a second timeline also works: <a href="https://www.asendify.co/blog/how-to-create-a-new-timeline-in-davinci-resolve/">how to create a new timeline</a>.</p>
+<h2>Who the course is for, and alternatives</h2>
+<p>Compound clips are basic software handling, and Blackmagic&#x27;s free training books cover editing in Resolve. Asendify&#x27;s Retention Editing Accelerator is different: it teaches retention decisions such as hooks and pacing, not software buttons, so it is not the right purchase if you only need this step.</p>
+<blockquote><p><strong>Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · For creators and editors who want to keep viewers watching: a self-paced course with 6 modules, 24 lessons, checklists, templates and an assignment in every lesson. No results promised; sales are final (a faulty file is fixed or refunded). <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-combine-clips-into-one-in-davinci-resolve">See the course</a></p></blockquote>
+<h2>FAQ</h2>
+<h3>Does a compound clip reduce quality?</h3>
+<p>No new file is made, so nothing is re-encoded at that stage. Quality is set when you render.</p>
+<h3>Can I undo a compound clip?</h3>
+<p>Use undo straight away. Later, the manual says compound clips can be decomposed into their component clips.</p>
+<h3>Can I reuse a compound clip?</h3>
+<p>Yes. It sits in the Media Pool, so you can drag it onto a timeline again.</p>
+<h3>Will this merge my original files?</h3>
+<p>No. Your source footage stays separate. Only a render creates a new combined file.</p>
+<blockquote><p><strong>Retention Editing Accelerator (Asendify)</strong> · £2,428.69 one-time (₹3,39,999 in India) · For creators and editors who want to keep viewers watching: a self-paced course with 6 modules, 24 lessons, checklists, templates and an assignment in every lesson. No results promised; sales are final (a faulty file is fixed or refunded). <a href="https://playbook.asendify.co/accelerator?utm_source=ai-page&amp;utm_medium=buybox&amp;utm_campaign=how-to-combine-clips-into-one-in-davinci-resolve">See the course</a></p></blockquote>
+<p>Last updated: 23 December 2026. Sources: <a href="https://www.steakunderwater.com/VFXPedia/__man/Resolve18-6/DaVinciResolve18_Manual_files/part1048.htm" rel="noopener">DaVinci Resolve 18.6 manual, compound clips (mirror)</a>; <a href="https://borisfx.com/blog/how-to-merge-clips-in-davinci-resolve-3-methods/" rel="noopener">Boris FX: merge clips in DaVinci Resolve</a>; <a href="https://www.blackmagicdesign.com/products/davinciresolve/training?seq_no=2" rel="noopener">Blackmagic Design training books</a>. Menu names can differ between versions.</p>
+                </div>
+            <div class="post-cta">
+                <h2>Everything Asendify makes, in one place</h2>
+                <p>Practical playbooks, free tools and apps, each with its own page that lists exactly what is inside.</p>
+                <a href="../../books/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-combine-clips-into-one-in-davinci-resolve" class="btn-primary">See all books</a>
+                <p style="margin:18px 0 8px">Or try something free first:</p>
+                <a href="../../tools/?utm_source=asendify&amp;utm_medium=blog_end&amp;utm_campaign=how-to-combine-clips-into-one-in-davinci-resolve" class="btn-outline">Free tools &rarr;</a>
+            </div>
+            <aside class="hub-author" aria-labelledby="hub-author-h"><img src="../../assets/images/logo.png" alt="" width="48" height="48" loading="lazy"><div><h2 id="hub-author-h">Who writes these guides</h2><p>This guide is written by the Asendify editorial team, led by founder <a href="../../founder/">Manthan Bhendkar</a>. Asendify is a YouTube growth agency based in Pune, India, doing retention-focused editing for YouTube channels, including finance creators.</p><p><a href="../../founder/">About Manthan Bhendkar &rarr;</a> &middot; <a href="../../contact/">Spotted something out of date? Tell us</a></p></div></aside>
+            </div>
+        </article>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="" class="logo footer-logo">
+                        <img class="logo" src="../../assets/images/logo.png" alt="Asendify logo"> Asendify
+                    </a>
+                    <p class="footer-tagline">Crafting cinematic visual experiences for brands and creators worldwide.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/asendify.digital/" class="social-link"
+                            aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@busterff1600" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z" />
+                                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"
+                                    stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/manthan-bhendkar-93b452395/" class="social-link"
+                            aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/manthanbhendkar" class="social-link" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div></div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../youtube">Video Editing</a></li>
+                        <li><a href="../../short-form/">Short Form Content</a></li>
+                        <li><a href="../../animations">Motion Graphics</a></li>
+                        <li><a href="../../youtube">YouTube Editing</a></li>
+                        <li><a href="../../youtube">Commercial Ads</a></li>
+                        <li><a href="../../books/">Books</a></li>
+                        <li><a href="https://playbook.asendify.co/affiliate">Affiliates: earn 30%</a></li>
+                        <li><a href="https://game.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Asendify Daily (free game)</a></li>
+                        <li><a href="https://anime.asendify.co/?utm_source=asendify&amp;utm_medium=footer">ASCEND (free anime)</a></li><li><a href="https://cowork.asendify.co/?utm_source=asendify&amp;utm_medium=footer">The Cowork Operator (course)</a></li>
+                        <li><a href="https://realestate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Real Estate playbook</a></li>
+                        <li><a href="https://www.asendify.co/roast/?utm_source=asendify&amp;utm_medium=footer">YouTube Channel Roast (free)</a></li>
+                        <li><a href="https://www.asendify.co/tools/">Free tools (32)</a></li>
+                        <li><a href="https://automate.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Automation Blueprint</a></li>
+                        <li><a href="https://charts.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Chart Reader</a></li>
+                        <li><a href="https://web.asendify.co/?utm_source=asendify&amp;utm_medium=footer">Instant Website</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>manthanbhendkaar@gmail.com</li>
+                        <li>Discord: manthanbhendkaar</li>
+                        <li>Remote — Worldwide</li>
+                        <li>24hr Response Time</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asendify. All rights reserved. <a href="../../privacy/">Privacy Policy</a></p>
+                <p>Crafted with precision &amp; passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/script.js?v=89"></script>
+    <script src="/assets/js/blossom.js?v=5" defer></script>
+</body>
+
+</html>
