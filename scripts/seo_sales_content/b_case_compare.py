@@ -14,10 +14,10 @@ BEST = ('Best retention editing courses in 2026 (9 compared)', '/blog/best-reten
 
 UDEMY = cmp_page('retention-playbook-vs-udemy-skillshare-editing-courses', 'Retention playbook vs Udemy & Skillshare',
     'Retention Playbook vs Udemy & Skillshare Editing Courses (2026)',
-    'An honest comparison of Asendify\'s Retention playbook (£1,250) with Udemy and Skillshare video editing courses: what each teaches, cost, and which to choose.',
+    'An honest comparison of Asendify\'s Retention playbook (£700) with Udemy and Skillshare video editing courses: what each teaches, cost, and which to choose.',
     'Retention playbook vs Udemy and Skillshare <em>editing courses</em>', 'Retention playbook vs Udemy and Skillshare editing courses',
     'Udemy and Skillshare are the cheaper way to learn editing software and general YouTube editing; many courses cost little, especially in Udemy\'s frequent sales or within a Skillshare membership. '
-    'The <a href="https://playbook.asendify.co/">Retention playbook</a> (£1,250 one-time) is narrower and far pricier: it teaches retention decisions (hooks, pacing, open loops, re-hooks, reading the retention graph), not software. '
+    'The <a href="https://playbook.asendify.co/">Retention playbook</a> (£700 one-time) is narrower and far pricier: it teaches retention decisions (hooks, pacing, open loops, re-hooks, reading the retention graph), not software. '
     'If you can\'t yet edit, start on Udemy or Skillshare. If you can edit but viewers still leave, the playbook is the specialist option.',
     '''
 <h2>The quick comparison</h2>
@@ -26,7 +26,7 @@ UDEMY = cmp_page('retention-playbook-vs-udemy-skillshare-editing-courses', 'Rete
 <tbody>
 <tr><td>What it is</td><td>Individual video courses from many independent instructors</td><td>Video classes included with a Skillshare membership</td><td>A one-time guide to our retention editing system</td></tr>
 <tr><td>Main focus</td><td>Mostly software (Premiere Pro, DaVinci Resolve, Final Cut, CapCut) and general YouTube editing</td><td>Mostly software and creative workflow; some YouTube-specific classes</td><td>Retention: hooks, pacing, open loops, pattern interrupts, re-hooks, endings, diagnosing drop-offs</td></tr>
-<tr><td>Price</td><td>Per course; prices vary and Udemy runs frequent sales</td><td>Membership (monthly or annual); classes included</td><td>£1,250 one-time (£862.07 + £387.93 service fee)</td></tr>
+<tr><td>Price</td><td>Per course; prices vary and Udemy runs frequent sales</td><td>Membership (monthly or annual); classes included</td><td>£700 one-time (£482.76 + £217.24 service fee)</td></tr>
 <tr><td>Quality control</td><td>Varies by instructor; read reviews and preview lessons</td><td>Varies by teacher; reviews and previews available</td><td>One system; no reviews claimed here</td></tr>
 <tr><td>Best for</td><td>Learning the software cheaply</td><td>Learning lots of creative skills under one subscription</td><td>Editors and creators who can already edit and need viewers to stay</td></tr>
 </tbody></table>
@@ -49,7 +49,7 @@ UDEMY = cmp_page('retention-playbook-vs-udemy-skillshare-editing-courses', 'Rete
 </ul>
 ''',
     [('Is a Udemy course enough to learn YouTube editing?', 'For software skills, often yes. For retention (keeping viewers watching), most software courses only scratch the surface, so many editors add a retention-specific resource once they can edit.'),
-     ('Is the Retention playbook worth £1,250?', 'Only if you can already edit and retention is your bottleneck. If you are still learning software, a cheaper Udemy or Skillshare course is the better first purchase.'),
+     ('Is the Retention playbook worth £700?', 'Only if you can already edit and retention is your bottleneck. If you are still learning software, a cheaper Udemy or Skillshare course is the better first purchase.'),
      ('Is Skillshare or Udemy better for video editing?', 'Udemy sells individual courses, often discounted; Skillshare is a membership with many classes included. Pick Udemy for one deep course on one tool, Skillshare if you want to sample many creative skills.')],
     'playbook', 'doctor', ours='the Retention playbook, Retention Doctor and the Pro Plan', related=others('retention-playbook-vs-udemy-skillshare-editing-courses'))
 UDEMY['related_extra'] = [BEST]
@@ -59,7 +59,7 @@ ORME = cmp_page('jordan-orme-editing-formula-alternative', 'The Editing Formula 
     'Looking for an alternative to Jordan Orme\'s The Editing Formula? An honest comparison with Asendify\'s Retention playbook: what each teaches, price and who each suits.',
     'An honest alternative to <em>The Editing Formula</em>', 'An honest alternative to The Editing Formula',
     'The Editing Formula is Jordan Orme\'s broad editing course: story, project setup, the edit, colour and audio finishing, and the business of editing, with a Discord community and practice footage, listed at $997 one-time or a three-payment plan (checked ' + CHECK + '). '
-    'Asendify\'s <a href="https://playbook.asendify.co/">Retention playbook</a> (£1,250 one-time) is narrower: only the retention decisions that keep YouTube viewers watching. '
+    'Asendify\'s <a href="https://playbook.asendify.co/">Retention playbook</a> (£700 one-time) is narrower: only the retention decisions that keep YouTube viewers watching. '
     'Choose The Editing Formula for craft, career and community; choose the playbook if you already edit and your problem is viewers leaving.',
     '''
 <h2>The quick comparison</h2>
@@ -69,13 +69,13 @@ ORME = cmp_page('jordan-orme-editing-formula-alternative', 'The Editing Formula 
 <tr><td>Made by</td><td>Jordan Orme, a video editor whose page lists work for clients including Justin Bieber, MrBeast, Google, Nike and Facebook</td><td>Asendify, a YouTube retention-editing agency</td></tr>
 <tr><td>Format (per official page)</td><td>Video course: 6 modules plus bonus and new lessons, lifetime access and updates, a Discord community, raw practice footage, music and sound effects</td><td>A one-time guide (PDF) to our retention system</td></tr>
 <tr><td>Topics</td><td>Story and editing mindset, project setup, pulling selects, the edit (storytelling, audio, effects), finishing (colour, audio mix, export), and the editing business (finding clients, pricing)</td><td>Hooks, pacing, pattern interrupts, open loops, re-hooks, endings, and reading the YouTube retention graph</td></tr>
-<tr><td>Price</td><td>$997 one-time, or a three-payment plan, as listed on its page</td><td>£1,250 one-time (£862.07 + £387.93 service fee)</td></tr>
+<tr><td>Price</td><td>$997 one-time, or a three-payment plan, as listed on its page</td><td>£700 one-time (£482.76 + £217.24 service fee)</td></tr>
 <tr><td>Community</td><td>Yes (Discord)</td><td>No community included</td></tr>
 <tr><td>Best for</td><td>Editors building the full craft and a freelance business</td><td>Creators and editors who can edit but lose viewers</td></tr>
 </tbody></table>
 
 <h2>Why people look for an alternative</h2>
-<p>Usually for one of three reasons: the price, the scope (they already know the craft and want something YouTube-retention specific), or the format (they want a guide they can apply to their own videos rather than a full course). Note that the Retention playbook (£1,250) costs more than The Editing Formula\'s listed one-time price, so price alone is not a reason to switch. If your reason is that you want to become a better all-round editor or start an editing business, The Editing Formula\'s breadth and community are the point, and an alternative may not serve you better.</p>
+<p>Usually for one of three reasons: the price, the scope (they already know the craft and want something YouTube-retention specific), or the format (they want a guide they can apply to their own videos rather than a full course). Note that the Retention playbook (£700) costs more than The Editing Formula\'s listed one-time price, so price alone is not a reason to switch. If your reason is that you want to become a better all-round editor or start an editing business, The Editing Formula\'s breadth and community are the point, and an alternative may not serve you better.</p>
 
 <h2>Where the Retention playbook is different</h2>
 <p>The playbook doesn\'t teach colour grading, export settings or how to find clients. It is about one outcome: more viewers watching more of each YouTube video. It shows how to structure the opening so it keeps the title\'s promise, where retention typically dips and how to re-hook before it, how to pace explanations, and how to read your own retention graph to find the exact second people leave.</p>
@@ -88,7 +88,7 @@ ORME = cmp_page('jordan-orme-editing-formula-alternative', 'The Editing Formula 
 </ul>
 ''',
     [('Is The Editing Formula worth it?', 'It depends on your goal. Its official page shows a broad course covering the editing craft and the editing business, with a community, at $997 one-time or a payment plan. That suits editors building a career. If you only need YouTube retention, a narrower resource may fit better.'),
-     ('What is the best alternative to The Editing Formula for YouTube retention?', 'If you can already edit and your problem is viewers leaving, a retention-specific resource such as Asendify\'s Retention playbook (£1,250 one-time) or a weekly diagnostic like Retention Doctor (£145/month). For general craft, software courses on Udemy or Skillshare are the cheaper alternative.'),
+     ('What is the best alternative to The Editing Formula for YouTube retention?', 'If you can already edit and your problem is viewers leaving, a retention-specific resource such as Asendify\'s Retention playbook (£700 one-time) or a weekly diagnostic like Retention Doctor (£145/month). For general craft, software courses on Udemy or Skillshare are the cheaper alternative.'),
      ('Is Asendify affiliated with Jordan Orme?', 'No. We are not affiliated with Jordan Orme or The Editing Formula; it is described here from its official page.')],
     'playbook', 'doctor', ours='the Retention playbook and Retention Doctor', related=others('jordan-orme-editing-formula-alternative'))
 ORME['related_extra'] = [BEST]
@@ -180,7 +180,7 @@ FIVERR = cmp_page('fiverr-finance-editor-vs-retention-agency', 'Fiverr finance e
     box={'box_title': 'The agency option: Asendify Pro Plan',
          'box_points': ['A dedicated editor for your finance channel', 'Unlimited edited videos made one at a time (fair-use limit)',
                         'Priority turnaround and a monthly retention report', 'No sales call: pay on the page'],
-         'box_fine': 'Not there yet? Edit yourself with the <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=compare_alt&amp;utm_campaign=compare-fiverr-finance-editor-vs-retention-agency">Retention playbook</a> (£1,250 one-time).'})
+         'box_fine': 'Not there yet? Edit yourself with the <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=compare_alt&amp;utm_campaign=compare-fiverr-finance-editor-vs-retention-agency">Retention playbook</a> (£700 one-time).'})
 FIVERR['related_extra'] = [('Freelance YouTube editor vs agency (all niches)', '/blog/youtube-video-editor-vs-agency/')]
 
 INDEX = {

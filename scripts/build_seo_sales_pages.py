@@ -34,7 +34,7 @@ PRODUCTS = {
     'pro': {'name': 'Asendify Pro Plan', 'url': '/pro/', 'price': '£5,800/month (£4,000 + 45% service fee)',
             'line': 'A dedicated editor, unlimited edited videos made one at a time (fair use), priority turnaround and a monthly retention report. No sales call: you pay on the page.',
             'btn': 'See the Pro Plan'},
-    'playbook': {'name': 'The Retention Editing Playbook', 'url': 'https://playbook.asendify.co/', 'price': '£1,250 one-time (£862.07 + £387.93 service fee)',
+    'playbook': {'name': 'The Retention Editing Playbook', 'url': 'https://playbook.asendify.co/', 'price': '£700 one-time (£482.76 + £217.24 service fee)',
                  'line': 'Our full retention system as a one-time guide: hooks, pacing, open loops, re-hooks and endings, with worked examples. For creators and editors who do the editing themselves.',
                  'btn': 'See the Retention playbook'},
     'doctor': {'name': 'Retention Doctor', 'url': '/retention-doctor/', 'price': '£145/month (£100 + 45% service fee)',

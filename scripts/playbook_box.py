@@ -17,7 +17,7 @@ Rules: no fake urgency, no reviews, no money-back promise (all sales are final).
 import html
 import re
 
-PB_PRICE_LINE = '£1,250 one-time (₹1,74,999 in India), 13-part PDF + Bonus Pack, instant download'
+PB_PRICE_LINE = '£700 one-time (₹97,999 in India), 13-part PDF + Bonus Pack, instant download'
 
 KICKERS = {
     'playbook': 'Retention Editing Playbook · made by Asendify, the publisher of this page',
@@ -39,7 +39,7 @@ PBX_CSS = (
 )
 
 # body_md marker (one blockquote line), e.g.
-# > **Get the Retention playbook** · £1,250 one-time (...) · <sentence> [Get the Retention playbook](https://playbook.asendify.co/?utm_source=article&utm_medium=box&utm_campaign=<slug>-top&utm_content=top)
+# > **Get the Retention playbook** · £700 one-time (...) · <sentence> [Get the Retention playbook](https://playbook.asendify.co/?utm_source=article&utm_medium=box&utm_campaign=<slug>-top&utm_content=top)
 # Without the template change it still renders as an ordinary quote with a working link.
 MARKER_RE = re.compile(
     r'^>\s*\*\*(?P<h>[^*]+)\*\*\s*·\s*(?P<price>[^·]+?)\s*·\s*(?P<t>.+?)\s*'

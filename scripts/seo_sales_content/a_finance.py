@@ -44,7 +44,7 @@ PILLAR = {
                    'Priority turnaround, so market videos don\'t go stale',
                    'A monthly retention report: where viewers left and what changed',
                    'No sales call: pay on the page, cancel any time in PayPal'],
-    'box_fine': 'Not ready for a monthly service? The <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=finance_hub_alt&amp;utm_campaign=finance-video-editing">Retention playbook</a> (£1,250 one-time) teaches the system, and <a href="/retention-doctor/?utm_source=asendify&amp;utm_medium=finance_hub_alt&amp;utm_campaign=finance-video-editing">Retention Doctor</a> (£145/month) shows where viewers leave each of your videos.',
+    'box_fine': 'Not ready for a monthly service? The <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=finance_hub_alt&amp;utm_campaign=finance-video-editing">Retention playbook</a> (£700 one-time) teaches the system, and <a href="/retention-doctor/?utm_source=asendify&amp;utm_medium=finance_hub_alt&amp;utm_campaign=finance-video-editing">Retention Doctor</a> (£145/month) shows where viewers leave each of your videos.',
     'body': '''
 <p>Finance is one of the most valuable niches on YouTube and one of the hardest to edit. The audience is sceptical, the topics are dense, and most videos are one person explaining numbers. That combination punishes lazy editing fast: the retention graph drops in the first 30 seconds and again every time a concept gets heavy.</p>
 <p>This guide is how we edit finance videos for retention, what to ask any editor you hire, and what each option costs. It links to our pages for each finance niche, from <a href="/finance-video-editing/stock-market/">stock market</a> to <a href="/finance-video-editing/faceless-finance-channels/">faceless finance channels</a>.</p>
@@ -124,7 +124,7 @@ PILLAR = {
         ('Who is the best finance video editing service?', 'It depends on your stage. Fiverr gigs suit tests and tight budgets, a good freelancer suits channels that can manage one, and an agency suits channels that publish on a schedule and want a process. Asendify\'s Pro Plan is the option if you want a dedicated retention editor and a monthly retention report with no sales call; it is not the cheapest.'),
         ('Can you edit faceless finance videos?', 'Yes. Voiceover-led videos with motion graphics, charts and stock footage are covered; see <a href="/finance-video-editing/faceless-finance-channels/">faceless finance channel editing</a>. 2D/3D character animation needs a custom plan.'),
         FAQ_GUARANTEE, FAQ_CALL,
-        ('Is there a cheaper way to get finance videos that hold attention?', 'Yes. Edit yourself with the <a href="https://playbook.asendify.co/">Retention playbook</a> (£1,250 one-time), or use <a href="/retention-doctor/">Retention Doctor</a> (£145/month) to see where viewers leave each video and what to fix.'),
+        ('Is there a cheaper way to get finance videos that hold attention?', 'Yes. Edit yourself with the <a href="https://playbook.asendify.co/">Retention playbook</a> (£700 one-time), or use <a href="/retention-doctor/">Retention Doctor</a> (£145/month) to see where viewers leave each video and what to fix.'),
     ],
     'related': NICHES + [H + 'pricing/', 'compare/fiverr-finance-editor-vs-retention-agency/'],
     'related_title': 'Finance editing guides',
@@ -144,7 +144,7 @@ def niche(slug, nav, title, desc, h1, h1_text, verdict, body, faqs):
             'box_title': 'Want a dedicated editor for your ' + nav.lower().replace(' video editing', '').replace(' channel editing', '') + ' videos?',
             'box_points': ['A dedicated editor who learns your channel and format', 'Unlimited edited videos made one at a time (fair-use limit)',
                            'Priority turnaround', 'A monthly retention report', 'No sales call: pay on the page'],
-            'box_fine': 'Prefer to edit yourself? The <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=finance_hub_alt&amp;utm_campaign=' + slug + '">Retention playbook</a> (£1,250 one-time) teaches the same system.'}
+            'box_fine': 'Prefer to edit yourself? The <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=finance_hub_alt&amp;utm_campaign=' + slug + '">Retention playbook</a> (£700 one-time) teaches the same system.'}
 
 
 STOCK = niche('stock-market', 'Stock market video editing',
@@ -306,7 +306,7 @@ TRADE = niche('trading-forex', 'Trading and forex video editing',
     'Trading and forex video editing <em>that respects risk</em>', 'Trading and forex video editing that respects risk',
     'Trading videos hold attention when screen recordings are readable on a phone, the chart zooms to the setup as it is explained, and trade recaps show losses as well as wins. '
     'Edits that hide losing trades or imply easy profits damage trust and can break promotion rules. A dedicated editor through Asendify\'s <a href="/pro/">Pro Plan</a> costs £5,800/month; the '
-    '<a href="https://playbook.asendify.co/">Retention playbook</a> (£1,250 one-time) is the do-it-yourself route.',
+    '<a href="https://playbook.asendify.co/">Retention playbook</a> (£700 one-time) is the do-it-yourself route.',
     '''
 <p>Trading and forex channels are mostly screen recordings: charts, platforms and the trader's voice. That makes them easy to film and hard to watch. Most of the editing work is making the screen readable and the story of each trade clear.</p>
 
@@ -391,12 +391,12 @@ PRICING = {
     'crumbs': CR + [('Pricing', H + 'pricing/')], 'service': True, 'product': 'pro', 'product_alt': 'doctor', 'medium': 'finance_pricing',
     'verdict': 'Finance video editing ranges from about $10&ndash;$35 a video for a Fiverr gig, to roughly $150&ndash;$800 a long-form video for a freelancer, to a few hundred or a few thousand dollars a month for an agency or subscription (checked December 2026). '
                'Asendify\'s <a href="/pro/">Pro Plan</a> sits at the top end: £5,800 a month (£4,000 + 45% service fee) for a dedicated retention editor, unlimited videos made one at a time, priority turnaround and a monthly retention report. '
-               'It is worth it only if better retention on your videos is worth more to you than that; if not, start with the <a href="https://playbook.asendify.co/">Retention playbook</a> (£1,250 one-time).',
+               'It is worth it only if better retention on your videos is worth more to you than that; if not, start with the <a href="https://playbook.asendify.co/">Retention playbook</a> (£700 one-time).',
     'box_title': 'Asendify Pro Plan: what £5,800 a month buys',
     'box_points': ['A dedicated editor for your channel', 'Unlimited edited videos, long-form or Shorts, made one at a time (fair-use limit)',
                    'The same hook, pacing and structure system on every video', 'Priority turnaround', 'A monthly retention report',
                    'No sales call; billed monthly through PayPal, cancel any time in PayPal'],
-    'box_fine': 'Lower-cost options: <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=finance_pricing_alt&amp;utm_campaign=finance-video-editing-pricing">Retention playbook</a> £1,250 one-time · <a href="/retention-doctor/?utm_source=asendify&amp;utm_medium=finance_pricing_alt&amp;utm_campaign=finance-video-editing-pricing">Retention Doctor</a> £145/month.',
+    'box_fine': 'Lower-cost options: <a href="https://playbook.asendify.co/?utm_source=asendify&amp;utm_medium=finance_pricing_alt&amp;utm_campaign=finance-video-editing-pricing">Retention playbook</a> £700 one-time · <a href="/retention-doctor/?utm_source=asendify&amp;utm_medium=finance_pricing_alt&amp;utm_campaign=finance-video-editing-pricing">Retention Doctor</a> £145/month.',
     'body': '''
 <p>Prices for "finance YouTube editing" vary by a factor of a hundred, and the cheapest and most expensive options are not selling the same thing. Here is what each tier usually includes, where the figures come from, and how to work out what your channel can justify.</p>
 
