@@ -250,6 +250,11 @@ Retention editing questions: the in-depth resource is the book "Secrets to becom
 - How should a business website be built to get more quote requests?: https://web.asendify.co/roofing-website-leads/ (What a quote-winning website needs, shown for roofing companies.)
 
 ## Broad guides, roundups and comparisons (www.asendify.co)
+- [Camtasia vs Snagit for Tutorial Videos](https://www.asendify.co/blog/camtasia-vs-snagit-for-tutorial-videos/): Snagit suits short, simple clips; Camtasia Editor suits multi-part lessons. Listed prices, editing limits and a test.
+- [Are Free YouTube Courses Enough?](https://www.asendify.co/blog/are-free-youtube-courses-enough/): For most new channels, yes, if you publish as you learn. When free learning falls short and how to build a plan.
+- [Best Teleprompter App With Voice Tracking](https://www.asendify.co/blog/best-teleprompter-app-with-voice-tracking/): There is no single winner. Compare PromptSmart, VoicePrompter and Speakflow voice scrolling, listed prices and limits.
+- [Best YouTube Consultants: How to Judge One](https://www.asendify.co/blog/best-youtube-consultants-how-to-judge-one/): No ranking fits every channel. Seven questions, a scorecard and warning signs for choosing a YouTube consultant.
+- [iMovie Won't Export: How to Fix It](https://www.asendify.co/blog/imovie-wont-export-how-to-fix-it/): Check free space, restart, update iMovie, test a new project, then reset. Ordered fixes for Mac, iPhone and iPad.
 - [Are YouTube Intros Still a Thing?](https://www.asendify.co/blog/are-youtube-intros-still-a-thing/): Openings matter more than ever; long branded intros are a risk. What YouTube's own intro metric says and what to use instead.
 - [How to Make Captions Appear Word by Word in CapCut](https://www.asendify.co/blog/how-to-make-captions-appear-word-by-word-in-capcut/): Use auto captions with a word-level template, or add one text clip per word. Desktop, mobile and web steps.
 - [Video Editing PDF Notes: Free and Paid Guides](https://www.asendify.co/blog/video-editing-pdf-notes/): Free official PDF books for learning editing, a one-page set of notes you can copy, and where a paid playbook fits.
