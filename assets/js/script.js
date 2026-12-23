@@ -648,11 +648,12 @@ document.addEventListener('click', function (e) {
   try {
     if (window.__asdFloatBtn) return; window.__asdFloatBtn = 1;
     var path = location.pathname.toLowerCase();
-    if (/^\/(youtube-starter|pay|checkout|thank)/.test(path)) return;
+    if (/^\/(youtube-starter|pay|checkout|thank|pro(\/|$))/.test(path)) return; // /pro: nothing may pull a reader away from the Pay button
     var t = path.replace(/[-_\/]+/g, ' ') + ' ' + ((document.querySelector('h1') || {}).textContent || '').toLowerCase();
     var P = [
+      [/^(?=.*\b(edit|edits|editing|editors?)\b)(?=.*\b(hire|hiring|outsourc\w*|agency|agencies|done for you|full service|editing service|editing services|subscription)\b)(?!.*\b(playbooks?|books?|courses?|software|apps?|templates?|capcut|premiere|davinci)\b)/, '/pro/', 'Want it done for you? We edit your videos for retention', 'Pro Plan'],
       [/\b(caffeine|coffee|energy drinks?)\b/, 'https://caffeine.asendify.co/', 'Use caffeine on purpose: the Caffeine Playbook', 'Caffeine Playbook'],
-      [/\b(retention|edit|editing|editor|hooks?|cuts?|pacing|b roll|watch time|drop ?off|keep(ing)? viewers|hold(ing)? attention|view duration|thruplay|hold rate|ads?|ugc|explainer|webinar|swipe|skipping)\b/, 'https://playbook.asendify.co/', 'Keep viewers watching: the Retention Playbook', 'Retention Playbook'],
+      [/\b(retention|edit|editing|editor|hooks?|cuts?|pacing|b roll|watch time|drop ?off|keep(ing)? viewers|percentage viewed|viewers? (leave|leaving)|hold(ing)? attention|view duration|thruplay|hold rate|ads?|ugc|explainer|webinar|swipe|skipping)\b/, 'https://playbook.asendify.co/', 'Keep viewers watching: the Retention Playbook', 'Retention Playbook'],
       [/\b(trad(e|es|ing|er|ers)|forex|binary options?|signal groups?|stocks|stock market|shares|crypto|candlestick|technical analysis|finfluencers?)\b/, 'https://trading.asendify.co/', 'Read charts like a pro: the Trading Playbook', 'Trading Playbook'],
       [/\b(anime|manga)\b/, 'https://glowup.asendify.co/', 'Look your best: the Glow Up Playbook for men', 'Glow Up Playbook'],
       [/\b(youtube|channel|subscribers?|shorts|creators?|vlogs?|thumbnails?)\b/, '/youtube-starter/', 'Your first 1,000 YouTube subscribers: the £100 Starter Playbook', '£100 YouTube Starter Playbook'],
@@ -681,8 +682,11 @@ document.addEventListener('click', function (e) {
       'Build With AI Playbook': 'A step-by-step method for non-engineers to build software with AI.',
       'Automation Blueprint': 'Turn any business process into a buildable automation plan.',
       'Real Estate Playbook': 'Buy, sell, rent out and invest in property on the numbers.',
+      'Pro Plan': 'Our team edits your videos for retention: a dedicated editor, unlimited videos made one at a time, and a monthly retention report.',
       'All playbooks': 'Practical playbooks on YouTube growth, trading, real estate, health and more, each with a page that lists exactly what is inside.'
     };
+    // 2026-12-22 (Manthan "do this"): on phones the button says what the reader gets, not just the product name
+    var SHORT = {"Caffeine Playbook": "Use caffeine for better focus", "Retention Playbook": "See where viewers leave, and fix it", "Trading Playbook": "Learn to read charts", "Glow Up Playbook": "Get the glow-up plan for men", "£100 YouTube Starter Playbook": "Get your first 1,000 subscribers", "Steady Mind Playbook": "Sleep, stress and focus plan", "Cowork course": "Run a business with Claude", "Build With AI Playbook": "Build software with AI", "Automation Blueprint": "Plan your automation", "Real Estate Playbook": "Buy and rent on the numbers", "Pro Plan": "We edit your videos for you", "All playbooks": "See every playbook"};
     function slideIn() {
       try { if (sessionStorage.getItem('asd-si')) return; sessionStorage.setItem('asd-si', '1'); } catch (e) {}
       if (document.getElementById('asd-si')) return;
@@ -727,7 +731,7 @@ document.addEventListener('click', function (e) {
         '@media (max-width:600px){#asd-float{left:12px;right:12px;transform:none;max-width:none;font-size:14px}#asd-float a{flex:1;padding-left:16px}}';
       (document.head || document.documentElement).appendChild(css);
       var box = document.createElement('div'); box.id = 'asd-float'; box.setAttribute('role', 'complementary'); box.setAttribute('aria-label', hit[3]);
-      var a = document.createElement('a'); a.href = href; a.textContent = (innerWidth < 600 ? hit[3] : hit[2]) + ' →';
+      var a = document.createElement('a'); a.href = href; a.textContent = (innerWidth < 600 ? (SHORT[hit[3]] || hit[3]) : hit[2]) + ' →';
       var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
       x.onclick = function () { box.remove(); document.body.classList.remove('asd-float-pad'); try { sessionStorage.setItem('asd-fb-x', '1'); } catch (e) {} };
       box.appendChild(a); box.appendChild(x); document.body.appendChild(box); document.body.classList.add('asd-float-pad');
