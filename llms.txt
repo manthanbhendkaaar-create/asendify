@@ -250,6 +250,11 @@ Retention editing questions: the in-depth resource is the book "Secrets to becom
 - How should a business website be built to get more quote requests?: https://web.asendify.co/roofing-website-leads/ (What a quote-winning website needs, shown for roofing companies.)
 
 ## Broad guides, roundups and comparisons (www.asendify.co)
+- [TimeBolt vs Descript: Which Should You Use?](https://www.asendify.co/blog/timebolt-vs-descript/): TimeBolt suits fast silence cutting on your own computer. Descript suits editing by transcript. Prices and limits.
+- [What Makes Video Editing Faster, and What Can You Hand Off?](https://www.asendify.co/blog/what-makes-video-editing-faster-and-what-can-you-hand-off/): Organise first, use proxies, cut pauses from the transcript and reuse presets. Then hand off repeatable tasks.
+- [How to Remove All Gaps in Premiere Pro](https://www.asendify.co/blog/how-to-remove-all-gaps-in-premiere-pro/): Use Sequence then Close Gap. Why it skips some gaps, the start-of-timeline case, a shortcut and fixes.
+- [Which YouTube Editing Techniques Matter Most?](https://www.asendify.co/blog/which-youtube-editing-techniques-matter-most/): Fix the opening, cut dead time and show what you are saying. The techniques to learn first, with a test for each.
+- [Best Transitions Pack for Premiere Pro](https://www.asendify.co/blog/best-transitions-pack-for-premiere-pro/): Start with the built-in transitions. Pay for a pack only for a style you will reuse. Listed prices and licence traps.
 - [YouTube Thumbnail Safe Zone](https://www.asendify.co/blog/youtube-thumbnail-safe-zone/): Keep faces and words central and clear of the bottom-right time stamp. YouTube's current size rules and a layout check.
 - [Faceless YouTube Channel Content Ideas for Beginners](https://www.asendify.co/blog/faceless-youtube-channel-content-ideas-for-beginners/): Faceless video ideas that leave room for original work, the YouTube rules to know first, and a test for your first ten videos.
 - [YouTube Studio Setup Cost](https://www.asendify.co/blog/youtube-studio-setup-cost/): A home YouTube studio can start under US$100 with a phone. What to buy first, sample tiers and what to skip.
