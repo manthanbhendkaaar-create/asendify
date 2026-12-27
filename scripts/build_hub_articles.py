@@ -44,6 +44,12 @@ try:
         NOINDEX = {str(x.get('slug') if isinstance(x, dict) else x) for x in json.load(open(_p, encoding='utf-8'))}
 except Exception:
     NOINDEX = set()
+# 2026-12-27 RULE 195: thin / swapped-title articles hidden from Google. One slug per line in scripts/noindex_slugs.txt.
+# To bring an article back: delete its line AND the robots line in its blog/<slug>/index.html (or let the page rebuild).
+try:
+    NOINDEX |= {s.strip() for s in open('scripts/noindex_slugs.txt', encoding='utf-8') if s.strip()}
+except Exception:
+    pass
 ROBOTS_NOINDEX = '<meta name="robots" content="noindex,follow" />'
 
 
