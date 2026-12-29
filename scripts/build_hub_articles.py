@@ -51,6 +51,27 @@ try:
 except Exception:
     pass
 ROBOTS_NOINDEX = '<meta name="robots" content="noindex,follow" />'
+# 2026-12-29 RULE 196 (Manthan "yes": 200 new pages a day, hidden from Google, open to Bing and the AI assistants): every article
+# published from 29 Dec 2026 21:00 IST gets a noindex for Googlebot only. It stays out of sitemap.xml and the blog front page, and goes
+# into blog/sitemap-ai.xml (never listed in robots.txt or sitemap-index.xml), llms.txt, /blog/all/ and IndexNow.
+# To open one article to Google: add its slug to scripts/google_ok_slugs.txt (only with Manthan's yes).
+AI_ONLY_FROM = '2026-12-29T15:30:00+00:00'
+AI_SITEMAP = 'blog/sitemap-ai.xml'
+GOOGLEBOT_NOINDEX = '<meta name="googlebot" content="noindex,follow" />'
+try:
+    GOOGLE_OK = {x.strip() for x in open('scripts/google_ok_slugs.txt', encoding='utf-8') if x.strip()}
+except Exception:
+    GOOGLE_OK = set()
+
+
+def ai_only(r):
+    import datetime as _dt
+    try:
+        d = _dt.datetime.fromisoformat(str(r.get('published_at')).replace('Z', '+00:00').replace(' ', 'T'))
+        if d.tzinfo is None: d = d.replace(tzinfo=_dt.timezone.utc)
+    except Exception:
+        return True   # unreadable date: hide from Google rather than risk it
+    return d >= _dt.datetime.fromisoformat(AI_ONLY_FROM) and str(r.get('slug') or '') not in GOOGLE_OK
 
 
 
@@ -455,7 +476,7 @@ def page(r, T):
     head = (T['pre_head'] + f'<title>{t}</title>\n'
             f'    <meta name="description" content="{d}" />\n'
             f'    <link rel="canonical" href="{url}" />\n'
-            + (f'    {ROBOTS_NOINDEX}\n' if slug in NOINDEX else '') +
+            + (f'    {ROBOTS_NOINDEX}\n' if slug in NOINDEX else (f'    {GOOGLEBOT_NOINDEX}\n' if ai_only(r) else '')) +
             f'    <meta property="og:type" content="article" />\n'
             f'    <meta property="og:title" content="{t}" />\n'
             f'    <meta property="og:description" content="{d}" />\n'
@@ -503,8 +524,9 @@ def add_card(slug, title, desc, tag, mins):
     open(p, 'w', encoding='utf-8').write(t.replace('<div class="post-grid">', '<div class="post-grid">' + card, 1))
 
 
-def sitemap(url, lastmod):
-    p = 'sitemap.xml'
+def sitemap(url, lastmod, p='sitemap.xml'):
+    if not os.path.exists(p):
+        open(p, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
     t = open(p, encoding='utf-8').read()
     loc = f'<loc>{url}</loc>'
     if loc in t:
@@ -530,9 +552,12 @@ def llms(url, title, desc):
     open(p, 'w', encoding='utf-8').write(t)
 
 
-def sitemap_remove(url):
-    p = 'sitemap.xml'
+def sitemap_remove(url, p='sitemap.xml'):
+    if not os.path.exists(p):
+        return
     t = open(p, encoding='utf-8').read()
+    if url not in t:
+        return   # 2026-12-29: skips the slow search (4,881 hidden slugs x 3 files)
     t2 = re.sub(r'\s*<url>\s*<loc>' + re.escape(url) + r'</loc>.*?</url>', '', t, count=1, flags=re.S)
     if t2 != t:
         open(p, 'w', encoding='utf-8').write(t2)
@@ -543,6 +568,8 @@ def llms_remove(url):
     if not os.path.exists(p):
         return
     t = open(p, encoding='utf-8').read()
+    if url not in t:
+        return
     t2 = re.sub(r'^- \[[^\n]*\]\(' + re.escape(url) + r'\)[^\n]*\n', '', t, flags=re.M)
     if t2 != t:
         open(p, 'w', encoding='utf-8').write(t2)
@@ -556,6 +583,7 @@ def apply_noindex(done):
             continue
         url = f'{SITE}/blog/{slug}/'
         sitemap_remove(url)
+        sitemap_remove(url, AI_SITEMAP)
         llms_remove(url)
         if slug in done:
             continue
@@ -577,7 +605,8 @@ def all_pages_index():
     import math
     if not os.path.exists('sitemap.xml'):
         return
-    locs = re.findall(r'<loc>(https://www\.asendify\.co/blog/[a-z0-9-]+/)</loc>', open('sitemap.xml', encoding='utf-8').read())
+    locs = re.findall(r'<loc>(https://www\.asendify\.co/blog/[a-z0-9-]+/)</loc>', open('sitemap.xml', encoding='utf-8').read()
+                      + (open(AI_SITEMAP, encoding='utf-8').read() if os.path.exists(AI_SITEMAP) else ''))
     locs = sorted(set(locs))
     per = 500; n = max(1, math.ceil(len(locs) / per))
     for i in range(n):
@@ -618,17 +647,20 @@ def main():
             if old is None:
                 new_count += 1
         url = f'{SITE}/blog/{slug}/'
-        add_card(slug, r['title'].strip(), (r.get('description') or '').strip(), kind_tag(r.get('keyword')), mins)
+        hidden = ai_only(r)
+        if not hidden:
+            add_card(slug, r['title'].strip(), (r.get('description') or '').strip(), kind_tag(r.get('keyword')), mins)
         if slug in NOINDEX:
             continue   # RULE 189(4): stays live, but not in sitemap.xml / llms.txt (apply_noindex removes old entries)
-        sitemap(url, fmt_date(r.get('updated_at') or r['published_at'])[0].date().isoformat())
+        sitemap(url, fmt_date(r.get('updated_at') or r['published_at'])[0].date().isoformat(), AI_SITEMAP if hidden else 'sitemap.xml')
+        sitemap_remove(url, 'sitemap.xml' if hidden else AI_SITEMAP)
         llms(url, r['title'].strip(), (r.get('description') or '').strip())
     noindexed = apply_noindex({str(r.get('slug') or '') for r in rows})
     all_pages_index()
     changed += [s for s in noindexed if s not in changed]
     urls = [f'{SITE}/blog/{s}/' for s in changed]
     print(json.dumps({'total': len(rows), 'changed': changed, 'skipped': skipped,
-                      'indexnow_urls': urls + ([f'{SITE}/blog/', f'{SITE}/sitemap.xml'] if urls else [])}))
+                      'indexnow_urls': urls + ([f'{SITE}/blog/', f'{SITE}/sitemap.xml'] + ([f'{SITE}/{AI_SITEMAP}'] if os.path.exists(AI_SITEMAP) else []) if urls else [])}))
 
 
 if __name__ == '__main__':
