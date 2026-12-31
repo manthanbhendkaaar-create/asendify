@@ -596,10 +596,16 @@ document.addEventListener('click', function (e) {
     // YouTube Starter Playbook; the Books library stays in the site nav.
     var text = (s && s.getAttribute('data-text')) || 'New: Your first 1,000 YouTube subscribers, step by step · the £100 YouTube Starter Playbook →';
     var href = '/youtube-starter/?utm_source=asendify&utm_medium=topbar&utm_campaign=starter';
+    var shortText = 'New: first 1,000 YouTube subs · £100 \u2192';
+    // 2026-12-31 (Manthan: homepage keeps only the Retention Editing Playbook): the homepage bar sells that book; other pages keep the Starter bar.
+    if (/^\/(index\.html)?$/.test(location.pathname)) {
+      text = 'The Retention Editing Playbook: see why viewers leave, and fix it \u2192'; shortText = 'The Retention Editing Playbook \u2192';
+      href = 'https://playbook.asendify.co/?utm_source=asendify&utm_medium=topbar&utm_campaign=home';
+    }
     function build() {
       if (document.getElementById('asd-booksbar')) return;
       var bar = document.createElement('a');
-      bar.id = 'asd-booksbar'; bar.href = href; bar.textContent = innerWidth < 520 ? 'New: first 1,000 YouTube subs · £100 \u2192' : text;
+      bar.id = 'asd-booksbar'; bar.href = href; bar.textContent = innerWidth < 520 ? shortText : text;
       bar.setAttribute('style', 'position:fixed;top:0;left:0;right:0;z-index:2147483000;display:block;text-align:center;padding:8px 12px;' +
         'font:700 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1px;' +
         'text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis');
@@ -667,6 +673,7 @@ document.addEventListener('click', function (e) {
     ];
     var hit = null;
     for (var i = 0; i < P.length; i++) { if (P[i][0].test(t)) { hit = P[i]; break; } }
+    if (/^\/(index\.html)?$/.test(path)) hit = [null, 'https://playbook.asendify.co/', 'Keep viewers watching: the Retention Playbook', 'Retention Playbook']; // 2026-12-31 homepage = Retention only
     if (!hit) hit = [null, '/books/', 'See every Asendify playbook, each with what is inside', 'All playbooks'];
     var href = hit[1] + (hit[1].indexOf('?') < 0 ? '?' : '&') + 'utm_source=asendify&utm_medium=float&utm_campaign=' + encodeURIComponent((path.replace(/^\/|\/$/g, '').split('/').pop() || 'home').slice(0, 60));
     // 2026-12-02 (Manthan "yes 3"): a slide-in card with the matching product, shown once per visit when the reader has
